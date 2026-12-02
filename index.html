@@ -100,7 +100,6 @@
   <!-- ==================== 1. ENCABEZADO SUPERIOR ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <!-- Día y Fecha Protagonistas + Marca/Estado Discretos Arriba -->
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-100 via-emerald-100 to-indigo-100 border border-emerald-200/70 flex items-center justify-center shadow-2xs shrink-0">
           <svg class="w-5 h-5 text-cyan-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -120,7 +119,6 @@
         </div>
       </div>
 
-      <!-- Controles Derecha: Moneda, Privacidad y Configuración -->
       <div class="flex items-center gap-1.5 shrink-0">
         <select id="currency-select" onchange="changeCurrency(this.value)" aria-label="Moneda" class="bg-slate-100 hover:bg-slate-200/70 border border-slate-200/90 rounded-xl px-2 py-1.5 text-xs font-extrabold text-slate-800 outline-none cursor-pointer">
           <option value="Bs">Bs</option>
@@ -151,10 +149,10 @@
 
   <main class="max-w-2xl mx-auto px-4 pt-3.5 space-y-4">
 
-    <!-- ==================== PESTAÑA 1: HOY (CENTRO DE MANDO DIARIO — SOLO MUESTRA Y EJECUTA) ==================== -->
+    <!-- ==================== PESTAÑA 1: HOY ==================== -->
     <section id="tab-hoy" class="space-y-4">
 
-      <!-- 1. ESTADOS (3 MEDIDORES LÍQUIDOS ANIMADOS) -->
+      <!-- 1. ESTADOS -->
       <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -239,7 +237,7 @@
         </div>
       </div>
 
-      <!-- 2. AGENDA DE HOY (CONDICIONAL: SOLO APARECE SI HAY EVENTOS HOY) -->
+      <!-- 2. AGENDA DE HOY (CONDICIONAL) -->
       <div id="hoy-agenda-card" class="hidden bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
@@ -251,12 +249,10 @@
           </div>
         </div>
 
-        <div id="hoy-agenda-list" class="space-y-2">
-          <!-- Renderizado dinámico JS -->
-        </div>
+        <div id="hoy-agenda-list" class="space-y-2"></div>
       </div>
 
-      <!-- 3. HÁBITOS DEL DÍA (SOLO REGISTRO DIARIO; PERSONALIZACIÓN EN GRÁFICOS) -->
+      <!-- 3. HÁBITOS DEL DÍA -->
       <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
@@ -268,12 +264,10 @@
           </div>
         </div>
 
-        <div id="hoy-habits-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- Renderizado dinámico de hábitos -->
-        </div>
+        <div id="hoy-habits-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- 4. GASTO EN 1-2 TOQUES (BOTONES CON COLOR Y TAMAÑO PERSONALIZADOS EN DINERO) -->
+      <!-- 4. GASTO EN 1-2 TOQUES -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -288,15 +282,11 @@
           </button>
         </div>
 
-        <!-- Botones de 1 toque para Gastos Fijos -->
         <div>
           <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Fijos (1 toque descuenta directo)</p>
-          <div id="hoy-fixed-chips" class="grid grid-cols-2 gap-2.5">
-            <!-- Renderizado dinámico JS -->
-          </div>
+          <div id="hoy-fixed-chips" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- Registro rápido de Variables -->
         <div class="pt-3 border-t border-slate-100 space-y-2.5">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Variables / Libre</p>
@@ -316,36 +306,27 @@
               class="w-2/3 bg-slate-50 border-2 border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-800 outline-none focus:border-emerald-500 focus:bg-white"
             />
           </div>
-          <div id="hoy-var-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <!-- Botones llamativos dinámicos de Variables -->
-          </div>
+          <div id="hoy-var-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
       </div>
 
     </section>
 
-    <!-- ==================== PESTAÑA 2: AGENDA (ESTILO CALENDARIO MODERNO DÍA / SEMANA / MES) ==================== -->
+    <!-- ==================== PESTAÑA 2: AGENDA ==================== -->
     <section id="tab-agenda" class="hidden space-y-3 relative pb-14">
       <div class="bg-white rounded-3xl shadow-2xs border border-slate-200/80 overflow-hidden">
-
-        <!-- Cabecera Estilo Google Calendar / Modern Mobile Calendar -->
         <div class="px-4 pt-4 pb-3 border-b border-slate-100 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="shiftAgendaPeriod(-1)" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-600 flex items-center justify-center font-bold transition-colors" title="Anterior">
-                ‹
-              </button>
+              <button type="button" onclick="shiftAgendaPeriod(-1)" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-600 flex items-center justify-center font-bold transition-colors" title="Anterior">‹</button>
               <button type="button" onclick="resetAgendaDateToday()" class="text-left group">
                 <h2 id="agenda-month-title" class="text-lg sm:text-xl font-black text-slate-900 capitalize tracking-tight group-hover:text-blue-600 transition-colors">
                   Diciembre <span class="font-medium text-slate-400">2026</span>
                 </h2>
               </button>
-              <button type="button" onclick="shiftAgendaPeriod(1)" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-600 flex items-center justify-center font-bold transition-colors" title="Siguiente">
-                ›
-              </button>
+              <button type="button" onclick="shiftAgendaPeriod(1)" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-600 flex items-center justify-center font-bold transition-colors" title="Siguiente">›</button>
             </div>
 
-            <!-- Selector de Vista: Día | Semana | Mes -->
             <div class="flex items-center bg-slate-100 p-1 rounded-2xl text-xs font-extrabold">
               <button type="button" onclick="setAgendaViewMode('day')" id="ag-mode-day" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white shadow-2xs transition-all">Día</button>
               <button type="button" onclick="setAgendaViewMode('week')" id="ag-mode-week" class="px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 transition-all">Semana</button>
@@ -353,19 +334,12 @@
             </div>
           </div>
 
-          <!-- Tira Horizontal de 7 Días (visible en Día y Semana) -->
-          <div id="agenda-week-strip" class="grid grid-cols-7 gap-1 text-center pt-1">
-            <!-- Días L M X J V S D renderizados por JS -->
-          </div>
+          <div id="agenda-week-strip" class="grid grid-cols-7 gap-1 text-center pt-1"></div>
         </div>
 
-        <!-- Contenedor Dinámico de la Vista Seleccionada (Día / Semana / Mes) -->
-        <div id="agenda-calendar-body" class="bg-white">
-          <!-- Renderizado dinámico JS -->
-        </div>
+        <div id="agenda-calendar-body" class="bg-white"></div>
       </div>
 
-      <!-- Botón Flotante Azul (+) estilo captura de referencia -->
       <button
         type="button"
         onclick="openAgendaEventModal()"
@@ -376,10 +350,9 @@
       </button>
     </section>
 
-    <!-- ==================== PESTAÑA 3: DINERO (3 MEDIDORES + CONSTRUCTOR ÍTEM POR ÍTEM) ==================== -->
+    <!-- ==================== PESTAÑA 3: DINERO ==================== -->
     <section id="tab-dinero" class="hidden space-y-4">
 
-      <!-- Banner Destacado: Armar Presupuesto Ítem por Ítem -->
       <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-4 sm:p-5 shadow-md space-y-3">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -408,7 +381,6 @@
         </div>
       </div>
 
-      <!-- 3 MEDIDORES LÍQUIDOS ANIMADOS EN TAMAÑO COMPLETO ("ESTADOS") -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xs border border-slate-200/70 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-slate-900">Estados</h3>
@@ -514,7 +486,7 @@
         </div>
       </div>
 
-      <!-- GASTOS FIJOS EDITABLES + BOTONES DE 1 TOQUE + BARRAS MULTICOLOR -->
+      <!-- GASTOS FIJOS EDITABLES -->
       <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -522,7 +494,6 @@
             <p id="lbl-fixed-hint" class="text-[11px] text-slate-400">Personaliza color, tamaño o monto para Hoy.</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <!-- Selector rápido de tamaño global para botones fijos -->
             <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200/80" title="Tamaño de botones fijos">
               <button type="button" onclick="setAllFixedButtonsSize('sm')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 hover:bg-white hover:text-slate-900 transition-colors">S</button>
               <button type="button" onclick="setAllFixedButtonsSize('md')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 hover:bg-white hover:text-slate-900 transition-colors">M</button>
@@ -537,35 +508,26 @@
           </div>
         </div>
 
-        <!-- Cuadrícula de botones rápidos activos -->
-        <div id="fixed-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <!-- Renderizado dinámico JS -->
-        </div>
+        <div id="fixed-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
 
-        <!-- Barras de Progreso Multicolor con cambio automático desde la mitad (<= 50%) -->
         <div class="pt-3 border-t border-slate-100 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Niveles por Categoría Fija</span>
             <span class="text-[10px] text-slate-400">Cambia a ámbar ≤50% y rojo ≤25%</span>
           </div>
-          <div id="din-fixed-bars-list" class="space-y-2.5">
-            <!-- Barras multicolor dinámicas -->
-          </div>
+          <div id="din-fixed-bars-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- Sección colapsable: Pagados este mes -->
         <details id="din-paid-once-details" class="hidden pt-2 border-t border-slate-100">
           <summary class="cursor-pointer text-[11px] font-extrabold text-slate-500 hover:text-slate-800 select-none flex items-center justify-between">
             <span id="din-paid-once-summary">✓ Pagados este mes (0)</span>
             <span class="text-[10px] text-slate-400">Toca para desplegar</span>
           </summary>
-          <div id="din-paid-once-list" class="mt-2 space-y-1.5">
-            <!-- Ítems únicos ya pagados -->
-          </div>
+          <div id="din-paid-once-list" class="mt-2 space-y-1.5"></div>
         </details>
       </div>
 
-      <!-- VARIABLES / LIBRE (CON PERSONALIZACIÓN DE COLOR, TAMAÑO Y NUEVOS BOTONES) -->
+      <!-- VARIABLES / LIBRE -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xs border border-slate-200/70 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -573,7 +535,6 @@
             <p id="lbl-var-plan-guide" class="text-[11px] text-slate-400">Personaliza color, tamaño y botones de gasto.</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <!-- Selector rápido de tamaño global para botones variables -->
             <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200/80" title="Tamaño de botones variables">
               <button type="button" onclick="setAllVarButtonsSize('sm')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 hover:bg-white hover:text-slate-900 transition-colors">S</button>
               <button type="button" onclick="setAllVarButtonsSize('md')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 hover:bg-white hover:text-slate-900 transition-colors">M</button>
@@ -596,9 +557,7 @@
           <input type="text" id="din-var-note" placeholder="¿En qué se gastó?" class="w-2/3 bg-slate-50 border-2 border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-emerald-500 focus:bg-white" />
         </div>
 
-        <div id="din-var-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <!-- Botones rápidos personalizables renderizados por JS -->
-        </div>
+        <div id="din-var-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
       </div>
 
       <!-- META DE AHORRO Y BOTE DE INGRESOS EXTRAS -->
@@ -632,17 +591,14 @@
             <option value="extras">Extras</option>
           </select>
         </div>
-        <div id="tx-list" class="space-y-2 max-h-80 overflow-y-auto">
-          <!-- Renderizado dinámico JS -->
-        </div>
+        <div id="tx-list" class="space-y-2 max-h-80 overflow-y-auto"></div>
       </div>
 
     </section>
 
-    <!-- ==================== PESTAÑA 4: GRÁFICOS (HÁBITOS CON CALENDARIO + INFORMES VISUALES) ==================== -->
+    <!-- ==================== PESTAÑA 4: GRÁFICOS ==================== -->
     <section id="tab-graficos" class="hidden space-y-4">
 
-      <!-- 1. SECCIÓN DE HÁBITOS Y METAS CONFIGURABLES (AL DAR CLIC ABRE CALENDARIO) -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/70 shadow-2xs space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -659,12 +615,9 @@
           </div>
         </div>
 
-        <div id="graficos-habits-list" class="space-y-3">
-          <!-- Renderizado dinámico JS -->
-        </div>
+        <div id="graficos-habits-list" class="space-y-3"></div>
       </div>
 
-      <!-- 2. KPIs FINANCIEROS Y DE HÁBITOS -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-2xs">
           <p class="text-[10px] font-bold uppercase text-slate-400">Ingresos Mes</p>
@@ -684,7 +637,6 @@
         </div>
       </div>
 
-      <!-- 3. DONUT SVG DE DISTRIBUCIÓN DE GASTOS -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/70 shadow-2xs">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-3">Distribución de Gastos del Mes</h3>
         <div class="flex flex-col sm:flex-row items-center gap-5">
@@ -697,39 +649,31 @@
               <span id="donut-center-total" class="text-sm font-extrabold text-slate-900">Bs 0</span>
             </div>
           </div>
-          <div id="donut-legend" class="flex-1 w-full space-y-2">
-            <!-- Leyenda dinámica -->
-          </div>
+          <div id="donut-legend" class="flex-1 w-full space-y-2"></div>
         </div>
       </div>
 
-      <!-- 4. PRESUPUESTO VS. REALIDAD POR CATEGORÍA FIJA -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/70 shadow-2xs space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Presupuesto vs. Real por Categoría Fija</h3>
           <span class="text-[10px] text-slate-400">Alerta desde 50%</span>
         </div>
-        <div id="budget-vs-actual-bars" class="space-y-3">
-          <!-- Barras horizontales dinámicas -->
-        </div>
+        <div id="budget-vs-actual-bars" class="space-y-3"></div>
       </div>
 
-      <!-- 5. GASTOS DE LOS ÚLTIMOS 7 DÍAS -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/70 shadow-2xs">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Gastos Últimos 7 Días</h3>
           <span id="lbl-7d-total" class="text-xs font-bold text-slate-500">Total: Bs 0</span>
         </div>
-        <div id="chart-7days" class="h-40 flex items-end justify-between gap-2 pt-4 px-1">
-          <!-- Barras verticales dinámicas -->
-        </div>
+        <div id="chart-7days" class="h-40 flex items-end justify-between gap-2 pt-4 px-1"></div>
       </div>
 
     </section>
 
   </main>
 
-  <!-- ==================== BARRA DE NAVEGACIÓN INFERIOR + BOTÓN FLOTANTE CENTRAL ==================== -->
+  <!-- ==================== BARRA DE NAVEGACIÓN INFERIOR ==================== -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-lg">
     <div class="max-w-2xl mx-auto grid grid-cols-5 items-center h-16 px-1">
       <button onclick="switchTab('hoy')" id="bnav-hoy" class="flex flex-col items-center justify-center gap-0.5 text-sky-600 font-extrabold transition-colors">
@@ -745,7 +689,6 @@
         <span id="bnav-agenda-dot" class="hidden absolute top-1.5 right-1/3 w-2 h-2 rounded-full bg-sky-500"></span>
       </button>
 
-      <!-- Botón Central Flotante Morado/Azul con Varita Mágica -->
       <div class="flex justify-center">
         <button
           type="button"
@@ -778,10 +721,9 @@
 
   <!-- ==================== MODALES ==================== -->
 
-  <!-- MODAL 1: CONSTRUCTOR DETALLADO DE PRESUPUESTO (ÍTEM POR ÍTEM) -->
+  <!-- MODAL 1: CONSTRUCTOR DETALLADO DE PRESUPUESTO -->
   <div id="modal-budget-builder" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-2xl shadow-2xl flex flex-col max-h-[93vh] overflow-hidden border border-slate-200">
-      
       <div class="px-5 py-3.5 border-b border-slate-200/80 flex items-center justify-between gap-2 bg-white shrink-0">
         <div>
           <h3 class="text-base font-extrabold text-slate-900">📋 Armar Presupuesto Ítem por Ítem</h3>
@@ -813,8 +755,7 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1">
-
-        <!-- BLOQUE A: INGRESOS DEL MES -->
+        <!-- BLOQUE A: INGRESOS -->
         <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <div>
@@ -922,7 +863,6 @@
             <span id="bb-var-plan-status" class="text-[11px] font-bold text-slate-500">Sin asignar: Bs 0</span>
           </div>
         </div>
-
       </div>
 
       <div class="px-5 py-3.5 bg-white border-t border-slate-200 space-y-2.5 shrink-0">
@@ -946,7 +886,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: ASISTENTE INTELIGENTE (TEXTO + VOZ) -->
+  <!-- MODAL 2: ASISTENTE INTELIGENTE -->
   <div id="modal-assistant" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 border border-slate-200">
       <div class="flex items-center justify-between">
@@ -1018,7 +958,7 @@
     </div>
   </div>
 
-  <!-- MODAL 4: EDITAR O CREAR GASTO FIJO RÁPIDO (CON COLOR, TAMAÑO Y VISIBILIDAD EN HOY) -->
+  <!-- MODAL 4: EDITAR O CREAR GASTO FIJO RÁPIDO -->
   <div id="modal-edit-fixed" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5 my-auto">
       <div class="flex items-center justify-between">
@@ -1046,13 +986,11 @@
           </div>
         </div>
 
-        <!-- Selector de Color del Botón -->
         <div>
           <label class="text-[11px] font-bold text-slate-600 block mb-1.5">Color del botón</label>
           <div id="ef-color-swatches" class="grid grid-cols-8 gap-1.5"></div>
         </div>
 
-        <!-- Selector de Tamaño del Botón -->
         <div>
           <label class="text-[11px] font-bold text-slate-600 block mb-1.5">Tamaño del botón</label>
           <div class="grid grid-cols-3 gap-1.5 text-xs font-extrabold">
@@ -1117,7 +1055,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: EDITAR O CREAR BOTÓN RÁPIDO EN VARIABLES / LIBRE (COLOR, TAMAÑO Y VISIBILIDAD) -->
+  <!-- MODAL 5: EDITAR O CREAR BOTÓN RÁPIDO EN VARIABLES / LIBRE -->
   <div id="modal-add-var-cat" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5 my-auto">
       <div class="flex items-center justify-between">
@@ -1192,7 +1130,7 @@
     </div>
   </div>
 
-  <!-- MODAL 8: NUEVO / EDITAR EVENTO DE AGENDA (ESTILO CALENDARIO) -->
+  <!-- MODAL 8: NUEVO / EDITAR EVENTO DE AGENDA -->
   <div id="modal-agenda-event" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-3.5">
       <div class="flex items-center justify-between">
@@ -1236,7 +1174,7 @@
     </div>
   </div>
 
-  <!-- MODAL 9: CALENDARIO DE CUMPLIMIENTO DE HÁBITO (AL TOCAR UN HÁBITO EN GRÁFICOS) -->
+  <!-- MODAL 9: CALENDARIO DE CUMPLIMIENTO DE HÁBITO -->
   <div id="modal-habit-calendar" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between gap-2">
@@ -1266,7 +1204,7 @@
     </div>
   </div>
 
-  <!-- MODAL 10: AÑADIR / EDITAR HÁBITO (CON COLOR, META Y VISIBILIDAD EN HOY) -->
+  <!-- MODAL 10: AÑADIR / EDITAR HÁBITO -->
   <div id="modal-add-custom-habit" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5">
       <div class="flex items-center justify-between">
@@ -1373,7 +1311,15 @@
           </div>
         </div>
 
-        <div id="auth-logged-in-box" class="hidden pt-2 border-t border-slate-200/70">
+        <div id="auth-logged-in-box" class="hidden space-y-2 pt-2 border-t border-slate-200/70">
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="forcePushCloud()" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+              ⬆ Subir este dispositivo
+            </button>
+            <button type="button" onclick="forcePullCloud()" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
+              ⬇ Bajar de la nube
+            </button>
+          </div>
           <button type="button" onclick="logoutFirebase()" class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
             Cerrar sesión en la nube
           </button>
@@ -1428,6 +1374,7 @@
     import {
       getFirestore,
       doc,
+      getDoc,
       setDoc,
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1517,6 +1464,11 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    // Elimina cualquier propiedad undefined antes de enviar a Firestore
+    function sanitizeForFirestore(obj) {
+      return JSON.parse(JSON.stringify(obj));
     }
 
     let toastTimer = null;
@@ -1719,7 +1671,6 @@
           badge: "text-xs sm:text-sm font-black px-3 py-1 rounded-xl"
         };
       }
-      // "md" (default)
       return {
         box: "p-3.5 rounded-2xl",
         icon: "text-lg",
@@ -1797,19 +1748,28 @@
       return result.map((item, idx) => {
         const isTransit = Boolean(item.isUnifiedTransit || item.id === "fx_pasajes" || /pasajes/i.test(item.name));
         const defaultOnce = !isTransit && !/desayuno/i.test(item.name) && Math.abs((Number(item.unitAmount) || 0) - (Number(item.monthlyBudget) || 0)) < 0.01;
-        return {
+        const cleanItem = {
           ...item,
           isUnifiedTransit: isTransit,
-          microUnit: isTransit ? (Number(item.microUnit) || 3.5) : undefined,
-          trufiUnit: isTransit ? (Number(item.trufiUnit) || 4.0) : undefined,
-          microColor: isTransit ? (item.microColor || "cyan") : undefined,
-          trufiColor: isTransit ? (item.trufiColor || "blue") : undefined,
-          transitSize: isTransit ? (item.transitSize || item.btnSize || "md") : undefined,
           oneTimeMonthly: typeof item.oneTimeMonthly === "boolean" ? item.oneTimeMonthly : defaultOnce,
           showOnHoy: typeof item.showOnHoy === "boolean" ? item.showOnHoy : true,
           colorKey: item.colorKey || COLOR_KEYS[idx % COLOR_KEYS.length],
           btnSize: item.btnSize || "md"
         };
+        if (isTransit) {
+          cleanItem.microUnit = Number(item.microUnit) || 3.5;
+          cleanItem.trufiUnit = Number(item.trufiUnit) || 4.0;
+          cleanItem.microColor = item.microColor || "cyan";
+          cleanItem.trufiColor = item.trufiColor || "blue";
+          cleanItem.transitSize = item.transitSize || item.btnSize || "md";
+        } else {
+          delete cleanItem.microUnit;
+          delete cleanItem.trufiUnit;
+          delete cleanItem.microColor;
+          delete cleanItem.trufiColor;
+          delete cleanItem.transitSize;
+        }
+        return cleanItem;
       });
     }
 
@@ -1817,7 +1777,8 @@
       return {
         currency: "Bs",
         privacy: false,
-        updatedAt: Date.now(),
+        updatedAt: 0,
+        hasUserEdits: false,
         finances: {
           sueldoBase: 3000,
           incomeItems: [
@@ -1887,43 +1848,46 @@
     let builderDraft = null;
     let builderMidMonthOpen = false;
 
+    function normalizeIncomingState(parsed) {
+      const base = createDefaultState();
+      const mergedFin = { ...base.finances, ...(parsed.finances || {}) };
+
+      mergedFin.fixedItems = migrateFixedItemsList(mergedFin.fixedItems);
+      if (!Array.isArray(mergedFin.varCategories) || mergedFin.varCategories.length === 0) {
+        mergedFin.varCategories = JSON.parse(JSON.stringify(DEFAULT_VAR_CATEGORIES));
+      }
+
+      if (!Array.isArray(mergedFin.incomeItems) || mergedFin.incomeItems.length === 0) {
+        mergedFin.incomeItems = [{ id: "inc_1", name: "Sueldo Base", amount: Number(mergedFin.sueldoBase) || 0 }];
+      }
+      if (!Array.isArray(mergedFin.savingsMonthItems) || mergedFin.savingsMonthItems.length === 0) {
+        mergedFin.savingsMonthItems = [{ id: "sm_1", name: "Ahorro mensual", amount: Number(mergedFin.monthlySavingsContribution) || 0 }];
+      }
+      if (typeof mergedFin.savingsPrevious !== "number") {
+        mergedFin.savingsPrevious = Math.max(0, Number(((mergedFin.savingsCurrent || 0) - (mergedFin.monthlySavingsContribution || 0)).toFixed(2)));
+      }
+      if (!Array.isArray(mergedFin.varPlanItems)) {
+        mergedFin.varPlanItems = [];
+      }
+
+      return {
+        ...base,
+        ...parsed,
+        finances: mergedFin,
+        habits: {
+          goals: { ...base.habits.goals, ...(parsed.habits?.goals || {}) },
+          logs: { ...base.habits.logs, ...(parsed.habits?.logs || {}) },
+          customList: Array.isArray(parsed.habits?.customList) ? parsed.habits.customList : []
+        },
+        agenda: Array.isArray(parsed.agenda) ? parsed.agenda : []
+      };
+    }
+
     function loadLocalState() {
       try {
         const raw = localStorage.getItem("claridad_v4_state") || localStorage.getItem("claridad_v3_state");
         if (!raw) return createDefaultState();
-        const parsed = JSON.parse(raw);
-        const base = createDefaultState();
-        const mergedFin = { ...base.finances, ...(parsed.finances || {}) };
-
-        mergedFin.fixedItems = migrateFixedItemsList(mergedFin.fixedItems);
-        if (!Array.isArray(mergedFin.varCategories) || mergedFin.varCategories.length === 0) {
-          mergedFin.varCategories = JSON.parse(JSON.stringify(DEFAULT_VAR_CATEGORIES));
-        }
-
-        if (!Array.isArray(mergedFin.incomeItems) || mergedFin.incomeItems.length === 0) {
-          mergedFin.incomeItems = [{ id: "inc_1", name: "Sueldo Base", amount: Number(mergedFin.sueldoBase) || 0 }];
-        }
-        if (!Array.isArray(mergedFin.savingsMonthItems) || mergedFin.savingsMonthItems.length === 0) {
-          mergedFin.savingsMonthItems = [{ id: "sm_1", name: "Ahorro mensual", amount: Number(mergedFin.monthlySavingsContribution) || 0 }];
-        }
-        if (typeof mergedFin.savingsPrevious !== "number") {
-          mergedFin.savingsPrevious = Math.max(0, Number(((mergedFin.savingsCurrent || 0) - (mergedFin.monthlySavingsContribution || 0)).toFixed(2)));
-        }
-        if (!Array.isArray(mergedFin.varPlanItems)) {
-          mergedFin.varPlanItems = [];
-        }
-
-        return {
-          ...base,
-          ...parsed,
-          finances: mergedFin,
-          habits: {
-            goals: { ...base.habits.goals, ...(parsed.habits?.goals || {}) },
-            logs: { ...base.habits.logs, ...(parsed.habits?.logs || {}) },
-            customList: Array.isArray(parsed.habits?.customList) ? parsed.habits.customList : []
-          },
-          agenda: Array.isArray(parsed.agenda) ? parsed.agenda : []
-        };
+        return normalizeIncomingState(JSON.parse(raw));
       } catch (e) {
         return createDefaultState();
       }
@@ -1938,18 +1902,58 @@
 
     async function persistState() {
       appState.updatedAt = Date.now();
-      localStorage.setItem("claridad_v4_state", JSON.stringify(appState));
+      appState.hasUserEdits = true;
+      const cleanPayload = sanitizeForFirestore(appState);
+      localStorage.setItem("claridad_v4_state", JSON.stringify(cleanPayload));
       renderAll();
 
       if (fbDb && currentUser && !isRemoteSyncing) {
         try {
           const ref = doc(fbDb, "users", currentUser.uid, "claridad", "state");
-          await setDoc(ref, appState, { merge: true });
+          await setDoc(ref, cleanPayload);
         } catch (err) {
           console.error("Firestore sync error:", err);
+          showToast("⚠️ Error al sincronizar con la nube");
         }
       }
     }
+
+    window.forcePushCloud = async function () {
+      if (!fbDb || !currentUser) return showToast("Inicia sesión en la nube primero");
+      try {
+        appState.updatedAt = Date.now();
+        appState.hasUserEdits = true;
+        const cleanPayload = sanitizeForFirestore(appState);
+        localStorage.setItem("claridad_v4_state", JSON.stringify(cleanPayload));
+        const ref = doc(fbDb, "users", currentUser.uid, "claridad", "state");
+        await setDoc(ref, cleanPayload);
+        showToast("⬆ Datos subidos a la nube correctamente");
+      } catch (err) {
+        console.error(err);
+        showToast("Error al subir: " + (err.code || err.message));
+      }
+    };
+
+    window.forcePullCloud = async function () {
+      if (!fbDb || !currentUser) return showToast("Inicia sesión en la nube primero");
+      try {
+        const ref = doc(fbDb, "users", currentUser.uid, "claridad", "state");
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          isRemoteSyncing = true;
+          appState = normalizeIncomingState(snap.data());
+          localStorage.setItem("claridad_v4_state", JSON.stringify(sanitizeForFirestore(appState)));
+          renderAll();
+          isRemoteSyncing = false;
+          showToast("⬇ Datos descargados de la nube");
+        } else {
+          showToast("Aún no hay datos guardados en la nube");
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("Error al descargar: " + (err.code || err.message));
+      }
+    };
 
     async function initFirebase() {
       const rawCfg = localStorage.getItem("claridad_firebase_config");
@@ -1979,35 +1983,22 @@
 
           if (user && fbDb) {
             const ref = doc(fbDb, "users", user.uid, "claridad", "state");
-            unsubFirestore = onSnapshot(ref, (snap) => {
+            unsubFirestore = onSnapshot(ref, { includeMetadataChanges: true }, (snap) => {
+              // Ignorar confirmaciones locales pendientes para evitar bucles
+              if (snap.metadata.hasPendingWrites) return;
+
               if (snap.exists()) {
                 const remote = snap.data();
-                if ((remote.updatedAt || 0) > (appState.updatedAt || 0)) {
-                  isRemoteSyncing = true;
-                  const base = createDefaultState();
-                  const mergedRemoteFin = { ...base.finances, ...(remote.finances || {}) };
-                  mergedRemoteFin.fixedItems = migrateFixedItemsList(mergedRemoteFin.fixedItems);
-                  if (!Array.isArray(mergedRemoteFin.varCategories) || mergedRemoteFin.varCategories.length === 0) {
-                    mergedRemoteFin.varCategories = JSON.parse(JSON.stringify(DEFAULT_VAR_CATEGORIES));
-                  }
-                  appState = {
-                    ...base,
-                    ...remote,
-                    finances: mergedRemoteFin,
-                    habits: {
-                      goals: { ...base.habits.goals, ...(remote.habits?.goals || {}) },
-                      logs: { ...base.habits.logs, ...(remote.habits?.logs || {}) },
-                      customList: Array.isArray(remote.habits?.customList) ? remote.habits.customList : []
-                    },
-                    agenda: Array.isArray(remote.agenda) ? remote.agenda : []
-                  };
-                  localStorage.setItem("claridad_v4_state", JSON.stringify(appState));
-                  renderAll();
-                  isRemoteSyncing = false;
-                }
-              } else {
-                setDoc(ref, appState, { merge: true });
+                isRemoteSyncing = true;
+                appState = normalizeIncomingState(remote);
+                localStorage.setItem("claridad_v4_state", JSON.stringify(sanitizeForFirestore(appState)));
+                renderAll();
+                isRemoteSyncing = false;
+              } else if (appState.hasUserEdits) {
+                setDoc(ref, sanitizeForFirestore(appState));
               }
+            }, (err) => {
+              console.error("Snapshot error:", err);
             });
           }
         });
@@ -2560,17 +2551,13 @@
         .filter((i) => i.name.trim() || i.monthlyBudget > 0 || i.unitAmount > 0 || i.isUnifiedTransit)
         .map((i, idx) => {
           const isTransit = Boolean(i.isUnifiedTransit);
-          const microRate = isTransit ? (Number(i.microUnit) || 3.5) : undefined;
-          const trufiRate = isTransit ? (Number(i.trufiUnit) || 4.0) : undefined;
-          const unit = isTransit ? microRate : (Number(i.unitAmount) || Number(i.monthlyBudget) || 0);
+          const unit = isTransit ? (Number(i.microUnit) || 3.5) : (Number(i.unitAmount) || Number(i.monthlyBudget) || 0);
           const budget = Number(i.monthlyBudget) || unit;
-          return {
+          const entry = {
             id: i.id || `fx_${Date.now()}_${idx}`,
             icon: i.icon.trim() || "📌",
             name: i.name.trim() || `Fijo ${idx + 1}`,
             isUnifiedTransit: isTransit,
-            microUnit: microRate,
-            trufiUnit: trufiRate,
             unitAmount: unit,
             monthlyBudget: budget,
             paidThisMonth: resetConsumptions ? 0 : (Number(i.paidThisMonth) || 0),
@@ -2578,11 +2565,16 @@
             oneTimeMonthly: isTransit ? false : Boolean(i.oneTimeMonthly),
             showOnHoy: i.showOnHoy !== false,
             colorKey: i.colorKey || COLOR_KEYS[idx % COLOR_KEYS.length],
-            btnSize: i.btnSize || "md",
-            microColor: i.microColor || "cyan",
-            trufiColor: i.trufiColor || "blue",
-            transitSize: i.transitSize || "md"
+            btnSize: i.btnSize || "md"
           };
+          if (isTransit) {
+            entry.microUnit = Number(i.microUnit) || 3.5;
+            entry.trufiUnit = Number(i.trufiUnit) || 4.0;
+            entry.microColor = i.microColor || "cyan";
+            entry.trufiColor = i.trufiColor || "blue";
+            entry.transitSize = i.transitSize || "md";
+          }
+          return entry;
         });
 
       const savPrev = Math.max(0, parseFloat(document.getElementById("bb-sav-prev").value) || 0);
@@ -2615,7 +2607,7 @@
       showToast("✅ Presupuesto actualizado correctamente");
     };
 
-    // -------------------- ACCIONES DE GASTOS FIJOS (COLOR, TAMAÑO Y EDICIÓN) --------------------
+    // -------------------- ACCIONES DE GASTOS FIJOS --------------------
     window.toggleEditFixedMode = function () {
       isEditFixedMode = !isEditFixedMode;
       const btn = document.getElementById("btn-toggle-edit-fixed");
@@ -2649,6 +2641,7 @@
         tapFixedItem(itemId);
       }
     };
+
     function renderColorSwatchesGrid(containerId, activeKey, onSelectFnName) {
       const container = document.getElementById(containerId);
       if (!container) return;
@@ -3193,7 +3186,7 @@
       showToast("Movimiento eliminado y saldo restaurado");
     };
 
-    // -------------------- HÁBITOS CONFIGURABLES + CALENDARIO INTERACTIVO --------------------
+    // -------------------- HÁBITOS CONFIGURABLES + CALENDARIO --------------------
     function getAllHabitDefinitions() {
       const base = [
         { key: "knowledge", title: "Conocimiento y Lectura", icon: "🧠", isCore: true },
@@ -3330,7 +3323,6 @@
           </div>`;
       }
 
-      // Hábito personalizado
       return `
         <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 text-xl ${isHealthy ? (doneToday ? "bg-emerald-100" : "bg-slate-100") : "bg-rose-100 anim-distress"}">
           ${escapeHtml(customIcon || "✨")}
@@ -3380,7 +3372,6 @@
       showToast(hrs >= minH ? `😴 Descanso cumplido (${hrs}h)` : `😴 Registradas ${hrs}h (meta: ${minH}h)`);
     };
 
-    // Modal Calendario de Hábito desde Gráficos
     window.openHabitCalendarModal = function (habitKey) {
       activeHabitCalendarKey = habitKey;
       habitCalendarMonthCursor = new Date();
@@ -3408,7 +3399,7 @@
       document.getElementById("hc-month-label").textContent = monthLabel;
 
       const firstDay = new Date(year, month, 1);
-      const startOffset = (firstDay.getDay() + 6) % 7; // Lunes = 0
+      const startOffset = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const todayISO = getTodayISO();
 
@@ -3547,7 +3538,7 @@
       showToast("Hábito eliminado");
     };
 
-    // -------------------- AGENDA (ESTILO CALENDARIO MODERNO DÍA / SEMANA / MES) --------------------
+    // -------------------- AGENDA --------------------
     window.setAgendaViewMode = function (mode) {
       agendaViewMode = mode;
       ["day", "week", "month"].forEach((m) => {
@@ -3700,7 +3691,6 @@
       const weekStrip = document.getElementById("agenda-week-strip");
       const bodyEl = document.getElementById("agenda-calendar-body");
 
-      // Tira de 7 días (para Día y Semana)
       if (agendaViewMode === "month") {
         weekStrip.classList.add("hidden");
       } else {
@@ -3726,7 +3716,6 @@
         }).join("");
       }
 
-      // 1. VISTA DÍA (Timeline vertical por horas estilo captura)
       if (agendaViewMode === "day") {
         const dayEvents = (appState.agenda || [])
           .filter((a) => a.date === agendaSelectedDate)
@@ -3795,7 +3784,6 @@
         return;
       }
 
-      // 2. VISTA SEMANA (7 días de la semana con sus bloques)
       if (agendaViewMode === "week") {
         const weekDays = getWeekDaysForISO(agendaSelectedDate);
         const dayNamesFull = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
@@ -3840,7 +3828,6 @@
         return;
       }
 
-      // 3. VISTA MES (Calendario mensual completo)
       const firstDay = new Date(sy, sm - 1, 1);
       const startOffset = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(sy, sm, 0).getDate();
@@ -4154,7 +4141,7 @@ Orden: "${text}"`;
 
     // -------------------- RESPALDO JSON & CSV --------------------
     window.exportBackupJSON = function () {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(sanitizeForFirestore(appState), null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -4171,8 +4158,7 @@ Orden: "${text}"`;
       reader.onload = (ev) => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          localStorage.setItem("claridad_v4_state", JSON.stringify(parsed));
-          appState = loadLocalState();
+          appState = normalizeIncomingState(parsed);
           persistState();
           closeModal("modal-settings");
           showToast("Respaldo restaurado");
@@ -4277,7 +4263,6 @@ Orden: "${text}"`;
       const m = computeFinanceMetrics();
       applyTankVisuals("hoy", m);
 
-      // 1. Agenda de Hoy (Condicional: oculta si 0 eventos hoy)
       const today = getTodayISO();
       const todayEvents = (appState.agenda || [])
         .filter((a) => a.date === today)
@@ -4308,7 +4293,6 @@ Orden: "${text}"`;
         `).join("");
       }
 
-      // 2. Hábitos del Día (solo los marcados para mostrarse en Hoy)
       const allHabits = getAllHabitDefinitions().filter((h) => {
         if (h.isCore) return true;
         const customObj = (appState.habits.customList || []).find((c) => c.id === h.key);
@@ -4359,7 +4343,6 @@ Orden: "${text}"`;
 
       document.getElementById("hoy-habits-summary").textContent = `${completedTodayCount} de ${allHabits.length} completados hoy`;
 
-      // 3. Botones Rápidos de Gastos Fijos en Hoy (con color y tamaño configurados en Dinero)
       const chipsEl = document.getElementById("hoy-fixed-chips");
       const chipsHtml = [];
 
@@ -4409,7 +4392,6 @@ Orden: "${text}"`;
         ? chipsHtml.join("")
         : `<span class="col-span-2 text-xs text-emerald-700 font-bold py-2">✓ Todos tus gastos fijos del mes están al día.</span>`;
 
-      // 4. Botones Rápidos de Variables / Libre en Hoy (con color y tamaño configurados en Dinero)
       const varCats = (appState.finances.varCategories || DEFAULT_VAR_CATEGORIES).filter((vc) => vc.showOnHoy !== false);
       const hoyVarGrid = document.getElementById("hoy-var-buttons-grid");
       hoyVarGrid.innerHTML = varCats.map((vc) => {
@@ -4443,7 +4425,6 @@ Orden: "${text}"`;
         guideEl.textContent = "Aseo, gustitos o compras extras.";
       }
 
-      // Cuadrícula de botones rápidos de Gastos Fijos
       const grid = document.getElementById("fixed-buttons-grid");
       const paidOnceItems = [];
       const activeCards = [];
@@ -4516,7 +4497,6 @@ Orden: "${text}"`;
         ? activeCards.join("")
         : `<p class="col-span-full text-xs text-emerald-700 font-semibold py-2">✓ Todos los gastos fijos están pagados este mes.</p>`;
 
-      // Botones rápidos de Variables / Libre en Dinero (con color, tamaño y modo personalizar)
       const varCats = f.varCategories || DEFAULT_VAR_CATEGORIES;
       const dinVarGrid = document.getElementById("din-var-buttons-grid");
       dinVarGrid.innerHTML = varCats.map((vc) => {
@@ -4530,7 +4510,6 @@ Orden: "${text}"`;
         `;
       }).join("");
 
-      // Barras Multicolor de Gastos Fijos
       const barsList = document.getElementById("din-fixed-bars-list");
       barsList.innerHTML = f.fixedItems.map((item, idx) => {
         const budget = Number(item.monthlyBudget) || 0;
@@ -4550,7 +4529,6 @@ Orden: "${text}"`;
         `;
       }).join("");
 
-      // Colapsable de Pagados este mes
       const detailsEl = document.getElementById("din-paid-once-details");
       if (paidOnceItems.length > 0) {
         detailsEl.classList.remove("hidden");
@@ -4567,7 +4545,6 @@ Orden: "${text}"`;
         detailsEl.classList.add("hidden");
       }
 
-      // Historial de Movimientos
       const filterVal = document.getElementById("tx-filter-select").value;
       const txs = (f.transactions || []).filter((t) => filterVal === "all" || t.tank === filterVal);
       const txListEl = document.getElementById("tx-list");
@@ -4600,7 +4577,6 @@ Orden: "${text}"`;
       const f = appState.finances;
       const m = computeFinanceMetrics();
 
-      // 1. Lista de Hábitos Semanales (tocables para abrir calendario de cumplimiento)
       const allHabits = getAllHabitDefinitions();
       let healthyPillars = 0;
       const habitsListEl = document.getElementById("graficos-habits-list");
@@ -4642,7 +4618,6 @@ Orden: "${text}"`;
       if (healthyPillars < allHabits.length) alertDot.classList.remove("hidden");
       else alertDot.classList.add("hidden");
 
-      // 2. KPIs ejecutivos
       const totalSpentMonth = m.fixedPaidTotal + Math.max(0, Number(f.varSpent) || 0);
       const savRate = m.totalIncome > 0 ? Math.round((m.monthlySav / m.totalIncome) * 100) : 0;
       const healthPct = allHabits.length > 0 ? Math.round((healthyPillars / allHabits.length) * 100) : 100;
@@ -4652,7 +4627,6 @@ Orden: "${text}"`;
       document.getElementById("kpi-ahorro-pct").textContent = `${savRate}%`;
       document.getElementById("kpi-habitos-pct").textContent = `${healthPct}%`;
 
-      // 3. Donut SVG de Distribución de Gastos del Mes
       const varTxs = (f.transactions || []).filter((t) => t.tank === "libre" && t.amount > 0);
       const aseoVal = varTxs.filter((t) => t.category === "Aseo").reduce((s, t) => s + t.amount, 0);
       const gustitosVal = varTxs.filter((t) => t.category === "Gustitos").reduce((s, t) => s + t.amount, 0);
@@ -4696,7 +4670,6 @@ Orden: "${text}"`;
       });
       svg.innerHTML = circlesHtml;
 
-      // 4. Presupuesto vs Realidad por Categoría Fija
       const barsContainer = document.getElementById("budget-vs-actual-bars");
       barsContainer.innerHTML = f.fixedItems.map((item, idx) => {
         const budget = Number(item.monthlyBudget) || 0;
@@ -4716,7 +4689,6 @@ Orden: "${text}"`;
         `;
       }).join("");
 
-      // 5. Gastos Últimos 7 Días
       const chart7d = document.getElementById("chart-7days");
       const dayNames = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
       const last7 = [];
@@ -4779,3 +4751,9 @@ Orden: "${text}"`;
   </script>
 </body>
 </html>
+```
+
+### Cómo aplicar la corrección en 3 pasos rápidos:
+1. Actualiza este `index.html` en tu repositorio de GitHub (`folgorekun/agenda`) y espera ~1 minuto.
+2. **En el celular:** Abre la app (recarga la página), entra a **⚙️ (arriba a la derecha)** y toca el botón verde **⬆ Subir este dispositivo** (o haz un toque rápido en cualquier gasto/hábito) para enviar tu presupuesto ya armado a la nube.
+3. **En la PC:** Presiona **`Ctrl + F5`** para cargar esta versión corregida; en cuanto inicie sesión descargará tus datos al instante (y si quieres forzarlo manualmente, también tienes el botón **⬇ Bajar de la nube** en **⚙️**).
