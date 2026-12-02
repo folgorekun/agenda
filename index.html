@@ -151,7 +151,7 @@
 
   <main class="max-w-2xl mx-auto px-4 pt-3.5 space-y-4">
 
-    <!-- ==================== PESTAÑA 1: HOY (CENTRO DE MANDO DIARIO) ==================== -->
+    <!-- ==================== PESTAÑA 1: HOY (CENTRO DE MANDO DIARIO — SOLO MUESTRA Y EJECUTA) ==================== -->
     <section id="tab-hoy" class="space-y-4">
 
       <!-- 1. ESTADOS (3 MEDIDORES LÍQUIDOS ANIMADOS) -->
@@ -161,9 +161,7 @@
             <span class="w-7 h-7 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center text-sm font-bold">💧</span>
             <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Estados</h2>
           </div>
-          <button onclick="openBudgetBuilderFromAnywhere()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-[11px] font-bold transition-colors">
-            ⚙️ Presupuesto
-          </button>
+          <span class="text-[11px] font-semibold text-slate-400">Resumen del mes</span>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5 items-end">
@@ -216,9 +214,9 @@
           </div>
 
           <!-- Medidor 3: Meta de Ahorro -->
-          <div class="flex flex-col items-center">
+          <div onclick="switchTab('dinero')" class="cursor-pointer flex flex-col items-center">
             <span class="text-[11px] font-bold text-blue-700 mb-1">Ahorro</span>
-            <div onclick="openSavingsEditModal()" class="cursor-pointer relative w-full h-32 rounded-2xl bg-blue-50/80 border-2 border-blue-200/80 overflow-hidden shadow-inner flex items-center justify-center">
+            <div class="relative w-full h-32 rounded-2xl bg-blue-50/80 border-2 border-blue-200/80 overflow-hidden shadow-inner flex items-center justify-center">
               <div id="hoy-liq-ahorro" class="liquid-level absolute inset-x-0 bottom-0 h-full" style="transform: translateY(104%);">
                 <div class="wave-back absolute -top-2 left-0 h-3 flex">
                   <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path fill="#93C5FD" fill-opacity="0.65" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
@@ -236,9 +234,7 @@
                 <p id="hoy-val-ahorro" class="text-[10px] font-bold text-blue-600">Bs 0</p>
               </div>
             </div>
-            <button type="button" onclick="openSavingsEditModal()" class="mt-1 px-2 py-0.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-[9px] font-extrabold transition-colors">
-              ✏️ Editar Meta
-            </button>
+            <span class="text-[9px] text-blue-600 mt-1">Acumulado</span>
           </div>
         </div>
       </div>
@@ -253,9 +249,6 @@
               <p id="hoy-agenda-count" class="text-[11px] text-slate-400">0 bloque(s) programados</p>
             </div>
           </div>
-          <button type="button" onclick="openQuickBlockModal()" class="px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-extrabold transition-colors">
-            + Bloque
-          </button>
         </div>
 
         <div id="hoy-agenda-list" class="space-y-2">
@@ -263,7 +256,7 @@
         </div>
       </div>
 
-      <!-- 3. HÁBITOS DEL DÍA (PILARES + PERSONALIZADOS) -->
+      <!-- 3. HÁBITOS DEL DÍA (SOLO REGISTRO DIARIO; PERSONALIZACIÓN EN GRÁFICOS) -->
       <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
@@ -273,9 +266,6 @@
               <p id="hoy-habits-summary" class="text-[11px] text-slate-400">0 de 4 completados hoy</p>
             </div>
           </div>
-          <button type="button" onclick="openHabitGoalsModal()" class="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold transition-colors">
-            ⚙️ Metas
-          </button>
         </div>
 
         <div id="hoy-habits-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -283,7 +273,7 @@
         </div>
       </div>
 
-      <!-- 4. GASTO EN 1-2 TOQUES (BOTONES GRANDES Y LLAMATIVOS DE USO DIARIO) -->
+      <!-- 4. GASTO EN 1-2 TOQUES (BOTONES CON COLOR Y TAMAÑO PERSONALIZADOS EN DINERO) -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -298,7 +288,7 @@
           </button>
         </div>
 
-        <!-- Botones grandes de 1 toque para Gastos Fijos -->
+        <!-- Botones de 1 toque para Gastos Fijos -->
         <div>
           <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Fijos (1 toque descuenta directo)</p>
           <div id="hoy-fixed-chips" class="grid grid-cols-2 gap-2.5">
@@ -310,9 +300,6 @@
         <div class="pt-3 border-t border-slate-100 space-y-2.5">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Variables / Libre</p>
-            <button type="button" onclick="openReconcileModal()" class="text-xs font-extrabold text-amber-700 hover:underline">
-              ⚖️ Cuadre rápido
-            </button>
           </div>
           <div class="flex gap-2">
             <input
@@ -529,14 +516,20 @@
 
       <!-- GASTOS FIJOS EDITABLES + BOTONES DE 1 TOQUE + BARRAS MULTICOLOR -->
       <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Gastos Fijos</h3>
-            <p id="lbl-fixed-hint" class="text-[11px] text-slate-400">Presiona para descontar. Los pagos únicos desaparecen al pagarse.</p>
+            <p id="lbl-fixed-hint" class="text-[11px] text-slate-400">Personaliza color, tamaño o monto para Hoy.</p>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Selector rápido de tamaño global para botones fijos -->
+            <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200/80" title="Tamaño de botones fijos">
+              <button type="button" onclick="setAllFixedButtonsSize('sm')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 hover:bg-white hover:text-slate-900 transition-colors">S</button>
+              <button type="button" onclick="setAllFixedButtonsSize('md')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 hover:bg-white hover:text-slate-900 transition-colors">M</button>
+              <button type="button" onclick="setAllFixedButtonsSize('lg')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 hover:bg-white hover:text-slate-900 transition-colors">L</button>
+            </div>
             <button id="btn-toggle-edit-fixed" onclick="toggleEditFixedMode()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors">
-              ✏️ Editar montos
+              🎨 Personalizar
             </button>
             <button onclick="openEditFixedModal(null)" class="px-2.5 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 text-[11px] font-bold transition-colors">
               + Fijo
@@ -572,15 +565,24 @@
         </details>
       </div>
 
-      <!-- VARIABLES / LIBRE (CON OPCIÓN DE AÑADIR BOTONES RÁPIDOS + CUADRE RÁPIDO) -->
+      <!-- VARIABLES / LIBRE (CON PERSONALIZACIÓN DE COLOR, TAMAÑO Y NUEVOS BOTONES) -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xs border border-slate-200/70 space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Variables / Libre</h3>
-            <p id="lbl-var-plan-guide" class="text-[11px] text-slate-400">Aseo, gustitos o compras extras.</p>
+            <p id="lbl-var-plan-guide" class="text-[11px] text-slate-400">Personaliza color, tamaño y botones de gasto.</p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="openAddVarCategoryModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold transition-colors">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Selector rápido de tamaño global para botones variables -->
+            <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200/80" title="Tamaño de botones variables">
+              <button type="button" onclick="setAllVarButtonsSize('sm')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 hover:bg-white hover:text-slate-900 transition-colors">S</button>
+              <button type="button" onclick="setAllVarButtonsSize('md')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 hover:bg-white hover:text-slate-900 transition-colors">M</button>
+              <button type="button" onclick="setAllVarButtonsSize('lg')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 hover:bg-white hover:text-slate-900 transition-colors">L</button>
+            </div>
+            <button type="button" id="btn-toggle-edit-var" onclick="toggleEditVarMode()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors">
+              🎨 Personalizar
+            </button>
+            <button type="button" onclick="openEditVarCategoryModal(null)" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold transition-colors">
               + Botón
             </button>
             <button type="button" onclick="openReconcileModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold transition-colors">
@@ -941,55 +943,47 @@
           </button>
         </div>
       </div>
-
     </div>
   </div>
 
-  <!-- MODAL 2: ASISTENTE VIRTUAL INTELIGENTE -->
-  <div id="modal-assistant" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-lg p-5 shadow-2xl space-y-3.5 border border-slate-200">
+  <!-- MODAL 2: ASISTENTE INTELIGENTE (TEXTO + VOZ) -->
+  <div id="modal-assistant" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 border border-slate-200">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-sm shadow-2xs">✨</span>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-sm">
+            ✨
+          </div>
           <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Asistente Claridad</h3>
-            <p id="ai-mode-badge" class="text-[10px] font-bold text-slate-500">Motor Local + Voz</p>
+            <h3 class="text-sm font-extrabold text-slate-900">Asistente Claridad</h3>
+            <span id="ai-mode-badge" class="text-[10px] font-bold text-indigo-600">⚡ Motor Local + Voz</span>
           </div>
         </div>
-        <button onclick="closeModal('modal-assistant')" class="p-1.5 rounded-xl bg-slate-100 text-slate-500 hover:text-slate-800">✕</button>
+        <button type="button" onclick="closeModal('modal-assistant')" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs font-bold">✕</button>
       </div>
 
-      <form onsubmit="handleAssistantSubmit(event)" class="flex items-center gap-2 bg-slate-50 rounded-2xl p-1.5 border border-slate-200 focus-within:border-indigo-500 focus-within:bg-white">
+      <form onsubmit="handleAssistantSubmit(event)" class="flex items-center gap-2">
+        <button type="button" id="btn-mic" onclick="toggleVoiceRecognition()" title="Dictar por voz" class="w-11 h-11 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 transition-colors">
+          🎤
+        </button>
         <input
           type="text"
           id="ai-input"
-          placeholder="Ej: Gasté 25 en gustitos, Micro, Fui al gym..."
-          class="flex-1 min-w-0 bg-transparent pl-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none"
-          autocomplete="off"
+          placeholder="Ej: Micro, Gasté 20 en gustitos, Fui al gym..."
+          class="flex-1 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-medium outline-none focus:border-indigo-500 focus:bg-white"
         />
-        <button
-          type="button"
-          id="btn-mic"
-          onclick="toggleVoiceRecognition()"
-          title="Hablar"
-          class="w-10 h-10 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0 transition-all"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-          </svg>
-        </button>
-        <button type="submit" id="btn-ai-send" class="h-10 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold shrink-0">
+        <button type="submit" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs shrink-0">
           <span id="btn-ai-send-label">Enviar</span>
         </button>
       </form>
 
       <div class="space-y-1.5">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sugerencias rápidas</p>
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Comandos rápidos</p>
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="quickAssistantChip('Micro')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 text-[11px] font-semibold text-slate-700">🚌 Micro</button>
-          <button type="button" onclick="quickAssistantChip('Gasté 25 en gustitos')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 text-[11px] font-semibold text-slate-700">☕ Gasté 25 en gustitos</button>
-          <button type="button" onclick="quickAssistantChip('Fui al gym y dormí 8h')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 text-[11px] font-semibold text-slate-700">💪 Gym + Dormí 8h</button>
-          <button type="button" onclick="closeModal('modal-assistant'); openBudgetBuilderModal();" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[11px] font-bold text-emerald-700">📋 Armar presupuesto ítem por ítem</button>
+          <button type="button" onclick="quickAssistantChip('Pasaje de micro')" class="px-2.5 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 text-[11px] font-bold">🚌 Micro</button>
+          <button type="button" onclick="quickAssistantChip('Pasaje de trufi')" class="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-[11px] font-bold">🚐 Trufi</button>
+          <button type="button" onclick="quickAssistantChip('Fui al gym hoy')" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-bold">💪 Fui al gym</button>
+          <button type="button" onclick="quickAssistantChip('Dormí 8 horas')" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[11px] font-bold">😴 Dormí 8h</button>
         </div>
       </div>
     </div>
@@ -997,38 +991,38 @@
 
   <!-- MODAL 3: EDITAR META Y SALDO DE AHORRO -->
   <div id="modal-savings-edit" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-xs p-5 shadow-xl space-y-3.5">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-indigo-950">🎯 Meta de Ahorro</h3>
-        <button onclick="closeModal('modal-savings-edit')" class="p-1 text-slate-400">✕</button>
+        <h3 class="text-base font-extrabold text-blue-950">🎯 Meta y Saldo de Ahorro</h3>
+        <button type="button" onclick="closeModal('modal-savings-edit')" class="p-1 text-slate-400 hover:text-slate-700">✕</button>
       </div>
 
       <div>
-        <label class="text-[11px] font-bold text-slate-600 block mb-1">Meta Total Objetivo (100%)</label>
-        <input type="number" step="1" id="se-goal" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-indigo-500" />
+        <label class="text-[11px] font-bold text-slate-600 block mb-1">Meta Total de Ahorro (100%)</label>
+        <input type="number" step="1" id="se-goal" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-blue-600" />
       </div>
 
       <div>
-        <label class="text-[11px] font-bold text-slate-600 block mb-1">Total Acumulado Actual (incluye ahorro previo)</label>
-        <input type="number" step="0.5" id="se-current" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-indigo-500" />
+        <label class="text-[11px] font-bold text-slate-600 block mb-1">Saldo Acumulado Actual</label>
+        <input type="number" step="0.5" id="se-current" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-blue-600" />
       </div>
 
-      <div class="pt-2 border-t border-slate-100">
-        <label class="text-[11px] font-bold text-indigo-700 block mb-1">+ Sumar abono extra hoy (opcional)</label>
-        <input type="number" step="0.5" id="se-deposit" placeholder="Ej: 100" class="w-full bg-indigo-50/60 border border-indigo-200 rounded-xl px-3 py-2 text-sm font-extrabold text-indigo-900 outline-none" />
+      <div>
+        <label class="text-[11px] font-bold text-emerald-700 block mb-1">+ Abono rápido adicional (opcional)</label>
+        <input type="number" step="0.5" id="se-deposit" placeholder="0" class="w-full bg-emerald-50/50 border border-emerald-200 rounded-xl px-3 py-2 text-sm font-extrabold text-emerald-900 outline-none focus:border-emerald-500" />
       </div>
 
-      <button type="button" onclick="saveSavingsEditModal()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">
-        Guardar Cambios en Ahorro
+      <button type="button" onclick="saveSavingsEditModal()" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-xs">
+        Guardar Ahorro
       </button>
     </div>
   </div>
 
-  <!-- MODAL 4: EDITAR O CREAR GASTO FIJO RÁPIDO -->
-  <div id="modal-edit-fixed" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5">
+  <!-- MODAL 4: EDITAR O CREAR GASTO FIJO RÁPIDO (CON COLOR, TAMAÑO Y VISIBILIDAD EN HOY) -->
+  <div id="modal-edit-fixed" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5 my-auto">
       <div class="flex items-center justify-between">
-        <h3 id="modal-ef-title" class="text-base font-extrabold text-slate-900">✏️ Editar Gasto Fijo</h3>
+        <h3 id="modal-ef-title" class="text-base font-extrabold text-slate-900">🎨 Personalizar Gasto Fijo</h3>
         <button onclick="closeModal('modal-edit-fixed')" class="p-1 text-slate-400 hover:text-slate-700">✕</button>
       </div>
 
@@ -1040,18 +1034,36 @@
         </div>
       </div>
 
-      <div id="ef-standard-fields" class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="text-[11px] font-bold text-slate-600 block mb-1">Monto por toque</label>
-          <input type="number" step="0.1" id="ef-unit" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-cyan-600" />
+      <div id="ef-standard-fields" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 block mb-1">Monto por toque</label>
+            <input type="number" step="0.1" id="ef-unit" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-cyan-600" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 block mb-1">Presupuesto Mes</label>
+            <input type="number" step="0.5" id="ef-budget" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-cyan-600" />
+          </div>
         </div>
+
+        <!-- Selector de Color del Botón -->
         <div>
-          <label class="text-[11px] font-bold text-slate-600 block mb-1">Presupuesto Mes</label>
-          <input type="number" step="0.5" id="ef-budget" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-cyan-600" />
+          <label class="text-[11px] font-bold text-slate-600 block mb-1.5">Color del botón</label>
+          <div id="ef-color-swatches" class="grid grid-cols-8 gap-1.5"></div>
+        </div>
+
+        <!-- Selector de Tamaño del Botón -->
+        <div>
+          <label class="text-[11px] font-bold text-slate-600 block mb-1.5">Tamaño del botón</label>
+          <div class="grid grid-cols-3 gap-1.5 text-xs font-extrabold">
+            <button type="button" onclick="selectFixedBtnSize('sm')" data-efsize="sm" class="ef-size-btn py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700">Pequeño</button>
+            <button type="button" onclick="selectFixedBtnSize('md')" data-efsize="md" class="ef-size-btn py-2 rounded-xl border-2 border-slate-900 bg-slate-900 text-white">Mediano</button>
+            <button type="button" onclick="selectFixedBtnSize('lg')" data-efsize="lg" class="ef-size-btn py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700">Grande</button>
+          </div>
         </div>
       </div>
 
-      <div id="ef-transit-fields" class="hidden space-y-2.5">
+      <div id="ef-transit-fields" class="hidden space-y-3">
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="text-[11px] font-bold text-slate-600 block mb-1">🚌 Tarifa Micro</label>
@@ -1066,6 +1078,22 @@
           <label class="text-[11px] font-bold text-slate-600 block mb-1">Presupuesto Mensual Unificado</label>
           <input type="number" step="0.5" id="ef-transit-budget" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-cyan-600" />
         </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-600 block mb-1">🚌 Color botón Micro</label>
+          <div id="ef-micro-swatches" class="grid grid-cols-8 gap-1.5"></div>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-600 block mb-1">🚐 Color botón Trufi</label>
+          <div id="ef-trufi-swatches" class="grid grid-cols-8 gap-1.5"></div>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-600 block mb-1">Tamaño botones Micro / Trufi</label>
+          <div class="grid grid-cols-3 gap-1.5 text-xs font-extrabold">
+            <button type="button" onclick="selectTransitBtnSize('sm')" data-trsize="sm" class="tr-size-btn py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700">Pequeño</button>
+            <button type="button" onclick="selectTransitBtnSize('md')" data-trsize="md" class="tr-size-btn py-2 rounded-xl border-2 border-slate-900 bg-slate-900 text-white">Mediano</button>
+            <button type="button" onclick="selectTransitBtnSize('lg')" data-trsize="lg" class="tr-size-btn py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700">Grande</button>
+          </div>
+        </div>
       </div>
 
       <label id="ef-once-wrapper" class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 cursor-pointer select-none">
@@ -1073,25 +1101,29 @@
         <span>1 vez al mes (desaparece al presionarlo)</span>
       </label>
 
+      <label class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 cursor-pointer select-none">
+        <input type="checkbox" id="ef-show-hoy" checked class="rounded text-cyan-600 focus:ring-cyan-500" />
+        <span>Mostrar en pantalla principal (Hoy)</span>
+      </label>
+
       <div class="flex items-center gap-2 pt-1">
         <button id="btn-ef-delete" type="button" onclick="deleteFixedItem()" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
           Eliminar
         </button>
         <button type="button" onclick="saveFixedItemModal()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
-          Guardar
+          Guardar Cambios
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 5: AÑADIR BOTÓN RÁPIDO EN VARIABLES / LIBRE -->
-  <div id="modal-add-var-cat" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5">
+  <!-- MODAL 5: EDITAR O CREAR BOTÓN RÁPIDO EN VARIABLES / LIBRE (COLOR, TAMAÑO Y VISIBILIDAD) -->
+  <div id="modal-add-var-cat" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5 my-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-900">+ Botón Rápido (Variables)</h3>
+        <h3 id="modal-vc-title" class="text-base font-extrabold text-slate-900">🎨 Personalizar Botón (Variables)</h3>
         <button onclick="closeModal('modal-add-var-cat')" class="p-1 text-slate-400 hover:text-slate-700">✕</button>
       </div>
-      <p class="text-xs text-slate-500">Agrega una categoría rápida para descontar de <strong>Variables / Libre</strong> en 1–2 toques.</p>
 
       <div class="flex gap-2">
         <input type="text" id="vc-icon" maxlength="4" value="🍔" class="w-14 bg-slate-50 border border-slate-200 rounded-xl px-2 py-2.5 text-center text-lg outline-none" />
@@ -1100,21 +1132,31 @@
 
       <div>
         <label class="text-[11px] font-bold text-slate-600 block mb-1.5">Color del botón</label>
-        <div class="grid grid-cols-5 gap-2">
-          <button type="button" onclick="selectVarCatTheme('sky')" data-vctheme="sky" class="vc-theme-btn h-8 rounded-xl bg-sky-500 ring-2 ring-offset-2 ring-slate-900"></button>
-          <button type="button" onclick="selectVarCatTheme('purple')" data-vctheme="purple" class="vc-theme-btn h-8 rounded-xl bg-purple-600"></button>
-          <button type="button" onclick="selectVarCatTheme('rose')" data-vctheme="rose" class="vc-theme-btn h-8 rounded-xl bg-rose-500"></button>
-          <button type="button" onclick="selectVarCatTheme('amber')" data-vctheme="amber" class="vc-theme-btn h-8 rounded-xl bg-amber-500"></button>
-          <button type="button" onclick="selectVarCatTheme('emerald')" data-vctheme="emerald" class="vc-theme-btn h-8 rounded-xl bg-emerald-600"></button>
+        <div id="vc-color-swatches" class="grid grid-cols-8 gap-1.5"></div>
+      </div>
+
+      <div>
+        <label class="text-[11px] font-bold text-slate-600 block mb-1.5">Tamaño del botón</label>
+        <div class="grid grid-cols-3 gap-1.5 text-xs font-extrabold">
+          <button type="button" onclick="selectVarBtnSize('sm')" data-vcsize="sm" class="vc-size-btn py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700">Pequeño</button>
+          <button type="button" onclick="selectVarBtnSize('md')" data-vcsize="md" class="vc-size-btn py-2 rounded-xl border-2 border-slate-900 bg-slate-900 text-white">Mediano</button>
+          <button type="button" onclick="selectVarBtnSize('lg')" data-vcsize="lg" class="vc-size-btn py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700">Grande</button>
         </div>
       </div>
 
-      <button type="button" onclick="saveNewVarCategory()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs">
-        Agregar Botón Rápido
-      </button>
+      <label class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 cursor-pointer select-none">
+        <input type="checkbox" id="vc-show-hoy" checked class="rounded text-emerald-600 focus:ring-emerald-500" />
+        <span>Mostrar en pantalla principal (Hoy)</span>
+      </label>
 
-      <!-- Lista de botones actuales para poder quitar personalizados -->
-      <div id="vc-existing-list" class="pt-2 border-t border-slate-100 space-y-1.5 max-h-40 overflow-y-auto"></div>
+      <div class="flex items-center gap-2 pt-1">
+        <button id="btn-vc-delete" type="button" onclick="deleteCurrentVarCategory()" class="hidden py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+          Eliminar
+        </button>
+        <button type="button" onclick="saveVarCategoryModal()" class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs">
+          Guardar Botón
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1201,48 +1243,34 @@
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="hc-icon" class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl shrink-0">🌱</span>
           <div class="min-w-0">
-            <h3 id="hc-title" class="text-base font-extrabold text-slate-900 truncate">Historial del Hábito</h3>
-            <p id="hc-subtitle" class="text-[11px] text-slate-500">Toca cualquier día para marcar o desmarcar</p>
+            <h3 id="hc-title" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">Hábito</h3>
+            <p class="text-[11px] text-slate-500">Toca un día para marcar o desmarcar cumplimiento</p>
           </div>
         </div>
-        <button onclick="closeModal('modal-habit-calendar')" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">✕</button>
+        <button type="button" onclick="closeModal('modal-habit-calendar')" class="p-1.5 rounded-xl bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
       </div>
 
-      <!-- Navegación Mes del Hábito -->
       <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-2xl border border-slate-200/80">
-        <button type="button" onclick="shiftHabitCalendarMonth(-1)" class="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 font-extrabold text-slate-700">‹</button>
-        <span id="hc-month-label" class="text-sm font-extrabold text-slate-900 capitalize">Diciembre 2026</span>
-        <button type="button" onclick="shiftHabitCalendarMonth(1)" class="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 font-extrabold text-slate-700">›</button>
+        <button type="button" onclick="shiftHabitCalendarMonth(-1)" class="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 font-bold text-slate-700">‹</button>
+        <div class="text-center">
+          <p id="hc-month-label" class="text-xs sm:text-sm font-extrabold text-slate-900 capitalize">Diciembre 2026</p>
+          <p id="hc-month-count" class="text-[10px] font-bold text-emerald-700">0 día(s)</p>
+        </div>
+        <button type="button" onclick="shiftHabitCalendarMonth(1)" class="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 font-bold text-slate-700">›</button>
       </div>
 
-      <!-- Encabezados L M X J V S D -->
-      <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-extrabold text-slate-400">
+      <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-slate-400">
         <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
       </div>
-
-      <!-- Cuadrícula de Días del Mes -->
-      <div id="hc-days-grid" class="grid grid-cols-7 gap-1.5">
-        <!-- Días renderizados por JS -->
-      </div>
-
-      <!-- Resumen del Mes y Acción Extra -->
-      <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-        <div class="text-xs">
-          <span class="text-slate-500">Cumplidos este mes:</span>
-          <strong id="hc-month-count" class="text-emerald-700 font-extrabold ml-1">0 días</strong>
-        </div>
-        <button type="button" onclick="closeModal('modal-habit-calendar'); openAddCustomHabitModal();" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
-          + Añadir otro hábito
-        </button>
-      </div>
+      <div id="hc-days-grid" class="grid grid-cols-7 gap-1.5"></div>
     </div>
   </div>
 
-  <!-- MODAL 10: AÑADIR NUEVO HÁBITO PERSONALIZADO -->
+  <!-- MODAL 10: AÑADIR / EDITAR HÁBITO (CON COLOR, META Y VISIBILIDAD EN HOY) -->
   <div id="modal-add-custom-habit" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-900">+ Nuevo Hábito</h3>
+        <h3 id="modal-ch-title" class="text-base font-extrabold text-slate-900">+ Nuevo Hábito</h3>
         <button onclick="closeModal('modal-add-custom-habit')" class="p-1 text-slate-400">✕</button>
       </div>
 
@@ -1259,9 +1287,19 @@
         <input type="number" min="1" max="7" id="ch-days" value="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-emerald-500" />
       </div>
 
-      <button type="button" onclick="saveNewCustomHabit()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs">
-        Crear Hábito
-      </button>
+      <label class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 cursor-pointer select-none">
+        <input type="checkbox" id="ch-show-hoy" checked class="rounded text-emerald-600 focus:ring-emerald-500" />
+        <span>Mostrar en pantalla principal (Hoy)</span>
+      </label>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-ch-delete" type="button" onclick="deleteEditingCustomHabit()" class="hidden py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+          Eliminar
+        </button>
+        <button type="button" onclick="saveNewCustomHabit()" class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs">
+          Guardar Hábito
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1503,12 +1541,17 @@
         isUnifiedTransit: true,
         microUnit: 3.5,
         trufiUnit: 4.0,
+        microColor: "cyan",
+        trufiColor: "blue",
+        transitSize: "md",
         unitAmount: 3.5,
         monthlyBudget: 260,
         paidThisMonth: 0,
         tapCount: 0,
         oneTimeMonthly: false,
-        colorKey: "cyan"
+        showOnHoy: true,
+        colorKey: "cyan",
+        btnSize: "md"
       },
       {
         id: "fx_desayuno",
@@ -1519,7 +1562,9 @@
         paidThisMonth: 0,
         tapCount: 0,
         oneTimeMonthly: false,
-        colorKey: "indigo"
+        showOnHoy: true,
+        colorKey: "amber",
+        btnSize: "md"
       },
       {
         id: "fx_servicios",
@@ -1530,7 +1575,9 @@
         paidThisMonth: 0,
         tapCount: 0,
         oneTimeMonthly: true,
-        colorKey: "blue"
+        showOnHoy: true,
+        colorKey: "blue",
+        btnSize: "md"
       },
       {
         id: "fx_casa",
@@ -1541,7 +1588,9 @@
         paidThisMonth: 0,
         tapCount: 0,
         oneTimeMonthly: true,
-        colorKey: "violet"
+        showOnHoy: true,
+        colorKey: "purple",
+        btnSize: "md"
       },
       {
         id: "fx_gym",
@@ -1552,7 +1601,9 @@
         paidThisMonth: 0,
         tapCount: 0,
         oneTimeMonthly: true,
-        colorKey: "emerald"
+        showOnHoy: true,
+        colorKey: "emerald",
+        btnSize: "md"
       },
       {
         id: "fx_peluquero",
@@ -1563,33 +1614,119 @@
         paidThisMonth: 0,
         tapCount: 0,
         oneTimeMonthly: true,
-        colorKey: "rose"
+        showOnHoy: true,
+        colorKey: "rose",
+        btnSize: "md"
       }
     ];
 
     const DEFAULT_VAR_CATEGORIES = [
-      { id: "vc_aseo", icon: "🧴", name: "Aseo", theme: "sky", builtIn: true },
-      { id: "vc_gustitos", icon: "☕", name: "Gustitos", theme: "purple", builtIn: true },
-      { id: "vc_extra", icon: "🛍️", name: "Extra", theme: "rose", builtIn: true }
+      { id: "vc_aseo", icon: "🧴", name: "Aseo", theme: "cyan", btnSize: "md", showOnHoy: true, builtIn: true },
+      { id: "vc_gustitos", icon: "☕", name: "Gustitos", theme: "purple", btnSize: "md", showOnHoy: true, builtIn: true },
+      { id: "vc_extra", icon: "🛍️", name: "Extra", theme: "rose", btnSize: "md", showOnHoy: true, builtIn: true }
     ];
 
-    const VAR_BUTTON_THEMES = {
-      sky: "bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-sm shadow-sky-500/25 border border-sky-400/40",
-      purple: "bg-gradient-to-br from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white shadow-sm shadow-purple-500/25 border border-purple-400/40",
-      rose: "bg-gradient-to-br from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white shadow-sm shadow-rose-500/25 border border-rose-400/40",
-      amber: "bg-gradient-to-br from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-sm shadow-amber-500/25 border border-amber-400/40",
-      emerald: "bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-sm shadow-emerald-500/25 border border-emerald-400/40"
+    const BUTTON_COLOR_THEMES = {
+      slate: {
+        label: "Negro",
+        swatch: "bg-slate-900",
+        btn: "bg-slate-900 hover:bg-slate-800 text-white shadow-sm border border-slate-700/60",
+        pill: "bg-white/15 text-white",
+        bar: "bg-slate-800",
+        dot: "bg-slate-900"
+      },
+      cyan: {
+        label: "Cian",
+        swatch: "bg-cyan-500",
+        btn: "bg-gradient-to-br from-cyan-500 to-sky-600 hover:from-cyan-600 hover:to-sky-700 text-white shadow-sm shadow-cyan-500/25 border border-cyan-400/40",
+        pill: "bg-white/20 text-white",
+        bar: "bg-cyan-500",
+        dot: "bg-cyan-500"
+      },
+      blue: {
+        label: "Azul",
+        swatch: "bg-blue-600",
+        btn: "bg-gradient-to-br from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-sm shadow-blue-500/25 border border-blue-400/40",
+        pill: "bg-white/20 text-white",
+        bar: "bg-blue-500",
+        dot: "bg-blue-600"
+      },
+      indigo: {
+        label: "Índigo",
+        swatch: "bg-indigo-600",
+        btn: "bg-gradient-to-br from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-sm shadow-indigo-500/25 border border-indigo-400/40",
+        pill: "bg-white/20 text-white",
+        bar: "bg-indigo-500",
+        dot: "bg-indigo-600"
+      },
+      purple: {
+        label: "Violeta",
+        swatch: "bg-purple-600",
+        btn: "bg-gradient-to-br from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-sm shadow-purple-500/25 border border-purple-400/40",
+        pill: "bg-white/20 text-white",
+        bar: "bg-purple-500",
+        dot: "bg-purple-600"
+      },
+      emerald: {
+        label: "Verde",
+        swatch: "bg-emerald-500",
+        btn: "bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-sm shadow-emerald-500/25 border border-emerald-400/40",
+        pill: "bg-white/20 text-white",
+        bar: "bg-emerald-500",
+        dot: "bg-emerald-500"
+      },
+      rose: {
+        label: "Coral",
+        swatch: "bg-rose-500",
+        btn: "bg-gradient-to-br from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white shadow-sm shadow-rose-500/25 border border-rose-400/40",
+        pill: "bg-white/20 text-white",
+        bar: "bg-rose-500",
+        dot: "bg-rose-500"
+      },
+      amber: {
+        label: "Ámbar",
+        swatch: "bg-amber-500",
+        btn: "bg-gradient-to-br from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-sm shadow-amber-500/25 border border-amber-400/40",
+        pill: "bg-white/20 text-white",
+        bar: "bg-amber-500",
+        dot: "bg-amber-500"
+      }
     };
 
-    const FIXED_COLOR_PALETTE = [
-      { key: "cyan", bar: "bg-cyan-500", dot: "bg-cyan-500" },
-      { key: "indigo", bar: "bg-indigo-500", dot: "bg-indigo-500" },
-      { key: "violet", bar: "bg-violet-500", dot: "bg-violet-500" },
-      { key: "blue", bar: "bg-blue-500", dot: "bg-blue-500" },
-      { key: "emerald", bar: "bg-emerald-500", dot: "bg-emerald-500" },
-      { key: "rose", bar: "bg-pink-500", dot: "bg-pink-500" },
-      { key: "teal", bar: "bg-teal-500", dot: "bg-teal-500" }
-    ];
+    const COLOR_KEYS = Object.keys(BUTTON_COLOR_THEMES);
+
+    function getButtonThemeObj(key) {
+      if (key === "sky") return BUTTON_COLOR_THEMES.cyan;
+      if (key === "violet") return BUTTON_COLOR_THEMES.purple;
+      if (key === "teal") return BUTTON_COLOR_THEMES.emerald;
+      return BUTTON_COLOR_THEMES[key] || BUTTON_COLOR_THEMES.slate;
+    }
+
+    function getButtonSizeClasses(size, isGridSpan = true) {
+      if (size === "sm") {
+        return {
+          box: "p-2.5 rounded-xl",
+          icon: "text-sm",
+          title: "text-xs font-extrabold",
+          badge: "text-[11px] font-extrabold px-2 py-0.5 rounded-lg"
+        };
+      }
+      if (size === "lg") {
+        return {
+          box: `p-4 sm:p-5 rounded-2xl ${isGridSpan ? "col-span-2" : ""}`,
+          icon: "text-xl",
+          title: "text-sm sm:text-base font-black",
+          badge: "text-xs sm:text-sm font-black px-3 py-1 rounded-xl"
+        };
+      }
+      // "md" (default)
+      return {
+        box: "p-3.5 rounded-2xl",
+        icon: "text-lg",
+        title: "text-xs sm:text-sm font-extrabold",
+        badge: "text-xs font-extrabold px-2.5 py-1 rounded-xl"
+      };
+    }
 
     function getFixedBarStyle(item, idx) {
       const budget = Number(item.monthlyBudget) || 0;
@@ -1614,7 +1751,8 @@
         };
       }
 
-      const base = FIXED_COLOR_PALETTE.find((p) => p.key === item.colorKey) || FIXED_COLOR_PALETTE[idx % FIXED_COLOR_PALETTE.length];
+      const fallbackKey = COLOR_KEYS[(idx + 1) % COLOR_KEYS.length];
+      const base = getButtonThemeObj(item.colorKey || fallbackKey);
       return {
         barClass: base.bar,
         statusText: `${remPct}% disp.`,
@@ -1642,12 +1780,17 @@
           isUnifiedTransit: true,
           microUnit: Number(oldMicro?.unitAmount) || 3.5,
           trufiUnit: Number(oldTrufi?.unitAmount) || 4.0,
+          microColor: "cyan",
+          trufiColor: "blue",
+          transitSize: "md",
           unitAmount: Number(oldMicro?.unitAmount) || 3.5,
           monthlyBudget: mergedBudget,
           paidThisMonth: mergedPaid,
           tapCount: mergedTaps,
           oneTimeMonthly: false,
-          colorKey: "cyan"
+          showOnHoy: true,
+          colorKey: "cyan",
+          btnSize: "md"
         });
       }
 
@@ -1659,8 +1802,13 @@
           isUnifiedTransit: isTransit,
           microUnit: isTransit ? (Number(item.microUnit) || 3.5) : undefined,
           trufiUnit: isTransit ? (Number(item.trufiUnit) || 4.0) : undefined,
+          microColor: isTransit ? (item.microColor || "cyan") : undefined,
+          trufiColor: isTransit ? (item.trufiColor || "blue") : undefined,
+          transitSize: isTransit ? (item.transitSize || item.btnSize || "md") : undefined,
           oneTimeMonthly: typeof item.oneTimeMonthly === "boolean" ? item.oneTimeMonthly : defaultOnce,
-          colorKey: item.colorKey || FIXED_COLOR_PALETTE[idx % FIXED_COLOR_PALETTE.length].key
+          showOnHoy: typeof item.showOnHoy === "boolean" ? item.showOnHoy : true,
+          colorKey: item.colorKey || COLOR_KEYS[idx % COLOR_KEYS.length],
+          btnSize: item.btnSize || "md"
         };
       });
     }
@@ -1716,19 +1864,25 @@
     let activeTab = "hoy";
     let isEditFixedMode = false;
     let editingFixedItemId = null;
+    let selectedFixedColor = "slate";
+    let selectedFixedSize = "md";
+    let selectedMicroColor = "cyan";
+    let selectedTrufiColor = "blue";
+    let selectedTransitSize = "md";
 
-    // Estado de Agenda (Vista Día/Semana/Mes)
+    let isEditVarMode = false;
+    let editingVarCatId = null;
+    let selectedVarCatTheme = "cyan";
+    let selectedVarBtnSize = "md";
+
+    let editingCustomHabitId = null;
+    let activeHabitCalendarKey = null;
+    let habitCalendarMonthCursor = new Date();
+
     let agendaViewMode = "day";
     let agendaSelectedDate = getTodayISO();
     let selectedEventTag = "Personal";
     let selectedEventColor = "sky";
-
-    // Estado de Calendario de Hábitos en Gráficos
-    let activeHabitCalendarKey = null;
-    let habitCalendarMonthCursor = new Date();
-
-    // Estado de Nuevo Botón Variable
-    let selectedVarCatTheme = "sky";
 
     let builderDraft = null;
     let builderMidMonthOpen = false;
@@ -2147,7 +2301,7 @@
     };
 
     window.builderAddFixedRow = function () {
-      const nextColor = FIXED_COLOR_PALETTE[builderDraft.fixedItems.length % FIXED_COLOR_PALETTE.length].key;
+      const nextColor = COLOR_KEYS[builderDraft.fixedItems.length % COLOR_KEYS.length];
       builderDraft.fixedItems.push({
         id: "fx_" + Date.now(),
         icon: "📌",
@@ -2157,7 +2311,9 @@
         paidThisMonth: 0,
         tapCount: 0,
         oneTimeMonthly: true,
-        colorKey: nextColor
+        showOnHoy: true,
+        colorKey: nextColor,
+        btnSize: "md"
       });
       renderBudgetBuilderLists();
     };
@@ -2420,7 +2576,12 @@
             paidThisMonth: resetConsumptions ? 0 : (Number(i.paidThisMonth) || 0),
             tapCount: resetConsumptions ? 0 : (Number(i.tapCount) || 0),
             oneTimeMonthly: isTransit ? false : Boolean(i.oneTimeMonthly),
-            colorKey: i.colorKey || FIXED_COLOR_PALETTE[idx % FIXED_COLOR_PALETTE.length].key
+            showOnHoy: i.showOnHoy !== false,
+            colorKey: i.colorKey || COLOR_KEYS[idx % COLOR_KEYS.length],
+            btnSize: i.btnSize || "md",
+            microColor: i.microColor || "cyan",
+            trufiColor: i.trufiColor || "blue",
+            transitSize: i.transitSize || "md"
           };
         });
 
@@ -2445,31 +2606,40 @@
       f.monthlySavingsContribution = totalSavMonth;
       f.savingsCurrent = Number((savPrev + totalSavMonth).toFixed(2));
       f.varPlanItems = cleanVarPlan;
-
       if (resetConsumptions) {
         f.varSpent = 0;
       }
 
       closeModal("modal-budget-builder");
       persistState();
-      showToast("✅ Presupuesto guardado y estados actualizados");
+      showToast("✅ Presupuesto actualizado correctamente");
     };
 
-    // -------------------- ACCIONES DE GASTOS FIJOS --------------------
+    // -------------------- ACCIONES DE GASTOS FIJOS (COLOR, TAMAÑO Y EDICIÓN) --------------------
     window.toggleEditFixedMode = function () {
       isEditFixedMode = !isEditFixedMode;
       const btn = document.getElementById("btn-toggle-edit-fixed");
       const hint = document.getElementById("lbl-fixed-hint");
       if (isEditFixedMode) {
-        btn.textContent = "✅ Terminar edición";
+        btn.textContent = "✅ Listo";
         btn.className = "px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold transition-colors";
-        hint.textContent = "Toca cualquier botón para cambiar su monto o tarifa.";
+        hint.textContent = "Toca cualquier botón abajo para cambiar su color, tamaño o monto.";
       } else {
-        btn.textContent = "✏️ Editar montos";
+        btn.textContent = "🎨 Personalizar";
         btn.className = "px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors";
-        hint.textContent = "Presiona para descontar. Los pagos únicos desaparecen al pagarse.";
+        hint.textContent = "Personaliza color, tamaño o monto para Hoy.";
       }
       renderDinero();
+    };
+
+    window.setAllFixedButtonsSize = function (size) {
+      appState.finances.fixedItems.forEach((item) => {
+        item.btnSize = size;
+        if (item.isUnifiedTransit) item.transitSize = size;
+      });
+      persistState();
+      const label = size === "sm" ? "Pequeño" : size === "lg" ? "Grande" : "Mediano";
+      showToast(`Tamaño de botones fijos: ${label}`);
     };
 
     window.handleFixedCardTap = function (itemId) {
@@ -2479,27 +2649,169 @@
         tapFixedItem(itemId);
       }
     };
+    function renderColorSwatchesGrid(containerId, activeKey, onSelectFnName) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = COLOR_KEYS.map((key) => {
+        const obj = BUTTON_COLOR_THEMES[key];
+        const isSel = key === activeKey;
+        return `
+          <button
+            type="button"
+            title="${obj.label}"
+            onclick="${onSelectFnName}('${key}')"
+            class="h-7 rounded-xl ${obj.swatch} transition-transform ${isSel ? "ring-2 ring-offset-2 ring-slate-900 scale-105" : "opacity-85 hover:opacity-100"}"
+          ></button>
+        `;
+      }).join("");
+    }
 
-    window.tapTransitMode = function (mode) {
-      const transit = appState.finances.fixedItems.find((i) => i.isUnifiedTransit);
-      if (!transit) return;
-      const isTrufi = mode === "trufi";
-      const amt = isTrufi ? (Number(transit.trufiUnit) || 4.0) : (Number(transit.microUnit) || 3.5);
-      const label = isTrufi ? "Pasaje Trufi" : "Pasaje Micro";
+    window.selectFixedColor = function (key) {
+      selectedFixedColor = key;
+      renderColorSwatchesGrid("ef-color-swatches", selectedFixedColor, "selectFixedColor");
+    };
 
-      transit.paidThisMonth = Number(((Number(transit.paidThisMonth) || 0) + amt).toFixed(2));
-      transit.tapCount = (Number(transit.tapCount) || 0) + 1;
+    window.selectMicroColor = function (key) {
+      selectedMicroColor = key;
+      renderColorSwatchesGrid("ef-micro-swatches", selectedMicroColor, "selectMicroColor");
+    };
 
-      pushTransaction({
-        tank: "fijos",
-        subGroup: transit.name,
-        category: label,
-        note: `1 toque (${transit.tapCount}° viaje)`,
-        amount: amt
+    window.selectTrufiColor = function (key) {
+      selectedTrufiColor = key;
+      renderColorSwatchesGrid("ef-trufi-swatches", selectedTrufiColor, "selectTrufiColor");
+    };
+
+    window.selectFixedBtnSize = function (size) {
+      selectedFixedSize = size;
+      document.querySelectorAll(".ef-size-btn").forEach((btn) => {
+        btn.className = btn.dataset.efsize === size
+          ? "ef-size-btn py-2 rounded-xl border-2 border-slate-900 bg-slate-900 text-white"
+          : "ef-size-btn py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700";
       });
+    };
 
+    window.selectTransitBtnSize = function (size) {
+      selectedTransitSize = size;
+      document.querySelectorAll(".tr-size-btn").forEach((btn) => {
+        btn.className = btn.dataset.trsize === size
+          ? "tr-size-btn py-2 rounded-xl border-2 border-slate-900 bg-slate-900 text-white"
+          : "tr-size-btn py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700";
+      });
+    };
+
+    window.openEditFixedModal = function (itemId) {
+      editingFixedItemId = itemId;
+      const modalTitle = document.getElementById("modal-ef-title");
+      const delBtn = document.getElementById("btn-ef-delete");
+      const stdFields = document.getElementById("ef-standard-fields");
+      const trFields = document.getElementById("ef-transit-fields");
+      const onceWrap = document.getElementById("ef-once-wrapper");
+
+      if (itemId) {
+        const item = appState.finances.fixedItems.find((i) => i.id === itemId);
+        if (!item) return;
+        modalTitle.textContent = "🎨 Personalizar Gasto Fijo";
+        document.getElementById("ef-icon").value = item.icon || "📌";
+        document.getElementById("ef-name").value = item.name || "";
+        document.getElementById("ef-show-hoy").checked = item.showOnHoy !== false;
+
+        if (item.isUnifiedTransit) {
+          stdFields.classList.add("hidden");
+          trFields.classList.remove("hidden");
+          onceWrap.classList.add("hidden");
+          document.getElementById("ef-micro-rate").value = item.microUnit ?? 3.5;
+          document.getElementById("ef-trufi-rate").value = item.trufiUnit ?? 4.0;
+          document.getElementById("ef-transit-budget").value = item.monthlyBudget || 260;
+          selectedMicroColor = item.microColor || "cyan";
+          selectedTrufiColor = item.trufiColor || "blue";
+          renderColorSwatchesGrid("ef-micro-swatches", selectedMicroColor, "selectMicroColor");
+          renderColorSwatchesGrid("ef-trufi-swatches", selectedTrufiColor, "selectTrufiColor");
+          selectTransitBtnSize(item.transitSize || item.btnSize || "md");
+          delBtn.classList.add("hidden");
+        } else {
+          stdFields.classList.remove("hidden");
+          trFields.classList.add("hidden");
+          onceWrap.classList.remove("hidden");
+          document.getElementById("ef-unit").value = item.unitAmount || 0;
+          document.getElementById("ef-budget").value = item.monthlyBudget || 0;
+          document.getElementById("ef-once").checked = Boolean(item.oneTimeMonthly);
+          selectedFixedColor = item.colorKey || "slate";
+          renderColorSwatchesGrid("ef-color-swatches", selectedFixedColor, "selectFixedColor");
+          selectFixedBtnSize(item.btnSize || "md");
+          delBtn.classList.remove("hidden");
+        }
+      } else {
+        modalTitle.textContent = "+ Nuevo Gasto Fijo";
+        stdFields.classList.remove("hidden");
+        trFields.classList.add("hidden");
+        onceWrap.classList.remove("hidden");
+        document.getElementById("ef-icon").value = "📌";
+        document.getElementById("ef-name").value = "";
+        document.getElementById("ef-unit").value = "";
+        document.getElementById("ef-budget").value = "";
+        document.getElementById("ef-once").checked = true;
+        document.getElementById("ef-show-hoy").checked = true;
+        selectedFixedColor = COLOR_KEYS[appState.finances.fixedItems.length % COLOR_KEYS.length];
+        renderColorSwatchesGrid("ef-color-swatches", selectedFixedColor, "selectFixedColor");
+        selectFixedBtnSize("md");
+        delBtn.classList.add("hidden");
+      }
+      openModal("modal-edit-fixed");
+    };
+
+    window.saveFixedItemModal = function () {
+      const icon = document.getElementById("ef-icon").value.trim() || "📌";
+      const name = document.getElementById("ef-name").value.trim();
+      const showOnHoy = document.getElementById("ef-show-hoy").checked;
+      if (!name) return showToast("Escribe un nombre para el fijo.");
+
+      if (editingFixedItemId) {
+        const item = appState.finances.fixedItems.find((i) => i.id === editingFixedItemId);
+        if (item) {
+          item.icon = icon;
+          item.name = name;
+          item.showOnHoy = showOnHoy;
+          if (item.isUnifiedTransit) {
+            item.microUnit = Math.max(0.1, parseFloat(document.getElementById("ef-micro-rate").value) || 3.5);
+            item.trufiUnit = Math.max(0.1, parseFloat(document.getElementById("ef-trufi-rate").value) || 4.0);
+            item.unitAmount = item.microUnit;
+            item.monthlyBudget = Math.max(0, parseFloat(document.getElementById("ef-transit-budget").value) || 0);
+            item.microColor = selectedMicroColor;
+            item.trufiColor = selectedTrufiColor;
+            item.colorKey = selectedMicroColor;
+            item.transitSize = selectedTransitSize;
+            item.btnSize = selectedTransitSize;
+          } else {
+            const unit = Math.max(0, parseFloat(document.getElementById("ef-unit").value) || 0);
+            const budget = Math.max(0, parseFloat(document.getElementById("ef-budget").value) || unit);
+            item.unitAmount = unit;
+            item.monthlyBudget = budget;
+            item.oneTimeMonthly = document.getElementById("ef-once").checked;
+            item.colorKey = selectedFixedColor;
+            item.btnSize = selectedFixedSize;
+          }
+        }
+      } else {
+        const unit = Math.max(0, parseFloat(document.getElementById("ef-unit").value) || 0);
+        const budget = Math.max(0, parseFloat(document.getElementById("ef-budget").value) || unit);
+        appState.finances.fixedItems.push({
+          id: "fx_" + Date.now(),
+          icon,
+          name,
+          unitAmount: unit,
+          monthlyBudget: budget,
+          paidThisMonth: 0,
+          tapCount: 0,
+          oneTimeMonthly: document.getElementById("ef-once").checked,
+          showOnHoy,
+          colorKey: selectedFixedColor,
+          btnSize: selectedFixedSize
+        });
+      }
+
+      closeModal("modal-edit-fixed");
       persistState();
-      showToast(`${isTrufi ? "🚐" : "🚌"} ${label}: -${formatMoney(amt)}`);
+      showToast("Personalización guardada");
     };
 
     window.tapFixedItem = function (itemId) {
@@ -2541,98 +2853,6 @@
       showToast(`↩️ ${item.name} reactivado en Gastos Fijos`);
     };
 
-    window.openEditFixedModal = function (itemId) {
-      editingFixedItemId = itemId;
-      const modalTitle = document.getElementById("modal-ef-title");
-      const delBtn = document.getElementById("btn-ef-delete");
-      const stdFields = document.getElementById("ef-standard-fields");
-      const trFields = document.getElementById("ef-transit-fields");
-      const onceWrap = document.getElementById("ef-once-wrapper");
-
-      if (itemId) {
-        const item = appState.finances.fixedItems.find((i) => i.id === itemId);
-        if (!item) return;
-        modalTitle.textContent = "✏️ Editar Gasto Fijo";
-        document.getElementById("ef-icon").value = item.icon || "📌";
-        document.getElementById("ef-name").value = item.name || "";
-
-        if (item.isUnifiedTransit) {
-          stdFields.classList.add("hidden");
-          trFields.classList.remove("hidden");
-          onceWrap.classList.add("hidden");
-          document.getElementById("ef-micro-rate").value = item.microUnit ?? 3.5;
-          document.getElementById("ef-trufi-rate").value = item.trufiUnit ?? 4.0;
-          document.getElementById("ef-transit-budget").value = item.monthlyBudget || 260;
-          delBtn.classList.add("hidden");
-        } else {
-          stdFields.classList.remove("hidden");
-          trFields.classList.add("hidden");
-          onceWrap.classList.remove("hidden");
-          document.getElementById("ef-unit").value = item.unitAmount || 0;
-          document.getElementById("ef-budget").value = item.monthlyBudget || 0;
-          document.getElementById("ef-once").checked = Boolean(item.oneTimeMonthly);
-          delBtn.classList.remove("hidden");
-        }
-      } else {
-        modalTitle.textContent = "+ Nuevo Gasto Fijo";
-        stdFields.classList.remove("hidden");
-        trFields.classList.add("hidden");
-        onceWrap.classList.remove("hidden");
-        document.getElementById("ef-icon").value = "📌";
-        document.getElementById("ef-name").value = "";
-        document.getElementById("ef-unit").value = "";
-        document.getElementById("ef-budget").value = "";
-        document.getElementById("ef-once").checked = true;
-        delBtn.classList.add("hidden");
-      }
-      openModal("modal-edit-fixed");
-    };
-
-    window.saveFixedItemModal = function () {
-      const icon = document.getElementById("ef-icon").value.trim() || "📌";
-      const name = document.getElementById("ef-name").value.trim();
-      if (!name) return showToast("Escribe un nombre para el fijo.");
-
-      if (editingFixedItemId) {
-        const item = appState.finances.fixedItems.find((i) => i.id === editingFixedItemId);
-        if (item) {
-          item.icon = icon;
-          item.name = name;
-          if (item.isUnifiedTransit) {
-            item.microUnit = Math.max(0.1, parseFloat(document.getElementById("ef-micro-rate").value) || 3.5);
-            item.trufiUnit = Math.max(0.1, parseFloat(document.getElementById("ef-trufi-rate").value) || 4.0);
-            item.unitAmount = item.microUnit;
-            item.monthlyBudget = Math.max(0, parseFloat(document.getElementById("ef-transit-budget").value) || 0);
-          } else {
-            const unit = Math.max(0, parseFloat(document.getElementById("ef-unit").value) || 0);
-            const budget = Math.max(0, parseFloat(document.getElementById("ef-budget").value) || unit);
-            item.unitAmount = unit;
-            item.monthlyBudget = budget;
-            item.oneTimeMonthly = document.getElementById("ef-once").checked;
-          }
-        }
-      } else {
-        const unit = Math.max(0, parseFloat(document.getElementById("ef-unit").value) || 0);
-        const budget = Math.max(0, parseFloat(document.getElementById("ef-budget").value) || unit);
-        const nextColor = FIXED_COLOR_PALETTE[appState.finances.fixedItems.length % FIXED_COLOR_PALETTE.length].key;
-        appState.finances.fixedItems.push({
-          id: "fx_" + Date.now(),
-          icon,
-          name,
-          unitAmount: unit,
-          monthlyBudget: budget,
-          paidThisMonth: 0,
-          tapCount: 0,
-          oneTimeMonthly: document.getElementById("ef-once").checked,
-          colorKey: nextColor
-        });
-      }
-
-      closeModal("modal-edit-fixed");
-      persistState();
-      showToast("Gasto fijo guardado");
-    };
-
     window.deleteFixedItem = function () {
       if (!editingFixedItemId) return;
       appState.finances.fixedItems = appState.finances.fixedItems.filter((i) => i.id !== editingFixedItemId);
@@ -2641,91 +2861,176 @@
       showToast("Gasto fijo eliminado");
     };
 
-    // -------------------- BOTONES RÁPIDOS PERSONALIZABLES EN VARIABLES / LIBRE --------------------
-    window.openAddVarCategoryModal = function () {
-      document.getElementById("vc-icon").value = "🍔";
-      document.getElementById("vc-name").value = "";
-      selectVarCatTheme("sky");
-      renderExistingVarCatsInModal();
+    window.toggleEditVarMode = function () {
+      isEditVarMode = !isEditVarMode;
+      const btn = document.getElementById("btn-toggle-edit-var");
+      if (isEditVarMode) {
+        btn.textContent = "✅ Listo";
+        btn.className = "px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold transition-colors";
+        showToast("Toca cualquier botón de Variables para editar su color o tamaño");
+      } else {
+        btn.textContent = "🎨 Personalizar";
+        btn.className = "px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors";
+      }
+      renderDinero();
+    };
+
+    window.setAllVarButtonsSize = function (size) {
+      if (!Array.isArray(appState.finances.varCategories)) {
+        appState.finances.varCategories = JSON.parse(JSON.stringify(DEFAULT_VAR_CATEGORIES));
+      }
+      appState.finances.varCategories.forEach((vc) => {
+        vc.btnSize = size;
+      });
+      persistState();
+      const label = size === "sm" ? "Pequeño" : size === "lg" ? "Grande" : "Mediano";
+      showToast(`Tamaño de botones variables: ${label}`);
+    };
+
+    window.handleVarCardDineroTap = function (id, name) {
+      if (isEditVarMode) {
+        openEditVarCategoryModal(id);
+      } else {
+        addVariableFromDinero(name);
+      }
+    };
+
+    window.openEditVarCategoryModal = function (catId) {
+      editingVarCatId = catId;
+      const titleEl = document.getElementById("modal-vc-title");
+      const delBtn = document.getElementById("btn-vc-delete");
+
+      if (catId) {
+        const list = appState.finances.varCategories || DEFAULT_VAR_CATEGORIES;
+        const cat = list.find((c) => c.id === catId);
+        if (!cat) return;
+        titleEl.textContent = "🎨 Personalizar Botón";
+        document.getElementById("vc-icon").value = cat.icon || "💸";
+        document.getElementById("vc-name").value = cat.name || "";
+        document.getElementById("vc-show-hoy").checked = cat.showOnHoy !== false;
+        selectVarCatTheme(cat.theme || "cyan");
+        selectVarBtnSize(cat.btnSize || "md");
+        if (list.length > 1) delBtn.classList.remove("hidden");
+        else delBtn.classList.add("hidden");
+      } else {
+        titleEl.textContent = "+ Nuevo Botón (Variables)";
+        document.getElementById("vc-icon").value = "🍔";
+        document.getElementById("vc-name").value = "";
+        document.getElementById("vc-show-hoy").checked = true;
+        selectVarCatTheme("cyan");
+        selectVarBtnSize("md");
+        delBtn.classList.add("hidden");
+      }
       openModal("modal-add-var-cat");
     };
 
     window.selectVarCatTheme = function (theme) {
       selectedVarCatTheme = theme;
-      document.querySelectorAll(".vc-theme-btn").forEach((btn) => {
-        if (btn.dataset.vctheme === theme) {
-          btn.classList.add("ring-2", "ring-offset-2", "ring-slate-900");
-        } else {
-          btn.classList.remove("ring-2", "ring-offset-2", "ring-slate-900");
-        }
+      renderColorSwatchesGrid("vc-color-swatches", selectedVarCatTheme, "selectVarCatTheme");
+    };
+
+    window.selectVarBtnSize = function (size) {
+      selectedVarBtnSize = size;
+      document.querySelectorAll(".vc-size-btn").forEach((btn) => {
+        btn.className = btn.dataset.vcsize === size
+          ? "vc-size-btn py-2 rounded-xl border-2 border-slate-900 bg-slate-900 text-white"
+          : "vc-size-btn py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700";
       });
     };
 
-    function renderExistingVarCatsInModal() {
-      const list = appState.finances.varCategories || DEFAULT_VAR_CATEGORIES;
-      const el = document.getElementById("vc-existing-list");
-      el.innerHTML = `
-        <p class="text-[10px] font-bold uppercase text-slate-400">Botones activos en Variables:</p>
-        ${list.map((c) => `
-          <div class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/70 text-xs">
-            <span class="font-bold text-slate-800">${escapeHtml(c.icon)} ${escapeHtml(c.name)}</span>
-            ${list.length > 1 ? `<button type="button" onclick="removeVarCategory('${c.id}')" class="text-rose-600 hover:underline text-[11px] font-bold">Quitar</button>` : ""}
-          </div>
-        `).join("")}
-      `;
-    }
-
-    window.saveNewVarCategory = function () {
+    window.saveVarCategoryModal = function () {
       const icon = document.getElementById("vc-icon").value.trim() || "💸";
       const name = document.getElementById("vc-name").value.trim();
+      const showOnHoy = document.getElementById("vc-show-hoy").checked;
       if (!name) return showToast("Escribe un nombre para el botón.");
 
       if (!Array.isArray(appState.finances.varCategories)) {
         appState.finances.varCategories = JSON.parse(JSON.stringify(DEFAULT_VAR_CATEGORIES));
       }
-      appState.finances.varCategories.push({
-        id: "vc_" + Date.now(),
-        icon,
-        name,
-        theme: selectedVarCatTheme || "sky",
-        builtIn: false
-      });
+
+      if (editingVarCatId) {
+        const cat = appState.finances.varCategories.find((c) => c.id === editingVarCatId);
+        if (cat) {
+          cat.icon = icon;
+          cat.name = name;
+          cat.theme = selectedVarCatTheme;
+          cat.btnSize = selectedVarBtnSize;
+          cat.showOnHoy = showOnHoy;
+        }
+      } else {
+        appState.finances.varCategories.push({
+          id: "vc_" + Date.now(),
+          icon,
+          name,
+          theme: selectedVarCatTheme,
+          btnSize: selectedVarBtnSize,
+          showOnHoy,
+          builtIn: false
+        });
+      }
 
       closeModal("modal-add-var-cat");
       persistState();
-      showToast(`✅ Botón "${icon} ${name}" agregado a Variables`);
+      showToast("Botón guardado");
     };
 
-    window.removeVarCategory = function (id) {
+    window.deleteCurrentVarCategory = function () {
+      if (!editingVarCatId) return;
       const list = appState.finances.varCategories || [];
-      if (list.length <= 1) return showToast("Debe quedar al menos 1 botón.");
-      appState.finances.varCategories = list.filter((c) => c.id !== id);
-      renderExistingVarCatsInModal();
+      if (list.length <= 1) return showToast("Debe quedar al menos 1 botón");
+      appState.finances.varCategories = list.filter((c) => c.id !== editingVarCatId);
+      closeModal("modal-add-var-cat");
       persistState();
       showToast("Botón eliminado");
     };
 
-    // -------------------- ACCIONES DE VARIABLES, AHORRO Y EXTRAS --------------------
-    function logVariableExpense(amount, category, note) {
-      if (!amount || amount <= 0) return showToast("Ingresa un monto válido.");
-      appState.finances.varSpent = Number(((Number(appState.finances.varSpent) || 0) + amount).toFixed(2));
+    window.tapTransitMode = function (mode) {
+      const transitItem = appState.finances.fixedItems.find((i) => i.isUnifiedTransit || i.id === "fx_pasajes");
+      if (!transitItem) return;
+      const isTrufi = mode === "trufi";
+      const amt = isTrufi ? (Number(transitItem.trufiUnit) || 4.0) : (Number(transitItem.microUnit) || 3.5);
+      const label = isTrufi ? "Trufi" : "Micro";
+      const icon = isTrufi ? "🚐" : "🚌";
+
+      transitItem.paidThisMonth = Number(((Number(transitItem.paidThisMonth) || 0) + amt).toFixed(2));
+      transitItem.tapCount = (Number(transitItem.tapCount) || 0) + 1;
+
+      pushTransaction({
+        tank: "fijos",
+        subGroup: transitItem.name,
+        category: label,
+        note: `Pasaje ${label} (1 toque)`,
+        amount: amt
+      });
+
+      persistState();
+      showToast(`${icon} ${label}: -${formatMoney(amt)}`);
+    };
+
+    window.logVariableExpense = function (amt, category, note = "") {
+      const val = Number(amt) || 0;
+      if (val <= 0) return showToast("Ingresa un monto válido.");
+      appState.finances.varSpent = Number(((Number(appState.finances.varSpent) || 0) + val).toFixed(2));
       pushTransaction({
         tank: "libre",
         subGroup: category,
         category,
         note: note || category,
-        amount
+        amount: val
       });
       persistState();
-      showToast(`-${formatMoney(amount)} en ${category}`);
-    }
+      showToast(`💸 ${category}: -${formatMoney(val)}`);
+    };
 
     window.addVariableFromHoy = function (cat) {
       const amtEl = document.getElementById("hoy-var-amount");
       const noteEl = document.getElementById("hoy-var-note");
       const amt = parseFloat(amtEl.value);
       const note = noteEl.value.trim();
-      if (!amt || amt <= 0) return showToast("Escribe el monto primero.");
+      if (!amt || amt <= 0) {
+        amtEl.focus();
+        return showToast("Escribe el monto primero.");
+      }
       amtEl.value = "";
       noteEl.value = "";
       logVariableExpense(amt, cat, note);
@@ -2736,7 +3041,10 @@
       const noteEl = document.getElementById("din-var-note");
       const amt = parseFloat(amtEl.value);
       const note = noteEl.value.trim();
-      if (!amt || amt <= 0) return showToast("Escribe el monto primero.");
+      if (!amt || amt <= 0) {
+        amtEl.focus();
+        return showToast("Escribe el monto primero.");
+      }
       amtEl.value = "";
       noteEl.value = "";
       logVariableExpense(amt, cat, note);
@@ -3151,33 +3459,6 @@
       document.getElementById("hc-month-count").textContent = `${monthCompletedCount} día(s)`;
     }
 
-    window.openAddCustomHabitModal = function () {
-      document.getElementById("ch-icon").value = "🧘";
-      document.getElementById("ch-name").value = "";
-      document.getElementById("ch-days").value = 5;
-      openModal("modal-add-custom-habit");
-    };
-
-    window.saveNewCustomHabit = function () {
-      const icon = document.getElementById("ch-icon").value.trim() || "✨";
-      const name = document.getElementById("ch-name").value.trim();
-      const targetDays = Math.min(7, Math.max(1, parseInt(document.getElementById("ch-days").value, 10) || 5));
-      if (!name) return showToast("Escribe el nombre del hábito.");
-
-      if (!Array.isArray(appState.habits.customList)) appState.habits.customList = [];
-      appState.habits.customList.push({
-        id: "ch_" + Date.now(),
-        icon,
-        name,
-        targetDays,
-        logs: []
-      });
-
-      closeModal("modal-add-custom-habit");
-      persistState();
-      showToast(`✅ Hábito "${name}" agregado`);
-    };
-
     window.openHabitGoalsModal = function () {
       const g = appState.habits.goals;
       document.getElementById("goal-knowledge-days").value = g.knowledgeDays || 5;
@@ -3199,6 +3480,71 @@
       closeModal("modal-habit-goals");
       persistState();
       showToast("Metas de hábitos actualizadas");
+    };
+
+    window.openAddCustomHabitModal = function (habitId = null) {
+      editingCustomHabitId = habitId;
+      const titleEl = document.getElementById("modal-ch-title");
+      const delBtn = document.getElementById("btn-ch-delete");
+      if (habitId) {
+        const ch = (appState.habits.customList || []).find((c) => c.id === habitId);
+        if (!ch) return;
+        titleEl.textContent = "🎨 Editar Hábito";
+        document.getElementById("ch-icon").value = ch.icon || "🧘";
+        document.getElementById("ch-name").value = ch.name || "";
+        document.getElementById("ch-days").value = ch.targetDays || 5;
+        document.getElementById("ch-show-hoy").checked = ch.showOnHoy !== false;
+        delBtn.classList.remove("hidden");
+      } else {
+        titleEl.textContent = "+ Nuevo Hábito";
+        document.getElementById("ch-icon").value = "🧘";
+        document.getElementById("ch-name").value = "";
+        document.getElementById("ch-days").value = 5;
+        document.getElementById("ch-show-hoy").checked = true;
+        delBtn.classList.add("hidden");
+      }
+      openModal("modal-add-custom-habit");
+    };
+
+    window.saveNewCustomHabit = function () {
+      const icon = document.getElementById("ch-icon").value.trim() || "✨";
+      const name = document.getElementById("ch-name").value.trim();
+      const targetDays = Math.min(7, Math.max(1, parseInt(document.getElementById("ch-days").value, 10) || 5));
+      const showOnHoy = document.getElementById("ch-show-hoy").checked;
+      if (!name) return showToast("Escribe un nombre para el hábito.");
+
+      if (!Array.isArray(appState.habits.customList)) appState.habits.customList = [];
+
+      if (editingCustomHabitId) {
+        const ch = appState.habits.customList.find((c) => c.id === editingCustomHabitId);
+        if (ch) {
+          ch.icon = icon;
+          ch.name = name;
+          ch.targetDays = targetDays;
+          ch.showOnHoy = showOnHoy;
+        }
+      } else {
+        appState.habits.customList.push({
+          id: "ch_" + Date.now(),
+          icon,
+          name,
+          targetDays,
+          showOnHoy,
+          logs: []
+        });
+      }
+
+      closeModal("modal-add-custom-habit");
+      persistState();
+      showToast("Hábito guardado");
+    };
+
+    window.deleteEditingCustomHabit = function () {
+      if (!editingCustomHabitId) return;
+      appState.habits.customList = (appState.habits.customList || []).filter((c) => c.id !== editingCustomHabitId);
+      closeModal("modal-add-custom-habit");
+      persistState();
+      showToast("Hábito eliminado");
     };
 
     // -------------------- AGENDA (ESTILO CALENDARIO MODERNO DÍA / SEMANA / MES) --------------------
@@ -3962,8 +4308,12 @@ Orden: "${text}"`;
         `).join("");
       }
 
-      // 2. Hábitos del Día (4 pilares + personalizados)
-      const allHabits = getAllHabitDefinitions();
+      // 2. Hábitos del Día (solo los marcados para mostrarse en Hoy)
+      const allHabits = getAllHabitDefinitions().filter((h) => {
+        if (h.isCore) return true;
+        const customObj = (appState.habits.customList || []).find((c) => c.id === h.key);
+        return !customObj || customObj.showOnHoy !== false;
+      });
       let completedTodayCount = 0;
       const habitsGrid = document.getElementById("hoy-habits-grid");
       habitsGrid.innerHTML = allHabits.map((p) => {
@@ -4009,26 +4359,31 @@ Orden: "${text}"`;
 
       document.getElementById("hoy-habits-summary").textContent = `${completedTodayCount} de ${allHabits.length} completados hoy`;
 
-      // 3. Botones Rápidos Grandes y Llamativos de Gastos Fijos en Hoy
+      // 3. Botones Rápidos de Gastos Fijos en Hoy (con color y tamaño configurados en Dinero)
       const chipsEl = document.getElementById("hoy-fixed-chips");
       const chipsHtml = [];
 
       appState.finances.fixedItems.forEach((item) => {
+        if (item.showOnHoy === false) return;
+
         if (item.isUnifiedTransit) {
+          const microTh = getButtonThemeObj(item.microColor || "cyan");
+          const trufiTh = getButtonThemeObj(item.trufiColor || "blue");
+          const sz = getButtonSizeClasses(item.transitSize || item.btnSize || "md", true);
           chipsHtml.push(`
-            <button type="button" onclick="tapTransitMode('micro')" class="active:scale-95 transition-all p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-600 hover:from-cyan-600 hover:to-sky-700 text-white shadow-sm shadow-cyan-500/25 flex items-center justify-between gap-2">
+            <button type="button" onclick="tapTransitMode('micro')" class="active:scale-95 transition-all ${sz.box} ${microTh.btn} flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="text-lg">🚌</span>
-                <span class="text-xs sm:text-sm font-black truncate">Micro</span>
+                <span class="${sz.icon}">🚌</span>
+                <span class="${sz.title} truncate">Micro</span>
               </div>
-              <span class="text-xs sm:text-sm font-extrabold bg-white/20 px-2.5 py-1 rounded-xl shrink-0">${formatMoney(item.microUnit ?? 3.5)}</span>
+              <span class="${sz.badge} ${microTh.pill} shrink-0">${formatMoney(item.microUnit ?? 3.5)}</span>
             </button>
-            <button type="button" onclick="tapTransitMode('trufi')" class="active:scale-95 transition-all p-3.5 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-sm shadow-blue-500/25 flex items-center justify-between gap-2">
+            <button type="button" onclick="tapTransitMode('trufi')" class="active:scale-95 transition-all ${sz.box} ${trufiTh.btn} flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="text-lg">🚐</span>
-                <span class="text-xs sm:text-sm font-black truncate">Trufi</span>
+                <span class="${sz.icon}">🚐</span>
+                <span class="${sz.title} truncate">Trufi</span>
               </div>
-              <span class="text-xs sm:text-sm font-extrabold bg-white/20 px-2.5 py-1 rounded-xl shrink-0">${formatMoney(item.trufiUnit ?? 4.0)}</span>
+              <span class="${sz.badge} ${trufiTh.pill} shrink-0">${formatMoney(item.trufiUnit ?? 4.0)}</span>
             </button>
           `);
           return;
@@ -4037,13 +4392,15 @@ Orden: "${text}"`;
         const isPaidOnce = item.oneTimeMonthly && ((Number(item.paidThisMonth) || 0) >= (Number(item.monthlyBudget) || 0) || (Number(item.tapCount) || 0) > 0);
         if (isPaidOnce) return;
 
+        const th = getButtonThemeObj(item.colorKey || "slate");
+        const sz = getButtonSizeClasses(item.btnSize || "md", true);
         chipsHtml.push(`
-          <button type="button" onclick="tapFixedItem('${item.id}')" class="active:scale-95 transition-all p-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white shadow-sm flex items-center justify-between gap-2">
+          <button type="button" onclick="tapFixedItem('${item.id}')" class="active:scale-95 transition-all ${sz.box} ${th.btn} flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="text-lg">${escapeHtml(item.icon)}</span>
-              <span class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(item.name)}</span>
+              <span class="${sz.icon}">${escapeHtml(item.icon)}</span>
+              <span class="${sz.title} truncate">${escapeHtml(item.name)}</span>
             </div>
-            <span class="text-xs font-extrabold bg-white/15 px-2.5 py-1 rounded-xl shrink-0">${formatMoney(item.unitAmount)}</span>
+            <span class="${sz.badge} ${th.pill} shrink-0">${formatMoney(item.unitAmount)}</span>
           </button>
         `);
       });
@@ -4052,15 +4409,16 @@ Orden: "${text}"`;
         ? chipsHtml.join("")
         : `<span class="col-span-2 text-xs text-emerald-700 font-bold py-2">✓ Todos tus gastos fijos del mes están al día.</span>`;
 
-      // 4. Botones Rápidos Llamativos de Variables / Libre en Hoy
-      const varCats = appState.finances.varCategories || DEFAULT_VAR_CATEGORIES;
+      // 4. Botones Rápidos de Variables / Libre en Hoy (con color y tamaño configurados en Dinero)
+      const varCats = (appState.finances.varCategories || DEFAULT_VAR_CATEGORIES).filter((vc) => vc.showOnHoy !== false);
       const hoyVarGrid = document.getElementById("hoy-var-buttons-grid");
       hoyVarGrid.innerHTML = varCats.map((vc) => {
-        const cls = VAR_BUTTON_THEMES[vc.theme] || VAR_BUTTON_THEMES.sky;
+        const th = getButtonThemeObj(vc.theme || "cyan");
+        const sz = getButtonSizeClasses(vc.btnSize || "md", true);
         return `
-          <button type="button" onclick="addVariableFromHoy('${escapeHtml(vc.name)}')" class="active:scale-95 transition-all py-3.5 px-3 rounded-2xl ${cls} text-xs sm:text-sm font-black flex items-center justify-center gap-1.5">
-            <span class="text-base">${escapeHtml(vc.icon)}</span>
-            <span class="truncate">${escapeHtml(vc.name)}</span>
+          <button type="button" onclick="addVariableFromHoy('${escapeHtml(vc.name)}')" class="active:scale-95 transition-all ${sz.box} ${th.btn} flex items-center justify-center gap-1.5">
+            <span class="${sz.icon}">${escapeHtml(vc.icon)}</span>
+            <span class="${sz.title} truncate">${escapeHtml(vc.name)}</span>
           </button>
         `;
       }).join("");
@@ -4092,6 +4450,9 @@ Orden: "${text}"`;
 
       f.fixedItems.forEach((item, idx) => {
         if (item.isUnifiedTransit) {
+          const microTh = getButtonThemeObj(item.microColor || "cyan");
+          const trufiTh = getButtonThemeObj(item.trufiColor || "blue");
+          const sz = getButtonSizeClasses(item.transitSize || item.btnSize || "md", false);
           if (isEditFixedMode) {
             activeCards.push(`
               <div onclick="openEditFixedModal('${item.id}')" class="col-span-2 sm:col-span-3 cursor-pointer p-3.5 rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50/50 flex items-center justify-between">
@@ -4102,24 +4463,24 @@ Orden: "${text}"`;
                     <p class="text-[10px] text-amber-800">Micro ${formatMoney(item.microUnit ?? 3.5)} • Trufi ${formatMoney(item.trufiUnit ?? 4.0)} • Presup: ${formatMoney(item.monthlyBudget)}</p>
                   </div>
                 </div>
-                <span class="text-xs font-extrabold text-amber-800">✏️ Editar</span>
+                <span class="text-xs font-extrabold text-amber-800">🎨 Editar</span>
               </div>
             `);
           } else {
             activeCards.push(`
-              <div class="col-span-2 sm:col-span-3 p-3 rounded-2xl bg-cyan-50/80 border border-cyan-200 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="col-span-2 sm:col-span-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2">
                   <span class="text-lg">${escapeHtml(item.icon)}</span>
                   <div>
-                    <p class="text-xs font-extrabold text-cyan-950">${escapeHtml(item.name)}</p>
-                    <p class="text-[10px] text-cyan-800">Gastado: ${formatMoney(item.paidThisMonth)} de ${formatMoney(item.monthlyBudget)}</p>
+                    <p class="text-xs font-extrabold text-slate-900">${escapeHtml(item.name)} ${item.showOnHoy === false ? '<span class="text-[10px] text-slate-400">(Oculto en Hoy)</span>' : ''}</p>
+                    <p class="text-[10px] text-slate-500">Gastado: ${formatMoney(item.paidThisMonth)} de ${formatMoney(item.monthlyBudget)}</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="tapTransitMode('micro')" class="active:scale-95 transition-all px-3.5 py-2.5 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-600 text-white text-xs sm:text-sm font-black shadow-xs">
+                  <button type="button" onclick="tapTransitMode('micro')" class="active:scale-95 transition-all ${sz.box} ${microTh.btn} ${sz.title}">
                     🚌 Micro ${formatMoney(item.microUnit ?? 3.5)}
                   </button>
-                  <button type="button" onclick="tapTransitMode('trufi')" class="active:scale-95 transition-all px-3.5 py-2.5 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white text-xs sm:text-sm font-black shadow-xs">
+                  <button type="button" onclick="tapTransitMode('trufi')" class="active:scale-95 transition-all ${sz.box} ${trufiTh.btn} ${sz.title}">
                     🚐 Trufi ${formatMoney(item.trufiUnit ?? 4.0)}
                   </button>
                 </div>
@@ -4135,16 +4496,17 @@ Orden: "${text}"`;
           return;
         }
 
-        const pal = FIXED_COLOR_PALETTE.find((p) => p.key === item.colorKey) || FIXED_COLOR_PALETTE[idx % FIXED_COLOR_PALETTE.length];
+        const th = getButtonThemeObj(item.colorKey || COLOR_KEYS[idx % COLOR_KEYS.length]);
+        const sz = getButtonSizeClasses(item.btnSize || "md", true);
         activeCards.push(`
-          <button type="button" onclick="handleFixedCardTap('${item.id}')" class="active:scale-95 transition-all p-3.5 rounded-2xl border text-left flex flex-col justify-between ${isEditFixedMode ? "border-dashed border-amber-400 bg-amber-50/50" : "border-slate-200 bg-slate-900 text-white shadow-xs"}">
+          <button type="button" onclick="handleFixedCardTap('${item.id}')" class="active:scale-95 transition-all ${sz.box} text-left flex flex-col justify-between ${isEditFixedMode ? "border-2 border-dashed border-amber-400 bg-amber-50/60" : th.btn}">
             <div class="flex items-center justify-between gap-1 w-full">
-              <span class="text-base">${escapeHtml(item.icon)}</span>
-              <span class="w-2.5 h-2.5 rounded-full ${pal.dot}"></span>
+              <span class="${sz.icon}">${escapeHtml(item.icon)}</span>
+              <span class="w-2.5 h-2.5 rounded-full ${isEditFixedMode ? th.dot : "bg-white/60"}"></span>
             </div>
-            <p class="text-xs sm:text-sm font-extrabold ${isEditFixedMode ? "text-slate-900" : "text-white"} truncate w-full mt-1.5">${escapeHtml(item.name)}</p>
-            <p class="text-xs font-extrabold ${isEditFixedMode ? "text-amber-700" : "text-emerald-300"} mt-0.5">
-              ${isEditFixedMode ? "✏️ " : ""}${formatMoney(item.unitAmount)}
+            <p class="${sz.title} ${isEditFixedMode ? "text-slate-900" : "text-white"} truncate w-full mt-1.5">${escapeHtml(item.name)}</p>
+            <p class="text-xs font-extrabold ${isEditFixedMode ? "text-amber-700" : "text-white/90"} mt-0.5">
+              ${isEditFixedMode ? "🎨 " : ""}${formatMoney(item.unitAmount)}
             </p>
           </button>
         `);
@@ -4154,15 +4516,16 @@ Orden: "${text}"`;
         ? activeCards.join("")
         : `<p class="col-span-full text-xs text-emerald-700 font-semibold py-2">✓ Todos los gastos fijos están pagados este mes.</p>`;
 
-      // Botones rápidos de Variables / Libre en Dinero
+      // Botones rápidos de Variables / Libre en Dinero (con color, tamaño y modo personalizar)
       const varCats = f.varCategories || DEFAULT_VAR_CATEGORIES;
       const dinVarGrid = document.getElementById("din-var-buttons-grid");
       dinVarGrid.innerHTML = varCats.map((vc) => {
-        const cls = VAR_BUTTON_THEMES[vc.theme] || VAR_BUTTON_THEMES.sky;
+        const th = getButtonThemeObj(vc.theme || "cyan");
+        const sz = getButtonSizeClasses(vc.btnSize || "md", true);
         return `
-          <button type="button" onclick="addVariableFromDinero('${escapeHtml(vc.name)}')" class="active:scale-95 transition-all py-3.5 px-3 rounded-2xl ${cls} text-xs sm:text-sm font-black flex items-center justify-center gap-1.5">
-            <span class="text-base">${escapeHtml(vc.icon)}</span>
-            <span class="truncate">${escapeHtml(vc.name)}</span>
+          <button type="button" onclick="handleVarCardDineroTap('${vc.id}', '${escapeHtml(vc.name)}')" class="active:scale-95 transition-all ${sz.box} ${isEditVarMode ? "border-2 border-dashed border-amber-400 bg-amber-50/60 text-slate-900" : th.btn} flex items-center justify-center gap-1.5">
+            <span class="${sz.icon}">${escapeHtml(vc.icon)}</span>
+            <span class="${sz.title} truncate">${isEditVarMode ? "🎨 " : ""}${escapeHtml(vc.name)}</span>
           </button>
         `;
       }).join("");
@@ -4263,6 +4626,7 @@ Orden: "${text}"`;
                 <div class="flex items-center gap-1.5">
                   <p class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(p.title)}</p>
                   <span class="text-[10px] text-blue-600 font-bold">📅 Ver mes</span>
+                  ${!p.isCore ? `<button type="button" onclick="event.stopPropagation(); openAddCustomHabitModal('${p.key}')" class="text-[10px] text-slate-500 hover:text-slate-900 font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200">🎨 Editar</button>` : ""}
                 </div>
                 <div class="mt-1">${statusBadge}</div>
               </div>
