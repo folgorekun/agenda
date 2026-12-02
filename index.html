@@ -7,15 +7,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Claridad" />
-  <title>Claridad — Finanzas, Hábitos, Agenda e Informes</title>
+  <title>Claridad — Hoy, Agenda, Dinero y Gráficos</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Fuente Inter -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     body {
@@ -28,7 +28,7 @@
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
 
-    /* Olas líquidas animadas */
+    /* Olas líquidas SVG */
     @keyframes waveLeft {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -49,14 +49,14 @@
       transition: transform 0.8s cubic-bezier(0.34, 1.36, 0.64, 1);
     }
     .glass-sheen {
-      background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0) 100%);
+      background: linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0) 100%);
       pointer-events: none;
     }
 
     /* Animaciones de estados de salud en Hábitos */
     @keyframes brainPulseGood {
       0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(99, 102, 241, 0.35)); }
-      50% { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.75)); }
+      50% { transform: scale(1.07); filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.75)); }
     }
     @keyframes heartBeatGood {
       0%, 100% { transform: scale(1); }
@@ -66,16 +66,16 @@
     }
     @keyframes moonGlowGood {
       0%, 100% { transform: rotate(0deg) scale(1); filter: drop-shadow(0 0 3px rgba(99, 102, 241, 0.35)); }
-      50% { transform: rotate(5deg) scale(1.06); filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.75)); }
+      50% { transform: rotate(6deg) scale(1.07); filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.75)); }
     }
     @keyframes leafFreshGood {
       0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 3px rgba(16, 185, 129, 0.35)); }
-      50% { transform: translateY(-2px) scale(1.05); filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.7)); }
+      50% { transform: translateY(-2px) scale(1.06); filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.7)); }
     }
     @keyframes distressShake {
       0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-2.5deg); }
-      75% { transform: rotate(2.5deg); }
+      25% { transform: rotate(-3deg); }
+      75% { transform: rotate(3deg); }
     }
     @keyframes starTwinkle {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -83,11 +83,7 @@
     }
     @keyframes micPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
-      50% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
-    }
-    @keyframes sparkleSpin {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.12) rotate(8deg); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
     }
 
     .anim-brain-good { animation: brainPulseGood 2.4s ease-in-out infinite; }
@@ -97,36 +93,42 @@
     .anim-distress { animation: distressShake 3.2s ease-in-out infinite; }
     .star-twinkle { animation: starTwinkle 1.6s ease-in-out infinite; }
     .mic-recording { animation: micPulse 1.2s infinite; background-color: #EF4444 !important; color: #FFFFFF !important; }
-    .sparkle-badge { animation: sparkleSpin 3s ease-in-out infinite; }
   </style>
 </head>
-<body class="min-h-screen pb-24">
+<body class="min-h-screen pb-28">
 
-  <!-- ==================== 1. HEADER SUPERIOR ==================== -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+  <!-- ==================== 1. ENCABEZADO SUPERIOR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <!-- Logo + Estado de Nube -->
+      <!-- Logo, Título y Fecha -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-xs shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-100 via-teal-100 to-indigo-100 border border-emerald-200/70 flex items-center justify-center shadow-2xs shrink-0">
+          <svg class="w-5 h-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
           </svg>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">Claridad</h1>
-            <span id="cloud-status-pill" onclick="openSettingsModal()" class="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200/80 truncate max-w-[140px]">
-              <span id="cloud-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
-              <span id="cloud-status-text" class="truncate">Local</span>
-            </span>
+            <button onclick="openSettingsModal()" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-slate-200/80 transition-colors truncate max-w-[140px]">
+              <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+              <span id="cloud-status-text" class="truncate">Modo Local</span>
+            </button>
           </div>
-          <p id="header-date" class="text-[11px] font-medium text-slate-500 capitalize truncate">Cargando...</p>
+          <p id="header-date" class="text-[11px] font-medium text-slate-500 capitalize truncate">Cargando fecha...</p>
         </div>
       </div>
 
-      <!-- Acciones de Privacidad y Cuenta -->
+      <!-- Controles Derecha: Moneda, Privacidad y Configuración -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="togglePrivacy()" title="Ocultar / Mostrar montos (Bs)" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200/80 transition-colors">
+        <select id="currency-select" onchange="changeCurrency(this.value)" aria-label="Moneda" class="bg-slate-100 hover:bg-slate-200/70 border border-slate-200/90 rounded-xl px-2 py-1.5 text-xs font-extrabold text-slate-800 outline-none cursor-pointer">
+          <option value="Bs">Bs</option>
+          <option value="$">$</option>
+          <option value="€">€</option>
+          <option value="S/">S/</option>
+        </select>
+
+        <button onclick="togglePrivacy()" title="Ocultar / Mostrar montos" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-600 border border-slate-200/80 transition-colors">
           <svg id="icon-eye-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -136,9 +138,11 @@
           </svg>
         </button>
 
-        <button onclick="openSettingsModal()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all active:scale-95">
-          <span>⚙️</span>
-          <span class="hidden sm:inline">Cuenta y Nube</span>
+        <button onclick="openSettingsModal()" title="Configuración y Nube" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-700 border border-slate-200/80 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
         </button>
       </div>
     </div>
@@ -146,156 +150,361 @@
 
   <main class="max-w-2xl mx-auto px-4 pt-3.5 space-y-4">
 
-    <!-- ==================== 2. BARRA REDISEÑADA DEL ASISTENTE IA ==================== -->
-    <section class="bg-gradient-to-r from-emerald-50/90 via-white to-indigo-50/80 rounded-3xl p-3 shadow-sm border border-emerald-200/70">
-      <div class="flex items-center justify-between px-1 mb-2">
-        <div class="flex items-center gap-1.5">
-          <span class="sparkle-badge inline-flex items-center justify-center w-5 h-5 rounded-lg bg-gradient-to-br from-emerald-500 to-indigo-500 text-white text-[11px] shadow-2xs">✨</span>
-          <span class="text-[11px] font-extrabold tracking-tight text-slate-800">Asistente Claridad</span>
+    <!-- ==================== PESTAÑA 1: HOY (CENTRO DE MANDO DIARIO) ==================== -->
+    <section id="tab-hoy" class="space-y-4">
+
+      <!-- 1. RESUMEN COMPACTO DE LOS 3 TANQUES LÍQUIDOS ANIMADOS -->
+      <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm font-bold">💧</span>
+            <div>
+              <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Estado de tus Tanques</h2>
+              <p class="text-[11px] text-slate-400">Vista rápida del mes</p>
+            </div>
+          </div>
+          <button onclick="openBudgetSetupModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-[11px] font-bold transition-colors">
+            ⚙️ Presupuesto
+          </button>
         </div>
-        <span id="ai-mode-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 text-slate-500 border border-slate-200/70">Motor Local</span>
+
+        <div class="grid grid-cols-3 gap-2.5 items-end">
+          <!-- Tanque Compacto 1: Gastos Fijos -->
+          <div onclick="switchTab('dinero')" class="cursor-pointer flex flex-col items-center">
+            <span class="text-[11px] font-bold text-slate-700 mb-1">Gastos Fijos</span>
+            <div id="hoy-frame-fijos" class="relative w-full h-32 rounded-2xl bg-slate-100 border-2 border-emerald-200/80 overflow-hidden shadow-inner flex items-center justify-center">
+              <div id="hoy-liq-fijos" class="liquid-level absolute inset-x-0 bottom-0 h-full" style="transform: translateY(0%);">
+                <div class="wave-back absolute -top-2 left-0 h-3 flex">
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="hoy-fijos-wb1" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="hoy-fijos-wb2" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
+                </div>
+                <div class="wave-front absolute -top-1.5 left-0 h-3 flex">
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="hoy-fijos-wf1" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="hoy-fijos-wf2" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
+                </div>
+                <div id="hoy-body-fijos" class="w-full h-full bg-emerald-500 transition-colors duration-500"></div>
+              </div>
+              <div class="glass-sheen absolute inset-0"></div>
+              <div class="relative z-10 bg-white/95 backdrop-blur-xs px-2 py-1 rounded-xl text-center shadow-2xs border border-white">
+                <p id="hoy-pct-fijos" class="text-[11px] font-extrabold text-slate-900">100%</p>
+                <p id="hoy-val-fijos" class="text-[10px] font-bold text-emerald-700">Bs 0</p>
+              </div>
+            </div>
+            <span class="text-[9px] text-slate-400 mt-1">Restante</span>
+          </div>
+
+          <!-- Tanque Compacto 2: Variables / Libre -->
+          <div onclick="switchTab('dinero')" class="cursor-pointer flex flex-col items-center">
+            <span class="text-[11px] font-extrabold text-emerald-700 mb-1">Variables</span>
+            <div id="hoy-frame-var" class="relative w-full h-36 rounded-2xl bg-slate-100 border-2 border-emerald-300/80 overflow-hidden shadow-xs flex items-center justify-center">
+              <div id="hoy-liq-var" class="liquid-level absolute inset-x-0 bottom-0 h-full" style="transform: translateY(0%);">
+                <div class="wave-back absolute -top-2 left-0 h-3 flex">
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="hoy-var-wb1" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="hoy-var-wb2" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
+                </div>
+                <div class="wave-front absolute -top-1.5 left-0 h-3 flex">
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="hoy-var-wf1" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="hoy-var-wf2" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
+                </div>
+                <div id="hoy-body-var" class="w-full h-full bg-emerald-500 transition-colors duration-500"></div>
+              </div>
+              <div class="glass-sheen absolute inset-0"></div>
+              <div class="relative z-10 bg-white/95 backdrop-blur-xs px-2 py-1.5 rounded-xl text-center shadow-2xs border border-white">
+                <p id="hoy-pct-var" class="text-xs font-extrabold text-slate-900">100%</p>
+                <p id="hoy-val-var" class="text-[10px] font-extrabold text-emerald-700">Bs 0</p>
+              </div>
+            </div>
+            <span class="text-[9px] font-semibold text-emerald-700 mt-1">Libre hoy</span>
+          </div>
+
+          <!-- Tanque Compacto 3: Meta de Ahorro (Con botón directo ✏️ Editar Meta) -->
+          <div class="flex flex-col items-center">
+            <span class="text-[11px] font-bold text-indigo-700 mb-1">Ahorro</span>
+            <div onclick="openSavingsEditModal()" class="cursor-pointer relative w-full h-32 rounded-2xl bg-indigo-50/80 border-2 border-indigo-200/80 overflow-hidden shadow-inner flex items-center justify-center">
+              <div id="hoy-liq-ahorro" class="liquid-level absolute inset-x-0 bottom-0 h-full" style="transform: translateY(104%);">
+                <div class="wave-back absolute -top-2 left-0 h-3 flex">
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path fill="#A5B4FC" fill-opacity="0.65" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path fill="#A5B4FC" fill-opacity="0.65" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
+                </div>
+                <div class="wave-front absolute -top-1.5 left-0 h-3 flex">
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path fill="#6366F1" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path fill="#6366F1" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
+                </div>
+                <div class="w-full h-full bg-indigo-500"></div>
+              </div>
+              <div class="glass-sheen absolute inset-0"></div>
+              <div class="relative z-10 bg-white/95 backdrop-blur-xs px-2 py-1 rounded-xl text-center shadow-2xs border border-white">
+                <p id="hoy-pct-ahorro" class="text-[11px] font-extrabold text-indigo-950">0%</p>
+                <p id="hoy-val-ahorro" class="text-[10px] font-bold text-indigo-600">Bs 0</p>
+              </div>
+            </div>
+            <button type="button" onclick="openSavingsEditModal()" class="mt-1 px-2 py-0.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[9px] font-extrabold transition-colors">
+              ✏️ Editar Meta
+            </button>
+          </div>
+        </div>
       </div>
 
-      <form onsubmit="handleAssistantSubmit(event)" class="flex items-center gap-2 bg-white rounded-2xl p-1.5 border border-slate-200/90 shadow-2xs focus-within:border-emerald-500 transition-colors">
-        <input
-          type="text"
-          id="ai-input"
-          placeholder="Ej: Micro, Gasté 25 en gustitos, Dormí 7.5h, Fui al gym..."
-          class="flex-1 min-w-0 bg-transparent pl-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none"
-          autocomplete="off"
-        />
-        <button
-          type="button"
-          id="btn-mic"
-          onclick="toggleVoiceRecognition()"
-          title="Dictar por voz"
-          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-all shrink-0"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-          </svg>
-        </button>
-        <button
-          type="submit"
-          id="btn-ai-send"
-          class="h-9 px-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-extrabold shadow-2xs transition-all active:scale-95 flex items-center gap-1 shrink-0"
-        >
-          <span id="btn-ai-send-label">Enviar</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </button>
-      </form>
+      <!-- 2. AGENDA DE HOY -->
+      <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-sm">🕒</span>
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Agenda de Hoy</h2>
+              <p id="hoy-agenda-count" class="text-[11px] text-slate-400">0 bloque(s) programados</p>
+            </div>
+          </div>
+          <button type="button" onclick="openQuickBlockModal()" class="px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-extrabold transition-colors">
+            + Bloque
+          </button>
+        </div>
 
-      <!-- 4 Chips Rápidos de Sugerencia -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pt-2 pb-0.5 no-scrollbar">
-        <button type="button" onclick="quickAssistantChip('Micro')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/90 hover:bg-emerald-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700 transition-colors">🚌 Micro</button>
-        <button type="button" onclick="quickAssistantChip('Trufi')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/90 hover:bg-emerald-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700 transition-colors">🚐 Trufi</button>
-        <button type="button" onclick="quickAssistantChip('Fui al gym')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/90 hover:bg-emerald-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700 transition-colors">💪 Fui al gym</button>
-        <button type="button" onclick="quickAssistantChip('Dormí 8h')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/90 hover:bg-indigo-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700 transition-colors">😴 Dormí 8h</button>
+        <div id="hoy-agenda-list" class="space-y-2">
+          <!-- Renderizado dinámico JS -->
+        </div>
+      </div>
+
+      <!-- 3. HÁBITOS DEL DÍA (4 PILARES CON GRÁFICOS SVG DINÁMICOS) -->
+      <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">🌱</span>
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Hábitos del Día</h2>
+              <p id="hoy-habits-summary" class="text-[11px] text-slate-400">0 de 4 completados hoy</p>
+            </div>
+          </div>
+          <button type="button" onclick="openHabitGoalsModal()" class="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold transition-colors">
+            ⚙️ Metas
+          </button>
+        </div>
+
+        <div id="hoy-habits-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Renderizado dinámico de los 4 pilares -->
+        </div>
+      </div>
+
+      <!-- 4. GASTO EN 1-2 TOQUES (FIJOS DIRECTOS + VARIABLES RÁPIDOS) -->
+      <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center text-sm">⚡</span>
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Gasto en 1–2 Toques</h2>
+              <p class="text-[11px] text-slate-400">Toca un fijo o anota un variable</p>
+            </div>
+          </div>
+          <button type="button" onclick="openExtrasModal()" class="px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition-colors">
+            + Ingreso Extra
+          </button>
+        </div>
+
+        <!-- Botones de 1 toque para Gastos Fijos -->
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Fijos (1 toque descuenta directo)</p>
+          <div id="hoy-fixed-chips" class="flex flex-wrap gap-1.5">
+            <!-- Renderizado dinámico JS -->
+          </div>
+        </div>
+
+        <!-- Registro rápido de Variables -->
+        <div class="pt-2.5 border-t border-slate-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Variables / Libre</p>
+            <button type="button" onclick="openReconcileModal()" class="text-[11px] font-extrabold text-amber-700 hover:underline">
+              ⚖️ Cuadre rápido
+            </button>
+          </div>
+          <div class="flex gap-2">
+            <input
+              type="number"
+              step="0.5"
+              id="hoy-var-amount"
+              placeholder="Monto"
+              class="w-1/3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold text-slate-900 outline-none focus:border-emerald-500 focus:bg-white"
+            />
+            <input
+              type="text"
+              id="hoy-var-note"
+              placeholder="Nota opcional (ej: almuerzo, shampoo)"
+              class="w-2/3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-emerald-500 focus:bg-white"
+            />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="addVariableFromHoy('Aseo')" class="active:scale-95 transition-transform py-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200/80 text-xs font-extrabold">
+              🧴 Aseo
+            </button>
+            <button type="button" onclick="addVariableFromHoy('Gustitos')" class="active:scale-95 transition-transform py-2.5 rounded-2xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200/80 text-xs font-extrabold">
+              ☕ Gustitos
+            </button>
+            <button type="button" onclick="addVariableFromHoy('Extra')" class="active:scale-95 transition-transform py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200/80 text-xs font-extrabold">
+              🛍️ Extra
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== PESTAÑA 2: AGENDA ==================== -->
+    <section id="tab-agenda" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xs border border-slate-200/70 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Agenda y Bloques Horarios</h2>
+            <p class="text-[11px] text-slate-500">Programa tareas o mándalas a Google Calendar para alarma móvil.</p>
+          </div>
+          <div class="flex bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
+            <button onclick="setAgendaFilter('hoy')" id="ag-filter-hoy" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-2xs">Hoy</button>
+            <button onclick="setAgendaFilter('proximos')" id="ag-filter-proximos" class="px-2.5 py-1 rounded-lg text-slate-500">Próximos</button>
+            <button onclick="setAgendaFilter('todos')" id="ag-filter-todos" class="px-2.5 py-1 rounded-lg text-slate-500">Todos</button>
+          </div>
+        </div>
+
+        <form onsubmit="addAgendaEvent(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <input
+            type="text"
+            id="ag-title"
+            placeholder="Título del bloque o tarea..."
+            required
+            class="sm:col-span-5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm outline-none focus:border-sky-500 focus:bg-white"
+          />
+          <input
+            type="date"
+            id="ag-date"
+            required
+            class="sm:col-span-3 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2.5 text-xs outline-none focus:border-sky-500 focus:bg-white"
+          />
+          <input
+            type="time"
+            id="ag-time"
+            class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-2 py-2.5 text-xs outline-none focus:border-sky-500 focus:bg-white"
+          />
+          <select id="ag-tag" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-2 py-2.5 text-xs font-bold text-slate-700 outline-none focus:border-sky-500">
+            <option value="Personal">Personal</option>
+            <option value="Trabajo">Trabajo</option>
+            <option value="Estudio">Estudio</option>
+            <option value="Pagos">Pagos</option>
+          </select>
+          <button type="submit" class="sm:col-span-12 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold active:scale-98 transition-all">
+            + Guardar en Agenda
+          </button>
+        </form>
+
+        <div id="agenda-list" class="space-y-2.5">
+          <!-- Renderizado dinámico JS -->
+        </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 1: FINANZAS ==================== -->
-    <section id="tab-finanzas" class="space-y-4">
+    <!-- ==================== PESTAÑA 3: DINERO (EDICIÓN Y PRESUPUESTO COMPLETO) ==================== -->
+    <section id="tab-dinero" class="hidden space-y-4">
 
-      <!-- Franja Superior de Presupuesto Base -->
-      <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- Banner Destacado: Armar / Cuadrar Presupuesto (Soluciona mitad de mes y ahorro previo) -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-4 sm:p-5 shadow-md space-y-3">
+        <div class="flex items-start justify-between gap-2">
           <div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sueldo Base</span>
-              <button onclick="openSalaryModal()" class="text-[11px] font-bold text-emerald-700 hover:underline">✏️ Editar</button>
-            </div>
-            <p id="lbl-sueldo-base" class="text-xl font-extrabold text-slate-900 leading-tight">Bs 3,000</p>
-            <p id="lbl-formula-libre" class="text-[11px] text-slate-500 mt-0.5">Libre auto: Sueldo − Fijos − Ahorro</p>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Presupuesto del Mes</span>
+            <h2 class="text-base sm:text-lg font-extrabold mt-1">Control Total y Cuadre</h2>
+            <p id="din-formula-desc" class="text-xs text-slate-300 mt-0.5">Sueldo Base − Gastos Fijos − Ahorro del mes</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="openNewMonthModal()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs active:scale-95 transition-all">
-              + Nuevo Mes
-            </button>
-            <button onclick="openExtrasModal()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold active:scale-95 transition-all">
-              + Ingreso Extra
-            </button>
+          <button onclick="openBudgetSetupModal()" class="px-3.5 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-sm active:scale-95 transition-all shrink-0">
+            ⚙️ Armar / Cuadrar
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+          <div class="bg-white/5 rounded-2xl p-2">
+            <p class="text-[10px] text-slate-400">Sueldo Base</p>
+            <p id="din-kpi-sueldo" class="text-xs sm:text-sm font-extrabold text-white mt-0.5">Bs 0</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-2">
+            <p class="text-[10px] text-slate-400">Ahorro este mes</p>
+            <p id="din-kpi-sav-month" class="text-xs sm:text-sm font-extrabold text-indigo-300 mt-0.5">Bs 0</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-2">
+            <p class="text-[10px] text-slate-400">Libre Variables</p>
+            <p id="din-kpi-var-total" class="text-xs sm:text-sm font-extrabold text-emerald-300 mt-0.5">Bs 0</p>
           </div>
         </div>
       </div>
 
-      <!-- 3 TANQUES LÍQUIDOS ANIMADOS -->
+      <!-- 3 TANQUES LÍQUIDOS ANIMADOS EN TAMAÑO COMPLETO -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xs border border-slate-200/70">
         <div class="grid grid-cols-3 gap-2.5 sm:gap-4 items-end">
 
-          <!-- TANQUE 1: GASTOS FIJOS -->
+          <!-- Tanque 1: Gastos Fijos -->
           <div class="flex flex-col items-center">
             <span class="text-[11px] font-bold text-slate-700 mb-1.5">Gastos Fijos</span>
-            <div id="frame-tank-fijos" class="relative w-full h-44 sm:h-48 rounded-[24px] bg-slate-100 border-2 border-emerald-200/80 overflow-hidden shadow-inner flex flex-col justify-between">
+            <div id="din-frame-fijos" class="relative w-full h-44 sm:h-48 rounded-[24px] bg-slate-100 border-2 border-emerald-200/80 overflow-hidden shadow-inner flex flex-col justify-between">
               <div class="absolute inset-x-3 top-1/4 border-t border-dashed border-slate-400/30 z-10 pointer-events-none"></div>
               <div class="absolute inset-x-3 top-2/4 border-t border-dashed border-slate-400/30 z-10 pointer-events-none"></div>
               <div class="absolute inset-x-3 top-3/4 border-t border-dashed border-slate-400/30 z-10 pointer-events-none"></div>
 
-              <div id="liquid-tank-fijos" class="liquid-level absolute inset-x-0 bottom-0 h-full" style="transform: translateY(0%);">
+              <div id="din-liq-fijos" class="liquid-level absolute inset-x-0 bottom-0 h-full" style="transform: translateY(0%);">
                 <div class="wave-back absolute -top-2.5 left-0 h-3.5 flex">
-                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="fijos-wave-b1" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
-                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="fijos-wave-b2" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="din-fijos-wb1" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="din-fijos-wb2" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
                 </div>
                 <div class="wave-front absolute -top-2 left-0 h-3.5 flex">
-                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="fijos-wave-f1" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
-                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="fijos-wave-f2" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="din-fijos-wf1" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="din-fijos-wf2" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
                 </div>
-                <div id="fijos-liquid-body" class="w-full h-full bg-emerald-500 transition-colors duration-500"></div>
+                <div id="din-body-fijos" class="w-full h-full bg-emerald-500 transition-colors duration-500"></div>
               </div>
 
               <div class="glass-sheen absolute inset-0"></div>
 
               <div class="relative z-10 m-auto bg-white/95 backdrop-blur-xs px-2 py-1.5 rounded-xl text-center shadow-2xs border border-white">
-                <p id="lbl-fijos-pct" class="text-[11px] font-extrabold text-slate-900">100%</p>
-                <p id="lbl-fijos-val" class="text-[10px] font-bold text-emerald-700">Bs 0</p>
+                <p id="din-pct-fijos" class="text-[11px] font-extrabold text-slate-900">100%</p>
+                <p id="din-val-fijos" class="text-[10px] font-bold text-emerald-700">Bs 0</p>
               </div>
             </div>
-            <span id="lbl-fijos-sub" class="text-[9px] text-slate-400 mt-1.5 text-center">de Bs 0</span>
+            <span id="din-sub-fijos" class="text-[9px] text-slate-400 mt-1.5 text-center">de Bs 0</span>
           </div>
 
-          <!-- TANQUE 2: VARIABLES / LIBRE -->
+          <!-- Tanque 2: Variables / Libre -->
           <div class="flex flex-col items-center">
             <span class="text-xs font-extrabold text-emerald-700 mb-1.5">Variables / Libre</span>
-            <div id="frame-tank-var" class="relative w-full h-48 sm:h-52 rounded-[26px] bg-slate-100 border-2 border-emerald-300/80 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div id="din-frame-var" class="relative w-full h-48 sm:h-52 rounded-[26px] bg-slate-100 border-2 border-emerald-300/80 overflow-hidden shadow-sm flex flex-col justify-between">
               <div class="absolute inset-x-3 top-1/4 border-t border-dashed border-slate-400/30 z-10 pointer-events-none"></div>
               <div class="absolute inset-x-3 top-2/4 border-t border-dashed border-slate-400/30 z-10 pointer-events-none"></div>
               <div class="absolute inset-x-3 top-3/4 border-t border-dashed border-slate-400/30 z-10 pointer-events-none"></div>
 
-              <div id="liquid-tank-var" class="liquid-level absolute inset-x-0 bottom-0 h-full" style="transform: translateY(0%);">
+              <div id="din-liq-var" class="liquid-level absolute inset-x-0 bottom-0 h-full" style="transform: translateY(0%);">
                 <div class="wave-back absolute -top-2.5 left-0 h-3.5 flex">
-                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="var-wave-b1" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
-                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="var-wave-b2" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="din-var-wb1" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="din-var-wb2" fill="#6EE7B7" fill-opacity="0.6" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
                 </div>
                 <div class="wave-front absolute -top-2 left-0 h-3.5 flex">
-                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="var-wave-f1" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
-                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="var-wave-f2" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="din-var-wf1" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
+                  <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path id="din-var-wf2" fill="#10B981" d="M0,7 C20,14 40,0 60,7 C80,14 100,0 120,7 L120,15 L0,15 Z"/></svg>
                 </div>
-                <div id="var-liquid-body" class="w-full h-full bg-emerald-500 transition-colors duration-500"></div>
+                <div id="din-body-var" class="w-full h-full bg-emerald-500 transition-colors duration-500"></div>
               </div>
 
               <div class="glass-sheen absolute inset-0"></div>
 
               <div class="relative z-10 m-auto bg-white/95 backdrop-blur-xs px-2.5 py-2 rounded-xl text-center shadow-xs border border-white">
-                <p id="lbl-var-pct" class="text-xs font-extrabold text-slate-900">100%</p>
-                <p id="lbl-var-val" class="text-[11px] font-extrabold text-emerald-700">Bs 0</p>
+                <p id="din-pct-var" class="text-xs font-extrabold text-slate-900">100%</p>
+                <p id="din-val-var" class="text-[11px] font-extrabold text-emerald-700">Bs 0</p>
               </div>
             </div>
-            <span id="lbl-var-sub" class="text-[9px] font-semibold text-emerald-700 mt-1.5 text-center">de Bs 0</span>
+            <span id="din-sub-var" class="text-[9px] font-semibold text-emerald-700 mt-1.5 text-center">de Bs 0</span>
           </div>
 
-          <!-- TANQUE 3: META DE AHORRO -->
+          <!-- Tanque 3: Meta de Ahorro (Con botón directo ✏️ Editar Meta) -->
           <div class="flex flex-col items-center">
             <span class="text-[11px] font-bold text-indigo-700 mb-1.5">Meta Ahorro</span>
-            <div class="relative w-full h-44 sm:h-48 rounded-[24px] bg-indigo-50/70 border-2 border-indigo-200/80 overflow-hidden shadow-inner flex flex-col justify-between">
+            <div onclick="openSavingsEditModal()" class="cursor-pointer relative w-full h-44 sm:h-48 rounded-[24px] bg-indigo-50/70 border-2 border-indigo-200/80 overflow-hidden shadow-inner flex flex-col justify-between">
               <div class="absolute inset-x-0 top-2.5 border-t-2 border-dashed border-indigo-500/60 z-10 flex justify-center">
                 <span class="bg-indigo-600 text-white text-[8px] font-bold px-1.5 rounded-full -mt-2">META</span>
               </div>
               <div class="absolute inset-x-3 top-2/4 border-t border-dashed border-indigo-400/30 z-10 pointer-events-none"></div>
               <div class="absolute inset-x-3 top-3/4 border-t border-dashed border-indigo-400/30 z-10 pointer-events-none"></div>
 
-              <div id="liquid-tank-ahorro" class="liquid-level absolute inset-x-0 bottom-0 h-full" style="transform: translateY(104%);">
+              <div id="din-liq-ahorro" class="liquid-level absolute inset-x-0 bottom-0 h-full" style="transform: translateY(104%);">
                 <div class="wave-back absolute -top-2.5 left-0 h-3.5 flex">
                   <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path fill="#A5B4FC" fill-opacity="0.65" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
                   <svg class="w-1/2 h-full" viewBox="0 0 120 15" preserveAspectRatio="none"><path fill="#A5B4FC" fill-opacity="0.65" d="M0,7 C25,0 35,14 60,7 C85,0 95,14 120,7 L120,15 L0,15 Z"/></svg>
@@ -310,22 +519,23 @@
               <div class="glass-sheen absolute inset-0"></div>
 
               <div class="relative z-10 m-auto bg-white/95 backdrop-blur-xs px-2 py-1.5 rounded-xl text-center shadow-2xs border border-white">
-                <p id="lbl-ahorro-pct" class="text-[11px] font-extrabold text-indigo-900">0%</p>
-                <p id="lbl-ahorro-val" class="text-[10px] font-bold text-indigo-600">Bs 0</p>
+                <p id="din-pct-ahorro" class="text-[11px] font-extrabold text-indigo-900">0%</p>
+                <p id="din-val-ahorro" class="text-[10px] font-bold text-indigo-600">Bs 0</p>
               </div>
             </div>
-            <button onclick="openSavingsGoalModal()" id="lbl-ahorro-sub" class="text-[9px] font-semibold text-indigo-700 hover:underline mt-1.5 text-center">Meta: Bs 2,000</button>
+            <button type="button" onclick="openSavingsEditModal()" class="mt-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[9px] font-extrabold transition-colors">
+              ✏️ Editar Meta
+            </button>
           </div>
-
         </div>
       </div>
 
-      <!-- GASTOS FIJOS RAPIDOS (BOTONES DE 1 TOQUE DIRECTO + MODO EDITAR SEPARADO) -->
+      <!-- GASTOS FIJOS EDITABLES + BOTONES DE 1 TOQUE -->
       <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Gastos Fijos (1 toque)</h3>
-            <p id="lbl-fixed-hint" class="text-[11px] text-slate-400">Presiona un botón para descontar al instante.</p>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Gastos Fijos</h3>
+            <p id="lbl-fixed-hint" class="text-[11px] text-slate-400">Presiona para descontar al instante.</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button id="btn-toggle-edit-fixed" onclick="toggleEditFixedMode()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors">
@@ -337,83 +547,59 @@
           </div>
         </div>
 
-        <!-- Cuadrícula de Botones de 1 Toque -->
         <div id="fixed-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <!-- Renderizado dinámico JS -->
         </div>
       </div>
 
-      <!-- GASTOS VARIABLES RAPIDOS -->
+      <!-- VARIABLES / LIBRE Y CUADRE RÁPIDO -->
       <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Gastos Variables Rápidos</h3>
-            <p class="text-[11px] text-slate-400">Escribe el monto y toca su categoría.</p>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Variables / Libre</h3>
+            <p class="text-[11px] text-slate-400">Aseo, gustitos o compras extras.</p>
           </div>
           <button onclick="openReconcileModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold transition-colors">
-            ⚖️ Cuadre
+            ⚖️ Cuadre rápido
           </button>
         </div>
 
         <div class="flex gap-2">
-          <input
-            type="number"
-            step="0.5"
-            id="var-amount-input"
-            placeholder="Monto (Bs)"
-            class="w-1/3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-extrabold text-slate-900 outline-none focus:border-emerald-500 focus:bg-white"
-          />
-          <input
-            type="text"
-            id="var-note-input"
-            placeholder="Ej: shampoo, polera, cena..."
-            class="w-2/3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-emerald-500 focus:bg-white"
-          />
+          <input type="number" step="0.5" id="din-var-amount" placeholder="Monto" class="w-1/3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-emerald-500 focus:bg-white" />
+          <input type="text" id="din-var-note" placeholder="¿En qué se gastó?" class="w-2/3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm outline-none focus:border-emerald-500 focus:bg-white" />
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          <button onclick="addVariableExpense('Aseo')" class="active:scale-95 transition-transform bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2.5 text-xs font-bold shadow-2xs">
-            🧴 Aseo
-          </button>
-          <button onclick="addVariableExpense('Gustitos')" class="active:scale-95 transition-transform bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2.5 text-xs font-bold shadow-2xs">
-            🍔 Gustitos
-          </button>
-          <button onclick="addVariableExpense('Extra')" class="active:scale-95 transition-transform bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2.5 text-xs font-bold shadow-2xs">
-            🛍️ Extra
-          </button>
+          <button onclick="addVariableFromDinero('Aseo')" class="active:scale-95 transition-transform bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2.5 text-xs font-bold">🧴 Aseo</button>
+          <button onclick="addVariableFromDinero('Gustitos')" class="active:scale-95 transition-transform bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2.5 text-xs font-bold">☕ Gustitos</button>
+          <button onclick="addVariableFromDinero('Extra')" class="active:scale-95 transition-transform bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2.5 text-xs font-bold">🛍️ Extra</button>
         </div>
       </div>
 
-      <!-- BOTE DE INGRESOS EXTRAS Y APORTE AHORRO -->
+      <!-- META DE AHORRO Y BOTE DE INGRESOS EXTRAS -->
       <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Bote de Ingresos Extras</h3>
-            <p class="text-[11px] text-slate-500">Acumulado fuera de sueldo: <strong id="lbl-extras-balance" class="text-indigo-700">Bs 0</strong></p>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Ahorro e Ingresos Extras</h3>
+            <p class="text-[11px] text-slate-500">Bote Extras disponible: <strong id="lbl-extras-balance" class="text-indigo-700">Bs 0</strong></p>
           </div>
-          <button onclick="openAddSavingsModal()" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-2xs active:scale-95">
-            + Ahorrar directo
+          <button onclick="openSavingsEditModal()" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold active:scale-95">
+            ✏️ Meta / Abonar
           </button>
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          <button onclick="openExtrasModal()" class="py-2 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold">
-            + Extra
-          </button>
-          <button onclick="transferExtras('ahorro')" class="py-2 px-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 border border-slate-200 text-xs font-bold">
-            → Ahorro
-          </button>
-          <button onclick="transferExtras('libre')" class="py-2 px-2 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 border border-slate-200 text-xs font-bold">
-            → Variables
-          </button>
+          <button onclick="openExtrasModal()" class="py-2 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold">+ Ingreso Extra</button>
+          <button onclick="transferExtras('ahorro')" class="py-2 px-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 border border-slate-200 text-xs font-bold">→ Ahorro</button>
+          <button onclick="transferExtras('libre')" class="py-2 px-2 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 border border-slate-200 text-xs font-bold">→ Variables</button>
         </div>
       </div>
 
-      <!-- MOVIMIENTOS RECIENTES -->
+      <!-- HISTORIAL DE MOVIMIENTOS -->
       <div class="bg-white rounded-3xl p-4 shadow-2xs border border-slate-200/70 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Movimientos Recientes</h3>
-          <select id="tx-filter-select" onchange="renderFinances()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 text-[11px] font-bold text-slate-700 outline-none">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Historial de Movimientos</h3>
+          <select id="tx-filter-select" onchange="renderDinero()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 text-[11px] font-bold text-slate-700 outline-none">
             <option value="all">Todos</option>
             <option value="fijos">Gastos Fijos</option>
             <option value="libre">Variables / Libre</option>
@@ -421,97 +607,45 @@
             <option value="extras">Extras</option>
           </select>
         </div>
-        <div id="tx-list" class="space-y-2 max-h-72 overflow-y-auto">
-          <!-- Renderizado dinámico -->
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ==================== TAB 2: HÁBITOS CONFIGURABLES ==================== -->
-    <section id="tab-habitos" class="hidden space-y-3.5">
-      <div class="flex items-center justify-between px-1">
-        <div>
-          <h2 class="text-sm font-extrabold text-slate-900">Tus 4 Pilares de Salud y Enfoque</h2>
-          <p class="text-[11px] text-slate-500">El gráfico cambia si estás por debajo de tu meta configurada.</p>
-        </div>
-        <button onclick="openHabitGoalsModal()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs">
-          ⚙️ Configurar Metas
-        </button>
-      </div>
-
-      <!-- Contenedor Dinámico de las 4 Tarjetas de Hábitos -->
-      <div id="habits-cards-container" class="space-y-3">
-        <!-- Renderizado dinámico JS -->
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: AGENDA ==================== -->
-    <section id="tab-agenda" class="hidden space-y-4">
-      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xs border border-slate-200/70 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900">Agenda y Pendientes</h2>
-            <p class="text-[11px] text-slate-500">Organiza tus eventos, estudios y pagos.</p>
-          </div>
-          <div class="flex bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
-            <button onclick="setAgendaFilter('hoy')" id="ag-filter-hoy" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-2xs">Hoy</button>
-            <button onclick="setAgendaFilter('proximos')" id="ag-filter-proximos" class="px-2.5 py-1 rounded-lg text-slate-500">Próximos</button>
-            <button onclick="setAgendaFilter('todos')" id="ag-filter-todos" class="px-2.5 py-1 rounded-lg text-slate-500">Todos</button>
-          </div>
-        </div>
-
-        <form onsubmit="addAgendaEvent(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-          <input
-            type="text"
-            id="ag-title"
-            placeholder="Título del evento o tarea..."
-            required
-            class="sm:col-span-5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm outline-none focus:border-emerald-500 focus:bg-white"
-          />
-          <input
-            type="date"
-            id="ag-date"
-            required
-            class="sm:col-span-3 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs outline-none focus:border-emerald-500 focus:bg-white"
-          />
-          <input
-            type="time"
-            id="ag-time"
-            class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs outline-none focus:border-emerald-500 focus:bg-white"
-          />
-          <select id="ag-tag" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-bold text-slate-700 outline-none focus:border-emerald-500">
-            <option value="Personal">Personal</option>
-            <option value="Trabajo">Trabajo</option>
-            <option value="Estudio">Estudio</option>
-            <option value="Pagos">Pagos</option>
-          </select>
-          <button type="submit" class="sm:col-span-12 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold active:scale-98 transition-all">
-            + Agregar
-          </button>
-        </form>
-
-        <div id="agenda-list" class="space-y-2">
+        <div id="tx-list" class="space-y-2 max-h-80 overflow-y-auto">
           <!-- Renderizado dinámico JS -->
         </div>
       </div>
+
     </section>
 
-    <!-- ==================== TAB 4: INFORMES Y GRÁFICOS ==================== -->
-    <section id="tab-informes" class="hidden space-y-4">
+    <!-- ==================== PESTAÑA 4: GRÁFICOS (HÁBITOS + INFORMES VISUALES) ==================== -->
+    <section id="tab-graficos" class="hidden space-y-4">
 
-      <!-- 1. Resumen Ejecutivo (4 KPIs) -->
+      <!-- 1. SECCIÓN DE HÁBITOS Y METAS CONFIGURABLES -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/70 shadow-2xs space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">Metas Semanales de Hábitos</h2>
+            <p class="text-[11px] text-slate-500">El ícono cambia si vas por debajo de tu meta.</p>
+          </div>
+          <button onclick="openHabitGoalsModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-xs font-bold text-slate-800">
+            ⚙️ Configurar Metas
+          </button>
+        </div>
+
+        <div id="graficos-habits-list" class="space-y-3">
+          <!-- Renderizado dinámico JS -->
+        </div>
+      </div>
+
+      <!-- 2. KPIs FINANCIEROS Y DE HÁBITOS -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-2xs">
-          <p class="text-[10px] font-bold uppercase text-slate-400">Ingresos Totales</p>
+          <p class="text-[10px] font-bold uppercase text-slate-400">Ingresos Mes</p>
           <p id="kpi-ingresos" class="text-base font-extrabold text-slate-900 mt-1">Bs 0</p>
         </div>
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-2xs">
-          <p class="text-[10px] font-bold uppercase text-slate-400">Gasto Total Mes</p>
+          <p class="text-[10px] font-bold uppercase text-slate-400">Gasto Total</p>
           <p id="kpi-gastos" class="text-base font-extrabold text-rose-600 mt-1">Bs 0</p>
         </div>
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-2xs">
-          <p class="text-[10px] font-bold uppercase text-slate-400">Tasa de Ahorro</p>
+          <p class="text-[10px] font-bold uppercase text-slate-400">Tasa Ahorro</p>
           <p id="kpi-ahorro-pct" class="text-base font-extrabold text-indigo-600 mt-1">0%</p>
         </div>
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-2xs">
@@ -520,17 +654,16 @@
         </div>
       </div>
 
-      <!-- 2. Distribución de Gastos del Mes (Gráfico Donut SVG) -->
+      <!-- 3. DONUT SVG DE DISTRIBUCIÓN DE GASTOS -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/70 shadow-2xs">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-3">Distribución de Gastos del Mes</h3>
         <div class="flex flex-col sm:flex-row items-center gap-5">
           <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
             <svg id="donut-svg" class="w-full h-full -rotate-90" viewBox="0 0 120 120">
               <circle cx="60" cy="60" r="46" fill="none" stroke="#F1F5F9" stroke-width="16" />
-              <!-- Segmentos dinámicos -->
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-              <span class="text-[10px] font-bold text-slate-400">Total Gastado</span>
+              <span class="text-[10px] font-bold text-slate-400">Gastado</span>
               <span id="donut-center-total" class="text-sm font-extrabold text-slate-900">Bs 0</span>
             </div>
           </div>
@@ -540,15 +673,15 @@
         </div>
       </div>
 
-      <!-- 3. Presupuesto vs. Realidad -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/70 shadow-2xs space-y-3.5">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Presupuesto vs. Realidad</h3>
-        <div id="budget-vs-actual-bars" class="space-y-3.5">
+      <!-- 4. PRESUPUESTO VS. REALIDAD POR CATEGORÍA FIJA -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/70 shadow-2xs space-y-3">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Presupuesto vs. Real por Categoría Fija</h3>
+        <div id="budget-vs-actual-bars" class="space-y-3">
           <!-- Barras horizontales dinámicas -->
         </div>
       </div>
 
-      <!-- 4. Gastos de los Últimos 7 Días -->
+      <!-- 5. GASTOS DE LOS ÚLTIMOS 7 DÍAS -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/70 shadow-2xs">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Gastos Últimos 7 Días</h3>
@@ -563,33 +696,190 @@
 
   </main>
 
-  <!-- ==================== NAVEGACIÓN INFERIOR FIJA (4 PESTAÑAS) ==================== -->
+  <!-- ==================== BARRA DE NAVEGACIÓN INFERIOR + BOTÓN FLOTANTE CENTRAL ==================== -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-lg">
-    <div class="max-w-2xl mx-auto grid grid-cols-4 h-16 px-2">
-      <button onclick="switchTab('finanzas')" id="bnav-finanzas" class="flex flex-col items-center justify-center gap-0.5 text-emerald-600 font-extrabold transition-colors">
-        <span class="text-lg leading-none">💧</span>
-        <span class="text-[11px]">Finanzas</span>
+    <div class="max-w-2xl mx-auto grid grid-cols-5 items-center h-16 px-1">
+      <!-- Pestaña 1: Hoy -->
+      <button onclick="switchTab('hoy')" id="bnav-hoy" class="flex flex-col items-center justify-center gap-0.5 text-sky-600 font-extrabold transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3l9-8z"/></svg>
+        <span class="text-[11px]">Hoy</span>
       </button>
-      <button onclick="switchTab('agenda')" id="bnav-agenda" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold transition-colors relative">
-        <span class="text-lg leading-none">📅</span>
+
+      <!-- Pestaña 2: Agenda -->
+      <button onclick="switchTab('agenda')" id="bnav-agenda" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 font-semibold transition-colors relative">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
         <span class="text-[11px]">Agenda</span>
-        <span id="bnav-agenda-dot" class="hidden absolute top-2 right-1/3 w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span id="bnav-agenda-dot" class="hidden absolute top-1.5 right-1/3 w-2 h-2 rounded-full bg-sky-500"></span>
       </button>
-      <button onclick="switchTab('habitos')" id="bnav-habitos" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold transition-colors relative">
-        <span class="text-lg leading-none">💪</span>
-        <span class="text-[11px]">Hábitos</span>
-        <span id="bnav-habitos-alert" class="hidden absolute top-2 right-1/3 w-2 h-2 rounded-full bg-rose-500"></span>
+
+      <!-- Botón Central Flotante Morado/Azul con Varita Mágica -->
+      <div class="flex justify-center">
+        <button
+          type="button"
+          onclick="openAssistantModal()"
+          aria-label="Asistente Virtual Claridad"
+          class="-mt-7 w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-600 to-violet-600 text-white shadow-lg shadow-indigo-500/35 border-4 border-white flex items-center justify-center active:scale-90 transition-transform"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pestaña 3: Dinero -->
+      <button onclick="switchTab('dinero')" id="bnav-dinero" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 font-semibold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <rect x="2" y="6" width="20" height="14" rx="3"/><path d="M16 13h.01M2 10h20"/>
+        </svg>
+        <span class="text-[11px]">Dinero</span>
       </button>
-      <button onclick="switchTab('informes')" id="bnav-informes" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold transition-colors">
-        <span class="text-lg leading-none">📊</span>
-        <span class="text-[11px]">Informes</span>
+
+      <!-- Pestaña 4: Gráficos -->
+      <button onclick="switchTab('graficos')" id="bnav-graficos" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 font-semibold transition-colors relative">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>
+        </svg>
+        <span class="text-[11px]">Gráficos</span>
+        <span id="bnav-habitos-alert" class="hidden absolute top-1.5 right-1/3 w-2 h-2 rounded-full bg-rose-500"></span>
       </button>
     </div>
   </nav>
 
   <!-- ==================== MODALES ==================== -->
 
-  <!-- MODAL A: SOLO EDITAR O CREAR GASTO FIJO (SIN MEZCLAR PAGO) -->
+  <!-- MODAL 1: ASISTENTE VIRTUAL INTELIGENTE (PANEL DESLIZABLE) -->
+  <div id="modal-assistant" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-lg p-5 shadow-2xl space-y-3.5 border border-slate-200">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-sm shadow-2xs">✨</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Asistente Claridad</h3>
+            <p id="ai-mode-badge" class="text-[10px] font-bold text-slate-500">Motor Local + Voz</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-assistant')" class="p-1.5 rounded-xl bg-slate-100 text-slate-500 hover:text-slate-800">✕</button>
+      </div>
+
+      <form onsubmit="handleAssistantSubmit(event)" class="flex items-center gap-2 bg-slate-50 rounded-2xl p-1.5 border border-slate-200 focus-within:border-indigo-500 focus-within:bg-white">
+        <input
+          type="text"
+          id="ai-input"
+          placeholder="Ej: Arma mi mes con sueldo 3500 y ahorro 500..."
+          class="flex-1 min-w-0 bg-transparent pl-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="btn-mic"
+          onclick="toggleVoiceRecognition()"
+          title="Hablar"
+          class="w-10 h-10 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0 transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          </svg>
+        </button>
+        <button type="submit" id="btn-ai-send" class="h-10 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold shrink-0">
+          <span id="btn-ai-send-label">Enviar</span>
+        </button>
+      </form>
+
+      <div class="space-y-1.5">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sugerencias rápidas</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="quickAssistantChip('Micro')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 text-[11px] font-semibold text-slate-700">🚌 Micro</button>
+          <button type="button" onclick="quickAssistantChip('Gasté 25 en gustitos')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 text-[11px] font-semibold text-slate-700">☕ Gasté 25 en gustitos</button>
+          <button type="button" onclick="quickAssistantChip('Fui al gym y dormí 8h')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 text-[11px] font-semibold text-slate-700">💪 Gym + Dormí 8h</button>
+          <button type="button" onclick="quickAssistantChip('Arma mi mes con sueldo 3200, ahorro previo 1000, ahorro mes 500 y meta 3000')" class="px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-[11px] font-bold text-indigo-700">⚙️ Armar presupuesto por frase</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ARMAR / CUADRAR PRESUPUESTO (SOLUCIÓN MITAD DE MES Y AHORRO PREVIO) -->
+  <div id="modal-budget-setup" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-xl my-auto space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">⚙️ Armar / Cuadrar Presupuesto</h3>
+        <button onclick="closeModal('modal-budget-setup')" class="p-1 text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+
+      <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3 text-[11px] text-emerald-900">
+        <strong>¿Empezaste a mitad de mes?</strong> Tu <em>ahorro previo</em> no se resta de tu sueldo actual. Solo se descuenta lo que separas <strong>este mes</strong>.
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-[11px] font-bold text-slate-700 block mb-1">Sueldo Base del mes</label>
+          <input type="number" step="0.5" id="bs-sueldo" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-indigo-700 block mb-1">Ahorro de este mes</label>
+          <input type="number" step="0.5" id="bs-sav-month" class="w-full bg-indigo-50/50 border border-indigo-200 rounded-xl px-3 py-2 text-sm font-extrabold text-indigo-900 outline-none" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-[11px] font-bold text-indigo-700 block mb-1">Ya tengo ahorrado (previo)</label>
+          <input type="number" step="0.5" id="bs-sav-prev" class="w-full bg-indigo-50/50 border border-indigo-200 rounded-xl px-3 py-2 text-sm font-extrabold text-indigo-900 outline-none" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-indigo-700 block mb-1">Meta de Ahorro (100%)</label>
+          <input type="number" step="1" id="bs-sav-goal" class="w-full bg-indigo-50/50 border border-indigo-200 rounded-xl px-3 py-2 text-sm font-extrabold text-indigo-900 outline-none" />
+        </div>
+      </div>
+
+      <div class="pt-1 border-t border-slate-100 space-y-2">
+        <p class="text-[11px] font-bold text-slate-600">Opciones de arranque:</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="saveBudgetSetup('keep')" class="py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">
+            Solo actualizar cifras
+          </button>
+          <button type="button" onclick="saveBudgetSetup('fresh_month')" class="py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-2xs">
+            🔄 Nuevo Mes (100%)
+          </button>
+        </div>
+        <button type="button" onclick="saveBudgetSetup('mid_month')" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-2xs">
+          📅 Arranque desde hoy (cuadrar con saldo real en mano)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EDITAR META Y SALDO DEL TANQUE DE AHORRO -->
+  <div id="modal-savings-edit" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-xs p-5 shadow-xl space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-indigo-950">🎯 Tanque de Ahorro</h3>
+        <button onclick="closeModal('modal-savings-edit')" class="p-1 text-slate-400">✕</button>
+      </div>
+
+      <div>
+        <label class="text-[11px] font-bold text-slate-600 block mb-1">Meta Total Objetivo (100% del tanque)</label>
+        <input type="number" step="1" id="se-goal" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-indigo-500" />
+      </div>
+
+      <div>
+        <label class="text-[11px] font-bold text-slate-600 block mb-1">Total Acumulado Actual (incluye ahorro previo)</label>
+        <input type="number" step="0.5" id="se-current" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-indigo-500" />
+      </div>
+
+      <div class="pt-2 border-t border-slate-100">
+        <label class="text-[11px] font-bold text-indigo-700 block mb-1">+ Sumar abono extra hoy (opcional)</label>
+        <input type="number" step="0.5" id="se-deposit" placeholder="Ej: 100" class="w-full bg-indigo-50/60 border border-indigo-200 rounded-xl px-3 py-2 text-sm font-extrabold text-indigo-900 outline-none" />
+      </div>
+
+      <button type="button" onclick="saveSavingsEditModal()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">
+        Guardar Cambios en Ahorro
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: EDITAR O CREAR GASTO FIJO -->
   <div id="modal-edit-fixed" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5">
       <div class="flex items-center justify-between">
@@ -607,83 +897,27 @@
 
       <div class="grid grid-cols-2 gap-2.5">
         <div>
-          <label class="text-[11px] font-bold text-slate-600 block mb-1">Monto por toque (Bs)</label>
+          <label class="text-[11px] font-bold text-slate-600 block mb-1">Monto por toque</label>
           <input type="number" step="0.1" id="ef-unit" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-emerald-500" />
         </div>
         <div>
-          <label class="text-[11px] font-bold text-slate-600 block mb-1">Presupuesto Mes (Bs)</label>
+          <label class="text-[11px] font-bold text-slate-600 block mb-1">Presupuesto Mes</label>
           <input type="number" step="0.5" id="ef-budget" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none focus:border-emerald-500" />
         </div>
       </div>
-      <p class="text-[10px] text-slate-400">Para pagos únicos (ej. Gym Bs 150), pon el mismo valor en ambos campos.</p>
 
       <div class="flex items-center gap-2 pt-1">
         <button id="btn-ef-delete" type="button" onclick="deleteFixedItem()" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
           Eliminar
         </button>
         <button type="button" onclick="saveFixedItemModal()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
-          Guardar Cambios
+          Guardar
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL B: EDITAR SUELDO BASE -->
-  <div id="modal-salary" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-xs p-5 shadow-xl space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold text-slate-900">Sueldo Base Mensual</h3>
-        <button onclick="closeModal('modal-salary')" class="p-1 text-slate-400">✕</button>
-      </div>
-      <input type="number" step="0.5" id="inp-sueldo-base" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-base font-extrabold outline-none focus:border-emerald-500" />
-      <button onclick="saveSalary()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-        Guardar Sueldo
-      </button>
-    </div>
-  </div>
-
-  <!-- MODAL C: NUEVO MES (REINICIAR TANQUES DE GASTO) -->
-  <div id="modal-new-month" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3.5">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-900">🔄 Iniciar Nuevo Mes</h3>
-        <button onclick="closeModal('modal-new-month')" class="p-1 text-slate-400">✕</button>
-      </div>
-      <p class="text-xs text-slate-500">
-        Tus botones de gastos fijos volverán a cero pagados y tus tanques de <strong>Gastos Fijos</strong> y <strong>Variables</strong> se llenarán al 100%. Tu <strong>Meta de Ahorro</strong> acumulada se mantiene intacta.
-      </p>
-      <div>
-        <label class="text-[11px] font-bold text-indigo-700 block mb-1">Aporte de ahorro automático este mes (Bs)</label>
-        <input type="number" step="0.5" id="inp-new-month-savings" class="w-full bg-indigo-50/60 border border-indigo-200 rounded-xl px-3 py-2 text-sm font-extrabold text-indigo-900 outline-none" />
-      </div>
-      <button onclick="confirmNewMonth()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
-        Confirmar y Llenar Tanques
-      </button>
-    </div>
-  </div>
-
-  <!-- MODAL D: META DE AHORRO Y APORTE DIRECTO -->
-  <div id="modal-savings" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-xs p-5 shadow-xl space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 id="modal-sav-title" class="text-sm font-extrabold text-indigo-950">Meta de Ahorro</h3>
-        <button onclick="closeModal('modal-savings')" class="p-1 text-slate-400">✕</button>
-      </div>
-      <div id="sav-goal-box">
-        <label class="text-[11px] font-bold text-slate-600 block mb-1">Objetivo Total a Ahorrar (Bs)</label>
-        <input type="number" step="1" id="inp-sav-goal" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none" />
-      </div>
-      <div id="sav-add-box">
-        <label class="text-[11px] font-bold text-indigo-700 block mb-1">Monto a sumar hoy (Bs)</label>
-        <input type="number" step="0.5" id="inp-sav-add" placeholder="Ej: 100" class="w-full bg-indigo-50/50 border border-indigo-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none" />
-      </div>
-      <button onclick="saveSavingsModal()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
-        Guardar
-      </button>
-    </div>
-  </div>
-
-  <!-- MODAL E: CUADRE RÁPIDO -->
+  <!-- MODAL 5: CUADRE RÁPIDO -->
   <div id="modal-reconcile" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-3">
       <div class="flex items-center justify-between">
@@ -691,23 +925,23 @@
         <button onclick="closeModal('modal-reconcile')" class="p-1 text-slate-400">✕</button>
       </div>
       <p class="text-xs text-slate-500">
-        Tu tanque Variables marca <strong id="rec-tank-lbl" class="text-slate-800">Bs 0</strong>. Ingresa cuánto dinero real tienes disponible ahora para ajustar la diferencia.
+        Tu tanque Variables marca <strong id="rec-tank-lbl" class="text-slate-800">Bs 0</strong>. Ingresa cuánto dinero real tienes en mano ahora para ajustar el tanque al instante.
       </p>
-      <input type="number" step="0.5" id="rec-real-input" placeholder="Saldo real actual (Bs)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-base font-extrabold outline-none focus:border-emerald-500" />
+      <input type="number" step="0.5" id="rec-real-input" placeholder="Saldo real actual" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-base font-extrabold outline-none focus:border-emerald-500" />
       <button onclick="applyReconcile()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
         Ajustar Saldo Real
       </button>
     </div>
   </div>
 
-  <!-- MODAL F: INGRESO EXTRA -->
+  <!-- MODAL 6: INGRESO EXTRA -->
   <div id="modal-extras" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-xs p-5 shadow-xl space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-extrabold text-indigo-950">+ Registrar Ingreso Extra</h3>
         <button onclick="closeModal('modal-extras')" class="p-1 text-slate-400">✕</button>
       </div>
-      <input type="number" step="0.5" id="inp-extra-amt" placeholder="Monto (Bs)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none" />
+      <input type="number" step="0.5" id="inp-extra-amt" placeholder="Monto" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold outline-none" />
       <input type="text" id="inp-extra-note" placeholder="Origen (ej. trabajo extra, venta)..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none" />
       <button onclick="saveExtraIncome()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
         Sumar al Bote Extra
@@ -715,49 +949,69 @@
     </div>
   </div>
 
-  <!-- MODAL G: CONFIGURAR METAS DE HÁBITOS -->
+  <!-- MODAL 7: BLOQUE RÁPIDO EN AGENDA DESDE "HOY" -->
+  <div id="modal-quick-block" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-xs p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-slate-900">+ Bloque para Hoy</h3>
+        <button onclick="closeModal('modal-quick-block')" class="p-1 text-slate-400">✕</button>
+      </div>
+      <input type="text" id="qb-title" placeholder="¿Qué toca hacer hoy?" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm outline-none focus:border-sky-500" />
+      <div class="grid grid-cols-2 gap-2">
+        <input type="time" id="qb-time" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs outline-none" />
+        <select id="qb-tag" class="bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-bold text-slate-700 outline-none">
+          <option value="Personal">Personal</option>
+          <option value="Trabajo">Trabajo</option>
+          <option value="Estudio">Estudio</option>
+          <option value="Pagos">Pagos</option>
+        </select>
+      </div>
+      <button onclick="saveQuickBlockToday()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">
+        Agregar a Hoy
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 8: CONFIGURAR METAS DE HÁBITOS -->
   <div id="modal-habit-goals" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-900">⚙️ Configurar Metas de Hábitos</h3>
+        <h3 class="text-base font-extrabold text-slate-900">⚙️ Metas de Hábitos</h3>
         <button onclick="closeModal('modal-habit-goals')" class="p-1 text-slate-400">✕</button>
       </div>
 
       <div class="space-y-3">
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">🧠 Conocimiento / Lectura (días por semana)</label>
+          <label class="text-xs font-bold text-slate-700 block mb-1">🧠 Conocimiento / Lectura (días/semana)</label>
           <input type="number" min="1" max="7" id="goal-knowledge-days" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold" />
         </div>
-
         <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">💪 Gym y Ejercicio (días por semana)</label>
+          <label class="text-xs font-bold text-slate-700 block mb-1">💪 Salud y Ejercicio / Gym (días/semana)</label>
           <input type="number" min="1" max="7" id="goal-gym-days" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold" />
         </div>
-
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">🥗 Alimentación Saludable (días/semana)</label>
+          <input type="number" min="1" max="7" id="goal-nutrition-days" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold" />
+        </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="text-xs font-bold text-slate-700 block mb-1">😴 Horas por noche</label>
             <input type="number" step="0.5" min="4" max="12" id="goal-sleep-hours" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold" />
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-700 block mb-1">Noches por semana</label>
+            <label class="text-xs font-bold text-slate-700 block mb-1">Noches / semana</label>
             <input type="number" min="1" max="7" id="goal-sleep-days" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold" />
           </div>
         </div>
-
-        <div>
-          <label class="text-xs font-bold text-slate-700 block mb-1">🥗 Alimentación Saludable (días por semana)</label>
-          <input type="number" min="1" max="7" id="goal-nutrition-days" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold" />
-        </div>
       </div>
 
-      <button onclick="saveHabitGoals()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
+      <button onclick="saveHabitGoals()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
         Guardar Metas
       </button>
     </div>
   </div>
 
-  <!-- MODAL H: CUENTA, NUBE Y RESPALDO -->
+  <!-- MODAL 9: CONFIGURACIÓN (FIREBASE, GEMINI Y RESPALDO) -->
   <div id="modal-settings" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-xl my-auto max-h-[92vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between">
@@ -765,12 +1019,11 @@
         <button onclick="closeModal('modal-settings')" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">✕</button>
       </div>
 
-      <!-- Estado Sincronización -->
       <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-[10px] font-bold uppercase text-slate-400">Almacenamiento Activo</p>
-            <p id="settings-sync-label" class="text-xs font-extrabold text-slate-800 mt-0.5">Modo Local (Sin cuenta)</p>
+            <p class="text-[10px] font-bold uppercase text-slate-400">Sincronización</p>
+            <p id="settings-sync-label" class="text-xs font-extrabold text-slate-800 mt-0.5">Modo Local</p>
           </div>
           <span id="settings-sync-pill" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Local</span>
         </div>
@@ -781,7 +1034,7 @@
           </button>
           <div class="grid grid-cols-2 gap-1.5">
             <input type="email" id="auth-email" placeholder="tu@correo.com" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none" />
-            <input type="password" id="auth-pass" placeholder="Contraseña (6+)" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none" />
+            <input type="password" id="auth-pass" placeholder="Clave (6+)" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none" />
           </div>
           <div class="grid grid-cols-2 gap-1.5">
             <button type="button" onclick="loginWithEmail(false)" class="py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Iniciar sesión</button>
@@ -796,13 +1049,11 @@
         </div>
       </div>
 
-      <!-- Firebase JSON -->
       <div>
         <label class="text-xs font-bold text-slate-700 block mb-1">1. Firebase Config (JSON)</label>
         <textarea id="settings-firebase-json" rows="4" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}' class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] font-mono outline-none focus:border-emerald-500"></textarea>
       </div>
 
-      <!-- Gemini API Key -->
       <div>
         <label class="text-xs font-bold text-slate-700 block mb-1">2. Google AI Studio API Key (Gemini)</label>
         <input type="password" id="settings-gemini-key" placeholder="AIzaSy..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono outline-none focus:border-emerald-500" />
@@ -812,7 +1063,6 @@
         Guardar Credenciales
       </button>
 
-      <!-- Respaldo -->
       <div class="pt-2 border-t border-slate-100">
         <p class="text-[10px] font-bold uppercase text-slate-400 mb-2">Respaldo de Datos</p>
         <div class="grid grid-cols-3 gap-2">
@@ -828,7 +1078,7 @@
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center">
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center">
     Listo
   </div>
 
@@ -851,7 +1101,7 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // -------------------- MANIFEST PWA DINÁMICO --------------------
+    // -------------------- PWA MANIFEST DINÁMICO --------------------
     (function setupPWA() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#10B981"/><path d="M256 96l112 112a158.4 158.4 0 1 1-224 0z" fill="#ffffff"/></svg>`;
       const link = document.createElement("link");
@@ -868,7 +1118,7 @@
       document.head.appendChild(link);
     })();
 
-    // -------------------- UTILIDADES DE FECHA Y MONEDA --------------------
+    // -------------------- UTILIDADES --------------------
     function getTodayISO() {
       const now = new Date();
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -881,9 +1131,8 @@
     }
 
     function getCurrentWeekDaysISO() {
-      // Lunes a Domingo de la semana actual
       const now = new Date();
-      const dayOfWeek = now.getDay(); // 0=Dom, 1=Lun...
+      const dayOfWeek = now.getDay();
       const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
       const monday = new Date(now);
       monday.setDate(now.getDate() + diffToMonday);
@@ -899,10 +1148,11 @@
       return res;
     }
 
-    function formatBs(val) {
-      if (appState.privacy) return "Bs ••••";
+    function formatMoney(val) {
+      const cur = appState.currency || "Bs";
+      if (appState.privacy) return `${cur} ••••`;
       const num = Number(val) || 0;
-      return "Bs " + num.toLocaleString("en-US", {
+      return `${cur} ` + num.toLocaleString("en-US", {
         minimumFractionDigits: num % 1 !== 0 ? 2 : 0,
         maximumFractionDigits: 2
       });
@@ -934,6 +1184,7 @@
 
     function createDefaultState() {
       return {
+        currency: "Bs",
         privacy: false,
         updatedAt: Date.now(),
         finances: {
@@ -941,8 +1192,8 @@
           fixedItems: JSON.parse(JSON.stringify(DEFAULT_FIXED_ITEMS)),
           varSpent: 0,
           savingsGoal: 2000,
-          savingsCurrent: 400,
-          monthlySavingsContribution: 400,
+          savingsCurrent: 400, // Total acumulado (incluye ahorro previo + aportes)
+          monthlySavingsContribution: 400, // Lo que se descuenta del sueldo este mes
           extrasBalance: 0,
           transactions: []
         },
@@ -950,40 +1201,30 @@
           goals: {
             knowledgeDays: 5,
             gymDays: 3,
+            nutritionDays: 6,
             sleepHours: 7.5,
-            sleepDays: 6,
-            nutritionDays: 6
+            sleepDays: 6
           },
           logs: {
             knowledge: [],
             gym: [],
-            sleep: {}, // { "YYYY-MM-DD": 7.5 }
-            nutrition: []
+            nutrition: [],
+            sleep: {}
           }
         },
-        agenda: [
-          {
-            id: "ev_init",
-            title: "Revisar metas de la semana",
-            date: getTodayISO(),
-            time: "09:00",
-            tag: "Personal",
-            done: false
-          }
-        ]
+        agenda: []
       };
     }
 
     let appState = loadLocalState();
-    let activeTab = "finanzas";
+    let activeTab = "hoy";
     let isEditFixedMode = false;
     let editingFixedItemId = null;
     let agendaFilter = "hoy";
-    let savingsModalMode = "add"; // 'add' | 'goal'
 
     function loadLocalState() {
       try {
-        const raw = localStorage.getItem("claridad_v3_state");
+        const raw = localStorage.getItem("claridad_v4_state") || localStorage.getItem("claridad_v3_state");
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
         const base = createDefaultState();
@@ -995,14 +1236,14 @@
             goals: { ...base.habits.goals, ...(parsed.habits?.goals || {}) },
             logs: { ...base.habits.logs, ...(parsed.habits?.logs || {}) }
           },
-          agenda: Array.isArray(parsed.agenda) ? parsed.agenda : base.agenda
+          agenda: Array.isArray(parsed.agenda) ? parsed.agenda : []
         };
       } catch (e) {
         return createDefaultState();
       }
     }
 
-    // -------------------- FIREBASE AUTH & FIRESTORE SYNC --------------------
+    // -------------------- FIREBASE AUTH & FIRESTORE --------------------
     let fbAuth = null;
     let fbDb = null;
     let currentUser = null;
@@ -1011,7 +1252,7 @@
 
     async function persistState() {
       appState.updatedAt = Date.now();
-      localStorage.setItem("claridad_v3_state", JSON.stringify(appState));
+      localStorage.setItem("claridad_v4_state", JSON.stringify(appState));
       renderAll();
 
       if (fbDb && currentUser && !isRemoteSyncing) {
@@ -1068,7 +1309,7 @@
                     },
                     agenda: Array.isArray(remote.agenda) ? remote.agenda : []
                   };
-                  localStorage.setItem("claridad_v3_state", JSON.stringify(appState));
+                  localStorage.setItem("claridad_v4_state", JSON.stringify(appState));
                   renderAll();
                   isRemoteSyncing = false;
                 }
@@ -1093,13 +1334,10 @@
       const aiBadge = document.getElementById("ai-mode-badge");
 
       const hasGemini = Boolean(localStorage.getItem("claridad_gemini_key"));
-      aiBadge.textContent = hasGemini ? "✨ Gemini 2.5 Activo" : "⚡ Motor Local";
-      aiBadge.className = hasGemini
-        ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200"
-        : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 text-slate-500 border border-slate-200/70";
+      aiBadge.textContent = hasGemini ? "✨ Gemini 2.5 Activo + Voz" : "⚡ Motor Local + Voz";
 
       if (currentUser) {
-        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
         text.textContent = currentUser.email;
         sLabel.textContent = `Conectado: ${currentUser.email}`;
         sPill.textContent = "Nube Activa";
@@ -1107,7 +1345,7 @@
         outBox.classList.add("hidden");
         inBox.classList.remove("hidden");
       } else if (fbAuth) {
-        dot.className = "w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
         text.textContent = "Sin sesión";
         sLabel.textContent = "Firebase listo — Inicia sesión";
         sPill.textContent = "Pendiente";
@@ -1115,8 +1353,8 @@
         outBox.classList.remove("hidden");
         inBox.classList.add("hidden");
       } else {
-        dot.className = "w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0";
-        text.textContent = "Local";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+        text.textContent = "Modo Local";
         sLabel.textContent = "Modo Local (Sin cuenta)";
         sPill.textContent = "Local";
         sPill.className = "px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700";
@@ -1139,7 +1377,7 @@
       if (!fbAuth) return showToast("Guarda primero tu JSON de Firebase.");
       const email = document.getElementById("auth-email").value.trim();
       const pass = document.getElementById("auth-pass").value;
-      if (!email || pass.length < 6) return showToast("Ingresa correo y clave de 6+ caracteres.");
+      if (!email || pass.length < 6) return showToast("Correo y clave de 6+ caracteres.");
       try {
         if (isRegister) {
           await createUserWithEmailAndPassword(fbAuth, email, pass);
@@ -1174,32 +1412,34 @@
         localStorage.removeItem("claridad_firebase_config");
       }
 
-      if (gemKey) {
-        localStorage.setItem("claridad_gemini_key", gemKey);
-      } else {
-        localStorage.removeItem("claridad_gemini_key");
-      }
+      if (gemKey) localStorage.setItem("claridad_gemini_key", gemKey);
+      else localStorage.removeItem("claridad_gemini_key");
 
       await initFirebase();
       closeModal("modal-settings");
-      showToast("Credenciales guardadas");
+      showToast("Configuración guardada");
     };
 
     // -------------------- NAVEGACIÓN & MODALES --------------------
     window.switchTab = function (tab) {
       activeTab = tab;
-      ["finanzas", "agenda", "habitos", "informes"].forEach((t) => {
+      ["hoy", "agenda", "dinero", "graficos"].forEach((t) => {
         const sec = document.getElementById(`tab-${t}`);
         const btn = document.getElementById(`bnav-${t}`);
         if (t === tab) {
           sec.classList.remove("hidden");
-          btn.className = "flex flex-col items-center justify-center gap-0.5 text-emerald-600 font-extrabold transition-colors relative";
+          btn.className = "flex flex-col items-center justify-center gap-0.5 text-sky-600 font-extrabold transition-colors relative";
         } else {
           sec.classList.add("hidden");
-          btn.className = "flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold transition-colors relative";
+          btn.className = "flex flex-col items-center justify-center gap-0.5 text-slate-400 font-semibold transition-colors relative";
         }
       });
-      if (tab === "informes") renderReports();
+      if (tab === "graficos") renderGraficos();
+    };
+
+    window.changeCurrency = function (c) {
+      appState.currency = c;
+      persistState();
     };
 
     window.togglePrivacy = function () {
@@ -1226,24 +1466,25 @@
       openModal("modal-settings");
     };
 
-    // -------------------- LÓGICA DE FINANZAS --------------------
+    window.openAssistantModal = function () {
+      updateCloudBadges();
+      openModal("modal-assistant");
+      setTimeout(() => document.getElementById("ai-input").focus(), 120);
+    };
+
+    // -------------------- LÓGICA FINANCIERA --------------------
     function computeFinanceMetrics() {
       const f = appState.finances;
       const items = f.fixedItems || [];
-      const fixedBudgetTotal = items.reduce((sum, i) => sum + (Number(i.monthlyBudget) || 0), 0);
-      const fixedPaidTotal = items.reduce((sum, i) => sum + (Number(i.paidThisMonth) || 0), 0);
+      const fixedBudgetTotal = items.reduce((s, i) => s + (Number(i.monthlyBudget) || 0), 0);
+      const fixedPaidTotal = items.reduce((s, i) => s + (Number(i.paidThisMonth) || 0), 0);
       const fixedRemaining = Math.max(0, fixedBudgetTotal - fixedPaidTotal);
 
+      // Variables = Sueldo Base - Gastos Fijos - Ahorro de este mes (NO resta ahorro previo)
       const varBudgetTotal = Math.max(0, (Number(f.sueldoBase) || 0) - fixedBudgetTotal - (Number(f.monthlySavingsContribution) || 0));
       const varRemaining = Math.max(0, varBudgetTotal - (Number(f.varSpent) || 0));
 
-      return {
-        fixedBudgetTotal,
-        fixedPaidTotal,
-        fixedRemaining,
-        varBudgetTotal,
-        varRemaining
-      };
+      return { fixedBudgetTotal, fixedPaidTotal, fixedRemaining, varBudgetTotal, varRemaining };
     }
 
     function pushTransaction(tx) {
@@ -1252,14 +1493,95 @@
         date: getTodayISO(),
         ...tx
       });
-      if (appState.finances.transactions.length > 100) {
-        appState.finances.transactions = appState.finances.transactions.slice(0, 100);
+      if (appState.finances.transactions.length > 120) {
+        appState.finances.transactions = appState.finances.transactions.slice(0, 120);
       }
     }
 
-    // 1. Botones de 1 toque para Gastos Fijos
+    // 1. Armar / Cuadrar Presupuesto (Ahorro previo vs Ahorro mes + Arranque desde hoy)
+    window.openBudgetSetupModal = function () {
+      const f = appState.finances;
+      document.getElementById("bs-sueldo").value = f.sueldoBase;
+      document.getElementById("bs-sav-month").value = f.monthlySavingsContribution;
+      // Ahorro previo estimado = acumulado actual menos aporte de este mes si ya se sumó
+      document.getElementById("bs-sav-prev").value = Math.max(0, Number((f.savingsCurrent - f.monthlySavingsContribution).toFixed(2)));
+      document.getElementById("bs-sav-goal").value = f.savingsGoal;
+      openModal("modal-budget-setup");
+    };
+
+    window.saveBudgetSetup = function (mode) {
+      const f = appState.finances;
+      const sueldo = parseFloat(document.getElementById("bs-sueldo").value) || 0;
+      const savMonth = parseFloat(document.getElementById("bs-sav-month").value) || 0;
+      const savPrev = parseFloat(document.getElementById("bs-sav-prev").value) || 0;
+      const savGoal = Math.max(1, parseFloat(document.getElementById("bs-sav-goal").value) || 2000);
+
+      f.sueldoBase = sueldo;
+      f.monthlySavingsContribution = savMonth;
+      f.savingsGoal = savGoal;
+      // El ahorro acumulado suma lo que ya tenías guardado + lo separado este mes, sin afectar Variables
+      f.savingsCurrent = Number((savPrev + savMonth).toFixed(2));
+
+      if (mode === "fresh_month") {
+        f.varSpent = 0;
+        f.fixedItems.forEach((i) => {
+          i.paidThisMonth = 0;
+          i.tapCount = 0;
+        });
+        showToast("Nuevo mes iniciado: tanques listos");
+      } else if (mode === "mid_month") {
+        f.varSpent = 0;
+        closeModal("modal-budget-setup");
+        persistState();
+        openReconcileModal();
+        return;
+      } else {
+        showToast("Presupuesto actualizado");
+      }
+
+      closeModal("modal-budget-setup");
+      persistState();
+    };
+
+    // 2. Editar Meta y Acumulado directamente en Tanque de Ahorro
+    window.openSavingsEditModal = function () {
+      const f = appState.finances;
+      document.getElementById("se-goal").value = f.savingsGoal;
+      document.getElementById("se-current").value = f.savingsCurrent;
+      document.getElementById("se-deposit").value = "";
+      openModal("modal-savings-edit");
+    };
+
+    window.saveSavingsEditModal = function () {
+      const f = appState.finances;
+      const newGoal = parseFloat(document.getElementById("se-goal").value);
+      const newCurrent = parseFloat(document.getElementById("se-current").value);
+      const deposit = parseFloat(document.getElementById("se-deposit").value) || 0;
+
+      if (isNaN(newGoal) || newGoal <= 0) return showToast("Meta inválida");
+      if (isNaN(newCurrent) || newCurrent < 0) return showToast("Monto acumulado inválido");
+
+      f.savingsGoal = newGoal;
+      f.savingsCurrent = Number((newCurrent + deposit).toFixed(2));
+
+      if (deposit > 0) {
+        pushTransaction({
+          tank: "ahorro",
+          subGroup: "Ahorro",
+          category: "Abono Ahorro",
+          note: "Directo",
+          amount: deposit
+        });
+      }
+
+      closeModal("modal-savings-edit");
+      persistState();
+      showToast("Tanque de ahorro actualizado");
+    };
+
+    // 3. Botones de 1 toque para Gastos Fijos
     window.handleFixedButtonTap = function (id) {
-      if (isEditFixedMode) {
+      if (isEditFixedMode && activeTab === "dinero") {
         openEditFixedModal(id);
         return;
       }
@@ -1272,7 +1594,7 @@
       item.paidThisMonth = Number(((Number(item.paidThisMonth) || 0) + amt).toFixed(2));
       item.tapCount = (Number(item.tapCount) || 0) + 1;
 
-      const isTransit = item.name.toLowerCase().includes("micro") || item.name.toLowerCase().includes("trufi") || item.name.toLowerCase().includes("pasaje");
+      const isTransit = /micro|trufi|pasaje/i.test(item.name);
 
       pushTransaction({
         tank: "fijos",
@@ -1284,7 +1606,7 @@
       });
 
       persistState();
-      showToast(`✓ Registrado: ${item.name} -${formatBs(amt)}`);
+      showToast(`✓ ${item.name} -${formatMoney(amt)}`);
     };
 
     window.toggleEditFixedMode = function () {
@@ -1294,15 +1616,15 @@
       if (isEditFixedMode) {
         btn.textContent = "✓ Listo";
         btn.className = "px-2.5 py-1.5 rounded-xl bg-amber-500 text-white text-[11px] font-bold transition-colors";
-        hint.textContent = "Toca cualquier botón fijo para editar su monto.";
+        hint.textContent = "Toca cualquier botón para editar su monto.";
         hint.className = "text-[11px] font-semibold text-amber-700";
       } else {
         btn.textContent = "✏️ Editar montos";
         btn.className = "px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors";
-        hint.textContent = "Presiona un botón para descontar al instante.";
+        hint.textContent = "Presiona para descontar al instante.";
         hint.className = "text-[11px] text-slate-400";
       }
-      renderFinances();
+      renderDinero();
     };
 
     window.openEditFixedModal = function (id) {
@@ -1372,45 +1694,52 @@
       showToast("Gasto fijo eliminado");
     };
 
-    // 2. Gastos Variables Rápidos
-    window.addVariableExpense = function (category, customAmt = null, customNote = null) {
-      const amtEl = document.getElementById("var-amount-input");
-      const noteEl = document.getElementById("var-note-input");
-      const amount = customAmt !== null ? Number(customAmt) : parseFloat(amtEl.value);
-      const note = customNote !== null ? customNote : noteEl.value.trim();
+    // 4. Variables Rápidos
+    window.addVariableFromHoy = function (category) {
+      const amtEl = document.getElementById("hoy-var-amount");
+      const noteEl = document.getElementById("hoy-var-note");
+      const amount = parseFloat(amtEl.value);
+      const note = noteEl.value.trim();
+      if (isNaN(amount) || amount <= 0) return showToast("Ingresa primero el monto");
+      registerVariableExpense(category, amount, note);
+      amtEl.value = "";
+      noteEl.value = "";
+    };
 
-      if (isNaN(amount) || amount <= 0) {
-        return showToast("Ingresa un monto válido");
-      }
+    window.addVariableFromDinero = function (category) {
+      const amtEl = document.getElementById("din-var-amount");
+      const noteEl = document.getElementById("din-var-note");
+      const amount = parseFloat(amtEl.value);
+      const note = noteEl.value.trim();
+      if (isNaN(amount) || amount <= 0) return showToast("Ingresa primero el monto");
+      registerVariableExpense(category, amount, note);
+      amtEl.value = "";
+      noteEl.value = "";
+    };
 
-      appState.finances.varSpent = Number(((Number(appState.finances.varSpent) || 0) + amount).toFixed(2));
+    function registerVariableExpense(category, amount, note) {
+      appState.finances.varSpent = Number(((Number(appState.finances.varSpent) || 0) + Number(amount)).toFixed(2));
       pushTransaction({
         tank: "libre",
         subGroup: category,
         category,
         note,
-        amount
+        amount: Number(amount)
       });
-
-      if (customAmt === null) {
-        amtEl.value = "";
-        noteEl.value = "";
-      }
-
       persistState();
-      showToast(`✓ ${category}: -${formatBs(amount)}`);
-    };
+      showToast(`✓ ${category}: -${formatMoney(amount)}`);
+    }
 
     window.openReconcileModal = function () {
       const { varRemaining } = computeFinanceMetrics();
-      document.getElementById("rec-tank-lbl").textContent = formatBs(varRemaining);
+      document.getElementById("rec-tank-lbl").textContent = formatMoney(varRemaining);
       document.getElementById("rec-real-input").value = "";
       openModal("modal-reconcile");
     };
 
     window.applyReconcile = function () {
       const realVal = parseFloat(document.getElementById("rec-real-input").value);
-      if (isNaN(realVal) || realVal < 0) return showToast("Ingresa el saldo real en mano");
+      if (isNaN(realVal) || realVal < 0) return showToast("Ingresa el saldo real en bolsillo");
 
       const { varBudgetTotal, varRemaining } = computeFinanceMetrics();
       const diff = Number((varRemaining - realVal).toFixed(2));
@@ -1421,98 +1750,14 @@
           tank: "libre",
           subGroup: "Extras",
           category: "Cuadre rápido",
-          note: "Varios sin detallar",
+          note: "Ajuste saldo real",
           amount: diff
         });
       }
 
       closeModal("modal-reconcile");
       persistState();
-      showToast(`Saldo ajustado a ${formatBs(realVal)}`);
-    };
-
-    // 3. Sueldo Base, Nuevo Mes, Ahorro y Extras
-    window.openSalaryModal = function () {
-      document.getElementById("inp-sueldo-base").value = appState.finances.sueldoBase;
-      openModal("modal-salary");
-    };
-
-    window.saveSalary = function () {
-      const val = parseFloat(document.getElementById("inp-sueldo-base").value);
-      if (isNaN(val) || val < 0) return showToast("Monto inválido");
-      appState.finances.sueldoBase = val;
-      closeModal("modal-salary");
-      persistState();
-      showToast("Sueldo base actualizado");
-    };
-
-    window.openNewMonthModal = function () {
-      document.getElementById("inp-new-month-savings").value = appState.finances.monthlySavingsContribution;
-      openModal("modal-new-month");
-    };
-
-    window.confirmNewMonth = function () {
-      const savContrib = parseFloat(document.getElementById("inp-new-month-savings").value) || 0;
-      appState.finances.monthlySavingsContribution = savContrib;
-      appState.finances.varSpent = 0;
-      appState.finances.fixedItems.forEach((i) => {
-        i.paidThisMonth = 0;
-        i.tapCount = 0;
-      });
-      if (savContrib > 0) {
-        appState.finances.savingsCurrent = Number((appState.finances.savingsCurrent + savContrib).toFixed(2));
-        pushTransaction({
-          tank: "ahorro",
-          subGroup: "Ahorro",
-          category: "Ahorro del Mes",
-          note: "Inicio de mes",
-          amount: savContrib
-        });
-      }
-      closeModal("modal-new-month");
-      persistState();
-      showToast("Nuevo mes iniciado: tanques al 100%");
-    };
-
-    window.openSavingsGoalModal = function () {
-      savingsModalMode = "goal";
-      document.getElementById("modal-sav-title").textContent = "🎯 Configurar Meta de Ahorro";
-      document.getElementById("sav-goal-box").classList.remove("hidden");
-      document.getElementById("sav-add-box").classList.add("hidden");
-      document.getElementById("inp-sav-goal").value = appState.finances.savingsGoal;
-      openModal("modal-savings");
-    };
-
-    window.openAddSavingsModal = function () {
-      savingsModalMode = "add";
-      document.getElementById("modal-sav-title").textContent = "💧 Aportar a Meta de Ahorro";
-      document.getElementById("sav-goal-box").classList.add("hidden");
-      document.getElementById("sav-add-box").classList.remove("hidden");
-      document.getElementById("inp-sav-add").value = "";
-      openModal("modal-savings");
-    };
-
-    window.saveSavingsModal = function () {
-      if (savingsModalMode === "goal") {
-        const g = parseFloat(document.getElementById("inp-sav-goal").value);
-        if (isNaN(g) || g <= 0) return showToast("Ingresa una meta válida");
-        appState.finances.savingsGoal = g;
-        showToast("Meta de ahorro actualizada");
-      } else {
-        const amt = parseFloat(document.getElementById("inp-sav-add").value);
-        if (isNaN(amt) || amt <= 0) return showToast("Ingresa un monto válido");
-        appState.finances.savingsCurrent = Number((appState.finances.savingsCurrent + amt).toFixed(2));
-        pushTransaction({
-          tank: "ahorro",
-          subGroup: "Ahorro",
-          category: "Aporte Ahorro",
-          note: "Directo",
-          amount: amt
-        });
-        showToast(`+${formatBs(amt)} sumados al ahorro`);
-      }
-      closeModal("modal-savings");
-      persistState();
+      showToast(`Tanque ajustado a ${formatMoney(realVal)}`);
     };
 
     window.openExtrasModal = function () {
@@ -1536,7 +1781,7 @@
       });
       closeModal("modal-extras");
       persistState();
-      showToast(`+${formatBs(amt)} en Ingresos Extras`);
+      showToast(`+${formatMoney(amt)} en Ingresos Extras`);
     };
 
     window.transferExtras = function (target) {
@@ -1546,24 +1791,12 @@
       appState.finances.extrasBalance = 0;
       if (target === "ahorro") {
         appState.finances.savingsCurrent = Number((appState.finances.savingsCurrent + amt).toFixed(2));
-        pushTransaction({
-          tank: "ahorro",
-          subGroup: "Ahorro",
-          category: "Desde Extras",
-          note: "Transferencia",
-          amount: amt
-        });
-        showToast(`Transferido ${formatBs(amt)} a Ahorro`);
+        pushTransaction({ tank: "ahorro", subGroup: "Ahorro", category: "Desde Extras", note: "Transferencia", amount: amt });
+        showToast(`Transferido ${formatMoney(amt)} a Ahorro`);
       } else {
         appState.finances.varSpent = Number(((Number(appState.finances.varSpent) || 0) - amt).toFixed(2));
-        pushTransaction({
-          tank: "libre",
-          subGroup: "Extras",
-          category: "Recarga Variables",
-          note: "Desde Extras",
-          amount: -amt
-        });
-        showToast(`Recargado ${formatBs(amt)} en Variables`);
+        pushTransaction({ tank: "libre", subGroup: "Extras", category: "Recarga Variables", note: "Desde Extras", amount: -amt });
+        showToast(`Recargado ${formatMoney(amt)} en Variables`);
       }
       persistState();
     };
@@ -1592,14 +1825,14 @@
       showToast("Movimiento eliminado");
     };
 
-    // -------------------- LÓGICA DE HÁBITOS CONFIGURABLES --------------------
+    // -------------------- HÁBITOS CONFIGURABLES --------------------
     window.openHabitGoalsModal = function () {
       const g = appState.habits.goals;
       document.getElementById("goal-knowledge-days").value = g.knowledgeDays;
       document.getElementById("goal-gym-days").value = g.gymDays;
+      document.getElementById("goal-nutrition-days").value = g.nutritionDays;
       document.getElementById("goal-sleep-hours").value = g.sleepHours;
       document.getElementById("goal-sleep-days").value = g.sleepDays;
-      document.getElementById("goal-nutrition-days").value = g.nutritionDays;
       openModal("modal-habit-goals");
     };
 
@@ -1607,13 +1840,13 @@
       const g = appState.habits.goals;
       g.knowledgeDays = Math.min(7, Math.max(1, parseInt(document.getElementById("goal-knowledge-days").value, 10) || 5));
       g.gymDays = Math.min(7, Math.max(1, parseInt(document.getElementById("goal-gym-days").value, 10) || 3));
+      g.nutritionDays = Math.min(7, Math.max(1, parseInt(document.getElementById("goal-nutrition-days").value, 10) || 6));
       g.sleepHours = Math.min(12, Math.max(4, parseFloat(document.getElementById("goal-sleep-hours").value) || 7.5));
       g.sleepDays = Math.min(7, Math.max(1, parseInt(document.getElementById("goal-sleep-days").value, 10) || 6));
-      g.nutritionDays = Math.min(7, Math.max(1, parseInt(document.getElementById("goal-nutrition-days").value, 10) || 6));
 
       closeModal("modal-habit-goals");
       persistState();
-      showToast("Metas de hábitos actualizadas");
+      showToast("Metas de hábitos guardadas");
     };
 
     window.toggleHabitDay = function (habitKey, isoDate) {
@@ -1631,11 +1864,8 @@
       const target = appState.habits.goals.sleepHours;
       const current = Number(appState.habits.logs.sleep[today]) || 0;
       const next = current === 0 && delta > 0 ? target : Math.max(0, Math.min(14, Number((current + delta).toFixed(1))));
-      if (next === 0) {
-        delete appState.habits.logs.sleep[today];
-      } else {
-        appState.habits.logs.sleep[today] = next;
-      }
+      if (next === 0) delete appState.habits.logs.sleep[today];
+      else appState.habits.logs.sleep[today] = next;
       persistState();
     };
 
@@ -1652,7 +1882,7 @@
     function evaluateHabitHealth(habitKey) {
       const weekDays = getCurrentWeekDaysISO();
       const today = getTodayISO();
-      const elapsedDaysInWeek = Math.max(1, weekDays.findIndex((d) => d.iso === today) + 1);
+      const elapsed = Math.max(1, weekDays.findIndex((d) => d.iso === today) + 1);
       const g = appState.habits.goals;
       const logs = appState.habits.logs;
 
@@ -1665,31 +1895,78 @@
       } else if (habitKey === "gym") {
         weeklyTarget = g.gymDays;
         completedCount = weekDays.filter((d) => (logs.gym || []).includes(d.iso)).length;
-      } else if (habitKey === "sleep") {
-        weeklyTarget = g.sleepDays;
-        completedCount = weekDays.filter((d) => (Number(logs.sleep?.[d.iso]) || 0) >= g.sleepHours).length;
       } else if (habitKey === "nutrition") {
         weeklyTarget = g.nutritionDays;
         completedCount = weekDays.filter((d) => (logs.nutrition || []).includes(d.iso)).length;
+      } else if (habitKey === "sleep") {
+        weeklyTarget = g.sleepDays;
+        completedCount = weekDays.filter((d) => (Number(logs.sleep?.[d.iso]) || 0) >= g.sleepHours).length;
       }
 
-      const expectedByNow = (weeklyTarget / 7) * elapsedDaysInWeek;
-      const ratio = completedCount / Math.max(1, weeklyTarget);
-
-      // Estado: 'good' | 'warn' | 'bad'
+      const expected = (weeklyTarget / 7) * elapsed;
       let status = "good";
-      if (completedCount >= weeklyTarget || completedCount >= expectedByNow - 0.35) {
-        status = "good";
-      } else if (completedCount >= expectedByNow - 1.35) {
-        status = "warn";
-      } else {
-        status = "bad";
-      }
+      if (completedCount >= weeklyTarget || completedCount >= expected - 0.35) status = "good";
+      else if (completedCount >= expected - 1.35) status = "warn";
+      else status = "bad";
 
-      return { completedCount, weeklyTarget, ratio: Math.min(1, ratio), status };
+      return { completedCount, weeklyTarget, ratio: Math.min(1, completedCount / Math.max(1, weeklyTarget)), status };
     }
 
-    // -------------------- LÓGICA DE AGENDA --------------------
+    function getHabitDefinitions() {
+      const g = appState.habits.goals;
+      return [
+        {
+          key: "knowledge",
+          shortTitle: "Conocimiento / Lectura",
+          title: "Conocimiento, Lectura y Aprendizaje",
+          subtitle: `${g.knowledgeDays} días/sem`,
+          type: "toggle",
+          svg: (st) => `
+            <svg class="w-7 h-7 ${st === "bad" ? "text-rose-500 anim-distress" : st === "warn" ? "text-amber-500" : "text-indigo-600 anim-brain-good"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
+              <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
+              <circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/>
+            </svg>`
+        },
+        {
+          key: "gym",
+          shortTitle: "Salud y Ejercicio",
+          title: "Salud y Ejercicio (Gym)",
+          subtitle: `${g.gymDays} días/sem`,
+          type: "toggle",
+          svg: (st) => `
+            <svg class="w-7 h-7 ${st === "bad" ? "text-rose-500 anim-distress" : st === "warn" ? "text-amber-500" : "text-emerald-600 anim-heart-good"}" viewBox="0 0 24 24" fill="${st === "good" ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>`
+        },
+        {
+          key: "nutrition",
+          shortTitle: "Alimentación Sana",
+          title: "Alimentación Saludable",
+          subtitle: `${g.nutritionDays} días/sem`,
+          type: "toggle",
+          svg: (st) => `
+            <svg class="w-7 h-7 ${st === "bad" ? "text-rose-500 anim-distress" : st === "warn" ? "text-amber-500" : "text-teal-600 anim-leaf-good"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>`
+        },
+        {
+          key: "sleep",
+          shortTitle: "Dormir bien",
+          title: "Dormir bien",
+          subtitle: `${g.sleepHours}h (${g.sleepDays} noches/sem)`,
+          type: "sleep",
+          svg: (st) => `
+            <svg class="w-7 h-7 ${st === "bad" ? "text-rose-500 anim-distress" : st === "warn" ? "text-amber-500" : "text-indigo-600 anim-moon-good"}" viewBox="0 0 24 24" fill="${st === "good" ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              ${st === "good" ? `<path class="star-twinkle" d="M17 4v2m-1-1h2"/><path class="star-twinkle" d="M20 8v1.5m-.75-.75h1.5"/>` : `<line x1="16" y1="5" x2="20" y2="9"/><line x1="20" y1="5" x2="16" y2="9"/>`}
+            </svg>`
+        }
+      ];
+    }
+
+    // -------------------- AGENDA + GOOGLE CALENDAR --------------------
     window.setAgendaFilter = function (f) {
       agendaFilter = f;
       ["hoy", "proximos", "todos"].forEach((k) => {
@@ -1699,6 +1976,22 @@
           : "px-2.5 py-1 rounded-lg text-slate-500";
       });
       renderAgenda();
+    };
+
+    window.openQuickBlockModal = function () {
+      document.getElementById("qb-title").value = "";
+      document.getElementById("qb-time").value = "";
+      openModal("modal-quick-block");
+      setTimeout(() => document.getElementById("qb-title").focus(), 100);
+    };
+
+    window.saveQuickBlockToday = function () {
+      const title = document.getElementById("qb-title").value.trim();
+      const time = document.getElementById("qb-time").value;
+      const tag = document.getElementById("qb-tag").value;
+      if (!title) return showToast("Escribe el título del bloque");
+      addAgendaEvent(null, { title, date: getTodayISO(), time, tag });
+      closeModal("modal-quick-block");
     };
 
     window.addAgendaEvent = function (e, preset = null) {
@@ -1737,10 +2030,25 @@
     window.deleteAgendaEvent = function (id) {
       appState.agenda = appState.agenda.filter((a) => a.id !== id);
       persistState();
-      showToast("Evento eliminado");
+      showToast("Eliminado");
     };
 
-    // -------------------- ASISTENTE INTELIGENTE (GEMINI + VOZ + LOCAL) --------------------
+    window.openGoogleCalendarForEvent = function (id) {
+      const ev = appState.agenda.find((a) => a.id === id);
+      if (!ev) return;
+      const cleanDate = ev.date.replace(/-/g, "");
+      let datesParam = `${cleanDate}/${cleanDate}`;
+      if (ev.time) {
+        const hhmm = ev.time.replace(":", "") + "00";
+        const endHour = String((parseInt(ev.time.slice(0, 2), 10) + 1) % 24).padStart(2, "0");
+        const endHhmm = endHour + ev.time.slice(3, 5) + "00";
+        datesParam = `${cleanDate}T${hhmm}/${cleanDate}T${endHhmm}`;
+      }
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${datesParam}&details=${encodeURIComponent("Recordatorio desde Claridad (" + ev.tag + ")")}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    };
+
+    // -------------------- ASISTENTE IA (PRESUPUESTO + ACCIONES DIARIAS) --------------------
     let recognition = null;
     let isRecording = false;
 
@@ -1806,22 +2114,24 @@
 
       input.value = "";
       lbl.textContent = "Enviar";
+      closeModal("modal-assistant");
     };
 
     async function runGeminiCommand(text, apiKey) {
       const today = getTodayISO();
       const tomorrow = getRelativeDateISO(1);
-      const fixedList = appState.finances.fixedItems.map((i) => `${i.name} (Bs ${i.unitAmount})`).join(", ");
+      const fixedList = appState.finances.fixedItems.map((i) => `${i.name} (${i.unitAmount})`).join(", ");
 
-      const prompt = `Asistente de Claridad. Hoy: ${today}, Mañana: ${tomorrow}.
-Gastos fijos disponibles: [${fixedList}].
+      const prompt = `Asistente financiero y de hábitos Claridad. Hoy: ${today}, Mañana: ${tomorrow}.
+Gastos fijos actuales: [${fixedList}].
 Interpreta: "${text}"
 Responde SOLO un JSON válido:
+- Armar/actualizar presupuesto del mes: {"action":"setup_budget","sueldo":number,"ahorroPrevio":number,"ahorroMes":number,"metaAhorro":number,"fijos":[{"name":"string","budget":number}]}
 - Gasto fijo 1 toque: {"action":"fixed_tap","name":"string"}
 - Gasto variable: {"action":"var","amount":number,"category":"Aseo"|"Gustitos"|"Extra","note":"string"}
 - Ahorro: {"action":"save","amount":number}
 - Extra: {"action":"extra","amount":number,"note":"string"}
-- Hábito: {"action":"habit","key":"knowledge"|"gym"|"sleep"|"nutrition","hours":number}
+- Hábito: {"action":"habit","keys":["knowledge"|"gym"|"nutrition"|"sleep"],"hours":number}
 - Agenda: {"action":"agenda","title":"string","date":"YYYY-MM-DD","time":"HH:MM","tag":"Personal"|"Trabajo"|"Estudio"|"Pagos"}`;
 
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
@@ -1839,6 +2149,10 @@ Responde SOLO un JSON válido:
       if (!raw) return false;
       const cmd = JSON.parse(raw);
 
+      if (cmd.action === "setup_budget") {
+        applyBudgetFromCommand(cmd);
+        return true;
+      }
       if (cmd.action === "fixed_tap" && cmd.name) {
         const match = appState.finances.fixedItems.find((i) => i.name.toLowerCase().includes(cmd.name.toLowerCase()));
         if (match) {
@@ -1847,39 +2161,35 @@ Responde SOLO un JSON válido:
         }
       }
       if (cmd.action === "var" && cmd.amount > 0) {
-        addVariableExpense(cmd.category || "Gustitos", cmd.amount, cmd.note || "");
+        registerVariableExpense(cmd.category || "Gustitos", cmd.amount, cmd.note || "");
         return true;
       }
       if (cmd.action === "save" && cmd.amount > 0) {
         appState.finances.savingsCurrent = Number((appState.finances.savingsCurrent + Number(cmd.amount)).toFixed(2));
         pushTransaction({ tank: "ahorro", subGroup: "Ahorro", category: "Aporte Ahorro", note: "IA", amount: Number(cmd.amount) });
         persistState();
-        showToast(`+${formatBs(cmd.amount)} ahorrados`);
+        showToast(`+${formatMoney(cmd.amount)} ahorrados`);
         return true;
       }
       if (cmd.action === "extra" && cmd.amount > 0) {
         appState.finances.extrasBalance = Number((appState.finances.extrasBalance + Number(cmd.amount)).toFixed(2));
         pushTransaction({ tank: "extras", subGroup: "Extras", category: "Ingreso Extra", note: cmd.note || "IA", amount: Number(cmd.amount) });
         persistState();
-        showToast(`+${formatBs(cmd.amount)} en Extras`);
+        showToast(`+${formatMoney(cmd.amount)} en Extras`);
         return true;
       }
-      if (cmd.action === "habit" && cmd.key) {
+      if (cmd.action === "habit" && Array.isArray(cmd.keys)) {
         const today = getTodayISO();
-        if (cmd.key === "sleep") {
-          appState.habits.logs.sleep[today] = Number(cmd.hours) || appState.habits.goals.sleepHours;
-          persistState();
-          showToast(`Sueño registrado: ${appState.habits.logs.sleep[today]}h`);
-          return true;
-        }
-        if (["knowledge", "gym", "nutrition"].includes(cmd.key)) {
-          if (!appState.habits.logs[cmd.key].includes(today)) {
-            appState.habits.logs[cmd.key].push(today);
-            persistState();
+        cmd.keys.forEach((k) => {
+          if (k === "sleep") {
+            appState.habits.logs.sleep[today] = Number(cmd.hours) || appState.habits.goals.sleepHours;
+          } else if (["knowledge", "gym", "nutrition"].includes(k)) {
+            if (!appState.habits.logs[k].includes(today)) appState.habits.logs[k].push(today);
           }
-          showToast("Hábito registrado hoy");
-          return true;
-        }
+        });
+        persistState();
+        showToast("Hábitos actualizados");
+        return true;
       }
       if (cmd.action === "agenda" && cmd.title) {
         addAgendaEvent(null, { title: cmd.title, date: cmd.date || today, time: cmd.time || "", tag: cmd.tag || "Personal" });
@@ -1888,59 +2198,96 @@ Responde SOLO un JSON válido:
       return false;
     }
 
+    function applyBudgetFromCommand(cmd) {
+      const f = appState.finances;
+      if (cmd.sueldo > 0) f.sueldoBase = Number(cmd.sueldo);
+      if (cmd.ahorroMes >= 0) f.monthlySavingsContribution = Number(cmd.ahorroMes);
+      if (cmd.metaAhorro > 0) f.savingsGoal = Number(cmd.metaAhorro);
+      if (cmd.ahorroPrevio >= 0 || cmd.ahorroMes >= 0) {
+        const prev = Number(cmd.ahorroPrevio) || 0;
+        const mes = Number(cmd.ahorroMes) || f.monthlySavingsContribution;
+        f.savingsCurrent = Number((prev + mes).toFixed(2));
+      }
+      if (Array.isArray(cmd.fijos)) {
+        cmd.fijos.forEach((fx) => {
+          const item = f.fixedItems.find((i) => i.name.toLowerCase().includes(fx.name.toLowerCase()));
+          if (item && fx.budget > 0) {
+            item.monthlyBudget = Number(fx.budget);
+            if (!/micro|trufi|desayuno/i.test(item.name)) item.unitAmount = Number(fx.budget);
+          }
+        });
+      }
+      persistState();
+      showToast("✨ Presupuesto configurado");
+    }
+
     function runLocalParser(text) {
       const lower = text.toLowerCase();
       const today = getTodayISO();
       const numMatch = text.match(/(\d+(?:[.,]\d+)?)/);
       const num = numMatch ? parseFloat(numMatch[1].replace(",", ".")) : 0;
 
-      // 1. Coincidencia directa con botones de Gastos Fijos
+      // 1. Armar presupuesto por frase local
+      if (lower.includes("arma") || lower.includes("presupuesto") || lower.includes("sueldo")) {
+        const sueldoM = lower.match(/sueldo\s*(?:de)?\s*(\d+(?:[.,]\d+)?)/);
+        const prevM = lower.match(/previo\s*(?:de)?\s*(\d+(?:[.,]\d+)?)/);
+        const savMesM = lower.match(/ahorro\s*(?:mes|mensual)?\s*(?:de)?\s*(\d+(?:[.,]\d+)?)/);
+        const metaM = lower.match(/meta\s*(?:de)?\s*(\d+(?:[.,]\d+)?)/);
+        applyBudgetFromCommand({
+          sueldo: sueldoM ? parseFloat(sueldoM[1].replace(",", ".")) : appState.finances.sueldoBase,
+          ahorroPrevio: prevM ? parseFloat(prevM[1].replace(",", ".")) : 0,
+          ahorroMes: savMesM ? parseFloat(savMesM[1].replace(",", ".")) : appState.finances.monthlySavingsContribution,
+          metaAhorro: metaM ? parseFloat(metaM[1].replace(",", ".")) : appState.finances.savingsGoal
+        });
+        return;
+      }
+
+      // 2. Gasto fijo 1 toque
       const fixedMatch = appState.finances.fixedItems.find((i) => lower.includes(i.name.toLowerCase()));
       if (fixedMatch && (num === 0 || Math.abs(num - fixedMatch.unitAmount) < 0.01)) {
         handleFixedButtonTap(fixedMatch.id);
         return;
       }
 
-      // 2. Hábitos
+      // 3. Hábitos (permite frases combinadas como "fui al gym y dormí 8h")
+      let habitTriggered = false;
       if (lower.includes("dorm")) {
-        const hrs = num > 0 ? num : appState.habits.goals.sleepHours;
+        const sleepM = lower.match(/dorm[ií]\s*(\d+(?:[.,]\d+)?)/);
+        const hrs = sleepM ? parseFloat(sleepM[1].replace(",", ".")) : appState.habits.goals.sleepHours;
         appState.habits.logs.sleep[today] = hrs;
-        persistState();
-        showToast(`😴 Sueño registrado: ${hrs}h`);
-        return;
+        habitTriggered = true;
       }
       if (lower.includes("gym") || lower.includes("ejerc") || lower.includes("entren")) {
         if (!appState.habits.logs.gym.includes(today)) appState.habits.logs.gym.push(today);
-        persistState();
-        showToast("💪 Gym / Ejercicio marcado hoy");
-        return;
+        habitTriggered = true;
       }
       if (lower.includes("leí") || lower.includes("leer") || lower.includes("estudi") || lower.includes("aprend") || lower.includes("conoc")) {
         if (!appState.habits.logs.knowledge.includes(today)) appState.habits.logs.knowledge.push(today);
-        persistState();
-        showToast("🧠 Conocimiento / Lectura marcado hoy");
-        return;
+        habitTriggered = true;
       }
       if (lower.includes("comí sano") || lower.includes("aliment") || lower.includes("saludable") || lower.includes("dieta")) {
         if (!appState.habits.logs.nutrition.includes(today)) appState.habits.logs.nutrition.push(today);
+        habitTriggered = true;
+      }
+      if (habitTriggered) {
         persistState();
-        showToast("🥗 Alimentación saludable marcada hoy");
+        showToast("✓ Hábito(s) registrado(s) hoy");
         return;
       }
 
-      // 3. Ahorro / Extra / Variable
+      // 4. Ahorro / Extra / Variable
       if (lower.includes("ahorr") && num > 0) {
         appState.finances.savingsCurrent = Number((appState.finances.savingsCurrent + num).toFixed(2));
         pushTransaction({ tank: "ahorro", subGroup: "Ahorro", category: "Aporte Ahorro", note: text, amount: num });
         persistState();
-        showToast(`+${formatBs(num)} ahorrados`);
+        showToast(`+${formatMoney(num)} ahorrados`);
         return;
       }
       if (lower.includes("extra") && num > 0 && !lower.includes("gast")) {
         appState.finances.extrasBalance = Number((appState.finances.extrasBalance + num).toFixed(2));
         pushTransaction({ tank: "extras", subGroup: "Extras", category: "Ingreso Extra", note: text, amount: num });
         persistState();
-        showToast(`+${formatBs(num)} en Extras`);
+        showToast(`+${formatMoney(num)} en Extras`);
         return;
       }
       if (num > 0) {
@@ -1948,11 +2295,11 @@ Responde SOLO un JSON válido:
         if (lower.includes("aseo") || lower.includes("shampoo") || lower.includes("jabón")) cat = "Aseo";
         else if (lower.includes("ropa") || lower.includes("zapato") || lower.includes("compra")) cat = "Extra";
         const note = text.replace(/gast[eé]|bs|\d+(?:[.,]\d+)?/gi, "").trim();
-        addVariableExpense(cat, num, note);
+        registerVariableExpense(cat, num, note);
         return;
       }
 
-      // 4. Agenda
+      // 5. Agenda
       addAgendaEvent(null, {
         title: text,
         date: lower.includes("mañana") ? getRelativeDateISO(1) : today,
@@ -2000,7 +2347,7 @@ Responde SOLO un JSON válido:
     };
 
     window.exportBackupCSV = function () {
-      const rows = [["Fecha", "Tanque", "Grupo", "Categoria", "Detalle", "Monto_Bs"]];
+      const rows = [["Fecha", "Tanque", "Grupo", "Categoria", "Detalle", "Monto"]];
       appState.finances.transactions.forEach((t) => {
         rows.push([t.date, t.tank, t.subGroup || "", t.category, `"${(t.note || "").replace(/"/g, '""')}"`, t.amount]);
       });
@@ -2012,58 +2359,175 @@ Responde SOLO un JSON válido:
       showToast("CSV descargado");
     };
 
-    // -------------------- RENDERIZADO DE SECCIONES --------------------
+    // -------------------- RENDERIZADO DE LAS 4 PESTAÑAS --------------------
     function getTankPalette(pct) {
       if (pct <= 15) return { front: "#EF4444", back: "#FCA5A5", body: "bg-red-500", border: "border-red-300", text: "text-red-700" };
       if (pct <= 30) return { front: "#F59E0B", back: "#FCD34D", body: "bg-amber-500", border: "border-amber-300", text: "text-amber-700" };
       return { front: "#10B981", back: "#6EE7B7", body: "bg-emerald-500", border: "border-emerald-200/80", text: "text-emerald-700" };
     }
 
-    function renderFinances() {
+    function updateTanksVisuals(prefix, hClassCompact) {
       const f = appState.finances;
       const { fixedBudgetTotal, fixedRemaining, varBudgetTotal, varRemaining } = computeFinanceMetrics();
 
-      document.getElementById("lbl-sueldo-base").textContent = formatBs(f.sueldoBase);
-      document.getElementById("lbl-formula-libre").textContent = `Libre auto: ${formatBs(f.sueldoBase)} − ${formatBs(fixedBudgetTotal)} − ${formatBs(f.monthlySavingsContribution)}`;
-      document.getElementById("lbl-extras-balance").textContent = formatBs(f.extrasBalance);
-
-      // Tanque 1: Fijos
+      // Fijos
       const fijosPct = fixedBudgetTotal > 0 ? Math.min(100, Math.max(0, Math.round((fixedRemaining / fixedBudgetTotal) * 100))) : 0;
       const fijosPal = getTankPalette(fijosPct);
-      document.getElementById("liquid-tank-fijos").style.transform = `translateY(${fixedRemaining <= 0 ? 104 : 100 - fijosPct}%)`;
-      document.getElementById("fijos-liquid-body").className = `w-full h-full ${fijosPal.body} transition-colors duration-500`;
-      document.getElementById("frame-tank-fijos").className = `relative w-full h-44 sm:h-48 rounded-[24px] bg-slate-100 border-2 ${fijosPal.border} overflow-hidden shadow-inner flex flex-col justify-between`;
-      ["fijos-wave-f1", "fijos-wave-f2"].forEach((id) => document.getElementById(id).setAttribute("fill", fijosPal.front));
-      ["fijos-wave-b1", "fijos-wave-b2"].forEach((id) => document.getElementById(id).setAttribute("fill", fijosPal.back));
-      document.getElementById("lbl-fijos-pct").textContent = `${fijosPct}%`;
-      const lblFijosVal = document.getElementById("lbl-fijos-val");
-      lblFijosVal.textContent = formatBs(fixedRemaining);
-      lblFijosVal.className = `text-[10px] font-bold ${fijosPal.text}`;
-      document.getElementById("lbl-fijos-sub").textContent = `de ${formatBs(fixedBudgetTotal)}`;
+      document.getElementById(`${prefix}-liq-fijos`).style.transform = `translateY(${fixedRemaining <= 0 ? 104 : 100 - fijosPct}%)`;
+      document.getElementById(`${prefix}-body-fijos`).className = `w-full h-full ${fijosPal.body} transition-colors duration-500`;
+      [`${prefix}-fijos-wf1`, `${prefix}-fijos-wf2`].forEach((id) => document.getElementById(id).setAttribute("fill", fijosPal.front));
+      [`${prefix}-fijos-wb1`, `${prefix}-fijos-wb2`].forEach((id) => document.getElementById(id).setAttribute("fill", fijosPal.back));
+      document.getElementById(`${prefix}-pct-fijos`).textContent = `${fijosPct}%`;
+      const vFijos = document.getElementById(`${prefix}-val-fijos`);
+      vFijos.textContent = formatMoney(fixedRemaining);
+      vFijos.className = `text-[10px] font-bold ${fijosPal.text}`;
 
-      // Tanque 2: Variables
+      // Variables
       const varPct = varBudgetTotal > 0 ? Math.min(100, Math.max(0, Math.round((varRemaining / varBudgetTotal) * 100))) : 0;
       const varPal = getTankPalette(varPct);
-      document.getElementById("liquid-tank-var").style.transform = `translateY(${varRemaining <= 0 ? 104 : 100 - varPct}%)`;
-      document.getElementById("var-liquid-body").className = `w-full h-full ${varPal.body} transition-colors duration-500`;
-      document.getElementById("frame-tank-var").className = `relative w-full h-48 sm:h-52 rounded-[26px] bg-slate-100 border-2 ${varPal.border} overflow-hidden shadow-sm flex flex-col justify-between`;
-      ["var-wave-f1", "var-wave-f2"].forEach((id) => document.getElementById(id).setAttribute("fill", varPal.front));
-      ["var-wave-b1", "var-wave-b2"].forEach((id) => document.getElementById(id).setAttribute("fill", varPal.back));
-      document.getElementById("lbl-var-pct").textContent = `${varPct}%`;
-      const lblVarVal = document.getElementById("lbl-var-val");
-      lblVarVal.textContent = formatBs(varRemaining);
-      lblVarVal.className = `text-[11px] font-extrabold ${varPal.text}`;
-      document.getElementById("lbl-var-sub").textContent = `de ${formatBs(varBudgetTotal)}`;
+      document.getElementById(`${prefix}-liq-var`).style.transform = `translateY(${varRemaining <= 0 ? 104 : 100 - varPct}%)`;
+      document.getElementById(`${prefix}-body-var`).className = `w-full h-full ${varPal.body} transition-colors duration-500`;
+      [`${prefix}-var-wf1`, `${prefix}-var-wf2`].forEach((id) => document.getElementById(id).setAttribute("fill", varPal.front));
+      [`${prefix}-var-wb1`, `${prefix}-var-wb2`].forEach((id) => document.getElementById(id).setAttribute("fill", varPal.back));
+      document.getElementById(`${prefix}-pct-var`).textContent = `${varPct}%`;
+      const vVar = document.getElementById(`${prefix}-val-var`);
+      vVar.textContent = formatMoney(varRemaining);
+      vVar.className = `text-[10px] sm:text-[11px] font-extrabold ${varPal.text}`;
 
-      // Tanque 3: Meta Ahorro
+      // Ahorro
       const goal = f.savingsGoal > 0 ? f.savingsGoal : 1;
       const savPct = Math.min(100, Math.max(0, Math.round((f.savingsCurrent / goal) * 100)));
-      document.getElementById("liquid-tank-ahorro").style.transform = `translateY(${f.savingsCurrent <= 0 ? 104 : 100 - savPct}%)`;
-      document.getElementById("lbl-ahorro-pct").textContent = `${savPct}%`;
-      document.getElementById("lbl-ahorro-val").textContent = formatBs(f.savingsCurrent);
-      document.getElementById("lbl-ahorro-sub").textContent = `Meta: ${formatBs(f.savingsGoal)}`;
+      document.getElementById(`${prefix}-liq-ahorro`).style.transform = `translateY(${f.savingsCurrent <= 0 ? 104 : 100 - savPct}%)`;
+      document.getElementById(`${prefix}-pct-ahorro`).textContent = `${savPct}%`;
+      document.getElementById(`${prefix}-val-ahorro`).textContent = formatMoney(f.savingsCurrent);
+    }
 
-      // Botones de Gastos Fijos (1 Toque Directo vs Modo Editar)
+    function renderHoy() {
+      updateTanksVisuals("hoy");
+      const today = getTodayISO();
+
+      // 1. Agenda de Hoy
+      const todayEvents = appState.agenda
+        .filter((e) => e.date === today)
+        .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+      document.getElementById("hoy-agenda-count").textContent = `${todayEvents.length} bloque(s) programados`;
+
+      const hoyAgEl = document.getElementById("hoy-agenda-list");
+      if (todayEvents.length === 0) {
+        hoyAgEl.innerHTML = `
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 text-center">
+            <p class="text-xs font-semibold text-slate-400">Sin bloques horarios hoy.<br/>Dicta al asistente ✨ o pulsa <strong>+ Bloque</strong>.</p>
+          </div>
+        `;
+      } else {
+        hoyAgEl.innerHTML = "";
+        todayEvents.forEach((ev) => {
+          const row = document.createElement("div");
+          row.className = `flex items-center justify-between gap-2 p-2.5 rounded-2xl border ${
+            ev.done ? "bg-slate-50 border-slate-100 opacity-60" : "bg-sky-50/40 border-sky-100"
+          }`;
+          row.innerHTML = `
+            <button onclick="toggleAgendaDone('${ev.id}')" class="w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 ${
+              ev.done ? "bg-sky-500 border-sky-500 text-white" : "border-slate-300 bg-white"
+            }">${ev.done ? "✓" : ""}</button>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-bold text-slate-800 truncate ${ev.done ? "line-through text-slate-400" : ""}">${ev.title}</p>
+              <p class="text-[10px] text-slate-400">${ev.time || "Todo el día"} • ${ev.tag}</p>
+            </div>
+            <button onclick="openGoogleCalendarForEvent('${ev.id}')" title="Alarma en Google Calendar" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-slate-600">🔔</button>
+          `;
+          hoyAgEl.appendChild(row);
+        });
+      }
+
+      // 2. Hábitos del Día (4 Pilares con SVG Dinámico)
+      const defs = getHabitDefinitions();
+      const logs = appState.habits.logs;
+      const g = appState.habits.goals;
+      let doneTodayCount = 0;
+      let anyDistress = false;
+
+      const gridEl = document.getElementById("hoy-habits-grid");
+      gridEl.innerHTML = "";
+
+      defs.forEach((h) => {
+        const evalRes = evaluateHabitHealth(h.key);
+        if (evalRes.status === "bad") anyDistress = true;
+
+        const todaySleep = Number(logs.sleep?.[today]) || 0;
+        const isDoneToday = h.type === "sleep"
+          ? todaySleep >= g.sleepHours
+          : (logs[h.key] || []).includes(today);
+        if (isDoneToday) doneTodayCount++;
+
+        const cardStyle = evalRes.status === "bad"
+          ? "bg-rose-50/50 border-rose-300"
+          : isDoneToday
+            ? "bg-emerald-50/50 border-emerald-200"
+            : "bg-slate-50/70 border-slate-200/80";
+
+        const badgeHtml = evalRes.status === "bad"
+          ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700">⚠️ Bajo ritmo</span>`
+          : `<span class="text-[9px] font-bold text-slate-400">${evalRes.completedCount}/${evalRes.weeklyTarget} sem</span>`;
+
+        const card = document.createElement("div");
+        card.className = `p-3 rounded-2xl border flex items-center justify-between gap-2.5 transition-all ${cardStyle}`;
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-white border border-slate-100 flex items-center justify-center shrink-0 shadow-2xs">
+              ${h.svg(evalRes.status)}
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-800 truncate">${h.shortTitle}</p>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                ${badgeHtml}
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="${h.type === "sleep" ? `setSleepToday(${g.sleepHours})` : `toggleHabitDay('${h.key}', '${today}')`}"
+            class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 transition-all active:scale-95 ${
+              isDoneToday
+                ? "bg-emerald-600 text-white shadow-2xs"
+                : "bg-white hover:bg-slate-100 text-slate-800 border border-slate-200"
+            }"
+          >${isDoneToday ? "✓ Hecho" : h.type === "sleep" ? `${g.sleepHours}h` : "Marcar"}</button>
+        `;
+        gridEl.appendChild(card);
+      });
+
+      document.getElementById("hoy-habits-summary").textContent = `${doneTodayCount} de 4 completados hoy`;
+      document.getElementById("bnav-habitos-alert").classList.toggle("hidden", !anyDistress);
+
+      // 3. Chips de 1 toque para Gastos Fijos en "Hoy"
+      const chipsEl = document.getElementById("hoy-fixed-chips");
+      chipsEl.innerHTML = "";
+      appState.finances.fixedItems.forEach((item) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.onclick = () => handleFixedButtonTap(item.id);
+        chip.className = "active:scale-95 transition-transform px-3 py-2 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-300 text-xs font-bold text-slate-800 flex items-center gap-1.5 shadow-2xs";
+        chip.innerHTML = `<span>${item.icon || "📌"}</span><span>${item.name}</span><span class="text-emerald-700 font-extrabold">${formatMoney(item.unitAmount)}</span>`;
+        chipsEl.appendChild(chip);
+      });
+    }
+
+    function renderDinero() {
+      const f = appState.finances;
+      const { fixedBudgetTotal, varBudgetTotal } = computeFinanceMetrics();
+
+      document.getElementById("din-kpi-sueldo").textContent = formatMoney(f.sueldoBase);
+      document.getElementById("din-kpi-sav-month").textContent = formatMoney(f.monthlySavingsContribution);
+      document.getElementById("din-kpi-var-total").textContent = formatMoney(varBudgetTotal);
+      document.getElementById("din-formula-desc").textContent = `Libre = ${formatMoney(f.sueldoBase)} − ${formatMoney(fixedBudgetTotal)} − ${formatMoney(f.monthlySavingsContribution)}`;
+
+      updateTanksVisuals("din");
+      document.getElementById("din-sub-fijos").textContent = `de ${formatMoney(fixedBudgetTotal)}`;
+      document.getElementById("din-sub-var").textContent = `de ${formatMoney(varBudgetTotal)}`;
+      document.getElementById("lbl-extras-balance").textContent = formatMoney(f.extrasBalance);
+
+      // Botones Fijos (1 Toque vs Modo Editar)
       const grid = document.getElementById("fixed-buttons-grid");
       grid.innerHTML = "";
       f.fixedItems.forEach((item) => {
@@ -2078,16 +2542,12 @@ Responde SOLO un JSON válido:
           ? "p-3 rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50/50 text-left transition-all active:scale-95 flex flex-col justify-between"
           : isPaidOneTime
             ? "p-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 text-left transition-all active:scale-95 flex flex-col justify-between"
-            : "p-3 rounded-2xl border border-slate-200/90 bg-slate-50/70 hover:bg-emerald-50/60 hover:border-emerald-300 text-left transition-all active:scale-95 flex flex-col justify-between shadow-2xs";
+            : "p-3 rounded-2xl border border-slate-200/90 bg-slate-50/70 hover:bg-emerald-50/60 text-left transition-all active:scale-95 flex flex-col justify-between shadow-2xs";
 
         let badgeHtml = "";
-        if (isEditFixedMode) {
-          badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-900">✏️ Editar</span>`;
-        } else if (isPaidOneTime) {
-          badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ Pagado</span>`;
-        } else if (item.tapCount > 0) {
-          badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700">${item.tapCount}x</span>`;
-        }
+        if (isEditFixedMode) badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-900">✏️ Editar</span>`;
+        else if (isPaidOneTime) badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ Pagado</span>`;
+        else if (item.tapCount > 0) badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700">${item.tapCount}x</span>`;
 
         btn.innerHTML = `
           <div class="flex items-center justify-between w-full gap-1">
@@ -2096,14 +2556,14 @@ Responde SOLO un JSON válido:
           </div>
           <p class="text-xs font-extrabold text-slate-800 mt-1.5 truncate w-full">${item.name}</p>
           <div class="flex items-baseline justify-between w-full mt-0.5">
-            <span class="text-xs font-extrabold text-emerald-700">${formatBs(item.unitAmount)}</span>
-            ${!isOneTime ? `<span class="text-[9px] text-slate-400">quedan ${formatBs(rem)}</span>` : ""}
+            <span class="text-xs font-extrabold text-emerald-700">${formatMoney(item.unitAmount)}</span>
+            ${!isOneTime ? `<span class="text-[9px] text-slate-400">quedan ${formatMoney(rem)}</span>` : ""}
           </div>
         `;
         grid.appendChild(btn);
       });
 
-      // Lista de Movimientos
+      // Lista de movimientos
       const filterVal = document.getElementById("tx-filter-select").value;
       const listEl = document.getElementById("tx-list");
       const filteredTx = filterVal === "all" ? f.transactions : f.transactions.filter((t) => t.tank === filterVal);
@@ -2112,7 +2572,7 @@ Responde SOLO un JSON válido:
         listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Sin movimientos en esta categoría.</p>`;
       } else {
         listEl.innerHTML = "";
-        filteredTx.slice(0, 30).forEach((tx) => {
+        filteredTx.slice(0, 35).forEach((tx) => {
           const isPositive = tx.tank === "ahorro" || tx.tank === "extras" || tx.amount < 0;
           const row = document.createElement("div");
           row.className = "flex items-center justify-between py-2 border-b border-slate-100 last:border-none gap-2";
@@ -2122,183 +2582,13 @@ Responde SOLO un JSON válido:
               <p class="text-[10px] text-slate-400">${tx.date}</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span class="text-xs font-extrabold ${isPositive ? "text-indigo-600" : "text-slate-800"}">${isPositive ? "+" : "-"}${formatBs(Math.abs(tx.amount))}</span>
-              <button onclick="deleteTransaction('${tx.id}')" title="Deshacer" class="p-1 text-slate-300 hover:text-rose-500 text-xs">✕</button>
+              <span class="text-xs font-extrabold ${isPositive ? "text-indigo-600" : "text-slate-800"}">${isPositive ? "+" : "-"}${formatMoney(Math.abs(tx.amount))}</span>
+              <button onclick="deleteTransaction('${tx.id}')" title="Eliminar" class="p-1 text-slate-300 hover:text-rose-500 text-xs">✕</button>
             </div>
           `;
           listEl.appendChild(row);
         });
       }
-    }
-
-    function renderHabits() {
-      const container = document.getElementById("habits-cards-container");
-      const weekDays = getCurrentWeekDaysISO();
-      const today = getTodayISO();
-      const g = appState.habits.goals;
-      const logs = appState.habits.logs;
-
-      const habitDefs = [
-        {
-          key: "knowledge",
-          title: "Conocimiento, Lectura y Aprendizaje",
-          subtitle: `Meta: ${g.knowledgeDays} días/semana`,
-          type: "toggle",
-          svg: (st) => `
-            <svg class="w-9 h-9 ${st === "bad" ? "text-rose-500 anim-distress" : st === "warn" ? "text-amber-500" : "text-indigo-600 anim-brain-good"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
-              <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
-              <circle cx="9" cy="9" r="1.1" fill="currentColor"/>
-              <circle cx="15" cy="9" r="1.1" fill="currentColor"/>
-              <circle cx="9" cy="14" r="1.1" fill="currentColor"/>
-              <circle cx="15" cy="14" r="1.1" fill="currentColor"/>
-            </svg>`
-        },
-        {
-          key: "gym",
-          title: "Salud y Ejercicio (Gym)",
-          subtitle: `Meta: ${g.gymDays} días/semana`,
-          type: "toggle",
-          svg: (st) => `
-            <svg class="w-9 h-9 ${st === "bad" ? "text-rose-500 anim-distress" : st === "warn" ? "text-amber-500" : "text-emerald-600 anim-heart-good"}" viewBox="0 0 24 24" fill="${st === "good" ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-            </svg>`
-        },
-        {
-          key: "sleep",
-          title: "Dormir bien",
-          subtitle: `Meta: ${g.sleepHours}h por noche (${g.sleepDays} noches/sem)`,
-          type: "sleep",
-          svg: (st) => `
-            <svg class="w-9 h-9 ${st === "bad" ? "text-rose-500 anim-distress" : st === "warn" ? "text-amber-500" : "text-indigo-600 anim-moon-good"}" viewBox="0 0 24 24" fill="${st === "good" ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-              ${st === "good" ? `<path class="star-twinkle" d="M17 4v2m-1-1h2"/><path class="star-twinkle" d="M20 8v1.5m-.75-.75h1.5"/>` : `<line x1="16" y1="5" x2="20" y2="9"/><line x1="20" y1="5" x2="16" y2="9"/>`}
-            </svg>`
-        },
-        {
-          key: "nutrition",
-          title: "Alimentación Saludable",
-          subtitle: `Meta: ${g.nutritionDays} días/semana`,
-          type: "toggle",
-          svg: (st) => `
-            <svg class="w-9 h-9 ${st === "bad" ? "text-rose-500 anim-distress" : st === "warn" ? "text-amber-500" : "text-teal-600 anim-leaf-good"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-            </svg>`
-        }
-      ];
-
-      let anyDistress = false;
-      container.innerHTML = "";
-
-      habitDefs.forEach((h) => {
-        const evalRes = evaluateHabitHealth(h.key);
-        if (evalRes.status === "bad") anyDistress = true;
-
-        const statusStyles = {
-          good: {
-            card: "bg-white border-emerald-200/80",
-            iconBox: "bg-emerald-50 border-emerald-200",
-            pill: "bg-emerald-100 text-emerald-800",
-            pillText: "✓ Vas bien",
-            bar: "bg-emerald-500"
-          },
-          warn: {
-            card: "bg-white border-amber-300/80",
-            iconBox: "bg-amber-50 border-amber-200",
-            pill: "bg-amber-100 text-amber-800",
-            pillText: "⚠️ Ritmo bajo",
-            bar: "bg-amber-500"
-          },
-          bad: {
-            card: "bg-rose-50/35 border-rose-300",
-            iconBox: "bg-rose-100 border-rose-300",
-            pill: "bg-rose-100 text-rose-800",
-            pillText: "🚨 No está bien",
-            bar: "bg-rose-500"
-          }
-        }[evalRes.status];
-
-        const todaySleep = Number(logs.sleep?.[today]) || 0;
-        const isDoneToday = h.type === "sleep"
-          ? todaySleep >= g.sleepHours
-          : (logs[h.key] || []).includes(today);
-
-        const weekStripHtml = weekDays.map((wd) => {
-          const dayDone = h.type === "sleep"
-            ? (Number(logs.sleep?.[wd.iso]) || 0) >= g.sleepHours
-            : (logs[h.key] || []).includes(wd.iso);
-          const isToday = wd.iso === today;
-          const clickAttr = h.type === "sleep"
-            ? `onclick="setSleepToday(${g.sleepHours})"`
-            : `onclick="toggleHabitDay('${h.key}', '${wd.iso}')"`;
-          return `
-            <button type="button" ${isToday || h.type !== "sleep" ? clickAttr : ""} class="w-7 h-7 rounded-lg text-[10px] font-extrabold flex items-center justify-center transition-all ${
-              dayDone
-                ? "bg-emerald-500 text-white shadow-2xs"
-                : isToday
-                  ? "bg-slate-100 text-slate-800 border-2 border-slate-400"
-                  : "bg-slate-100 text-slate-400"
-            }">${wd.label}</button>
-          `;
-        }).join("");
-
-        let actionControlsHtml = "";
-        if (h.type === "sleep") {
-          actionControlsHtml = `
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="adjustSleepToday(-0.5)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">-0.5</button>
-              <span class="text-xs font-extrabold text-indigo-800 px-1.5">${todaySleep > 0 ? todaySleep + "h" : "0h"}</span>
-              <button type="button" onclick="adjustSleepToday(0.5)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">+0.5</button>
-              <button type="button" onclick="setSleepToday(${g.sleepHours})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all ${
-                isDoneToday ? "bg-emerald-600 text-white" : "bg-indigo-600 hover:bg-indigo-700 text-white"
-              }">${isDoneToday ? "✓ Cumplido" : `✓ ${g.sleepHours}h`}</button>
-            </div>
-          `;
-        } else {
-          actionControlsHtml = `
-            <button type="button" onclick="toggleHabitDay('${h.key}', '${today}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all active:scale-95 ${
-              isDoneToday
-                ? "bg-emerald-600 text-white shadow-2xs"
-                : "bg-slate-900 hover:bg-slate-800 text-white"
-            }">${isDoneToday ? "✓ Hecho hoy" : "Marcar hoy"}</button>
-          `;
-        }
-
-        const card = document.createElement("div");
-        card.className = `rounded-3xl p-4 border shadow-2xs transition-all space-y-3 ${statusStyles.card}`;
-        card.innerHTML = `
-          <div class="flex items-center gap-3.5">
-            <div class="w-15 h-15 p-3 rounded-2xl border flex items-center justify-center shrink-0 ${statusStyles.iconBox}">
-              ${h.svg(evalRes.status)}
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${h.title}</h3>
-                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${statusStyles.pill}">${statusStyles.pillText}</span>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-0.5">${h.subtitle}</p>
-              <div class="mt-2">
-                <div class="flex justify-between text-[10px] font-bold mb-1">
-                  <span class="text-slate-600">Progreso semanal</span>
-                  <span class="text-slate-800">${evalRes.completedCount} / ${evalRes.weeklyTarget} días</span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div class="h-full rounded-full transition-all duration-500 ${statusStyles.bar}" style="width: ${Math.round(evalRes.ratio * 100)}%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1">${weekStripHtml}</div>
-            ${actionControlsHtml}
-          </div>
-        `;
-        container.appendChild(card);
-      });
-
-      document.getElementById("bnav-habitos-alert").classList.toggle("hidden", !anyDistress);
     }
 
     function renderAgenda() {
@@ -2314,7 +2604,7 @@ Responde SOLO un JSON válido:
 
       const el = document.getElementById("agenda-list");
       if (list.length === 0) {
-        el.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Sin pendientes en esta vista.</p>`;
+        el.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Sin bloques programados en esta vista.</p>`;
         return;
       }
 
@@ -2328,12 +2618,12 @@ Responde SOLO un JSON válido:
       el.innerHTML = "";
       list.forEach((ev) => {
         const row = document.createElement("div");
-        row.className = `flex items-center justify-between gap-2.5 p-3 rounded-2xl border ${
+        row.className = `flex items-center justify-between gap-2 p-3 rounded-2xl border ${
           ev.done ? "bg-slate-50 border-slate-100 opacity-60" : "bg-white border-slate-200/80"
         }`;
         row.innerHTML = `
           <button onclick="toggleAgendaDone('${ev.id}')" class="w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 ${
-            ev.done ? "bg-emerald-500 border-emerald-500 text-white" : "border-slate-300"
+            ev.done ? "bg-sky-500 border-sky-500 text-white" : "border-slate-300"
           }">${ev.done ? "✓" : ""}</button>
           <div class="flex-1 min-w-0">
             <p class="text-xs sm:text-sm font-bold text-slate-800 truncate ${ev.done ? "line-through text-slate-400" : ""}">${ev.title}</p>
@@ -2342,31 +2632,95 @@ Responde SOLO un JSON válido:
               <span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full border ${tagPalette[ev.tag] || tagPalette.Personal}">${ev.tag}</span>
             </div>
           </div>
+          <button onclick="openGoogleCalendarForEvent('${ev.id}')" title="Agendar alarma en Google Calendar" class="px-2 py-1 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-[10px] font-bold shrink-0">
+            📅 Alarma
+          </button>
           <button onclick="deleteAgendaEvent('${ev.id}')" class="p-1 text-slate-300 hover:text-rose-500 text-xs">✕</button>
         `;
         el.appendChild(row);
       });
     }
 
-    function renderReports() {
-      const f = appState.finances;
-      const { fixedBudgetTotal, fixedPaidTotal, varBudgetTotal } = computeFinanceMetrics();
+    function renderGraficos() {
+      // 1. Tarjetas semanales de Hábitos
+      const container = document.getElementById("graficos-habits-list");
+      const weekDays = getCurrentWeekDaysISO();
+      const today = getTodayISO();
+      const g = appState.habits.goals;
+      const logs = appState.habits.logs;
+      const defs = getHabitDefinitions();
 
+      container.innerHTML = "";
+      defs.forEach((h) => {
+        const evalRes = evaluateHabitHealth(h.key);
+        const stMap = {
+          good: { border: "border-emerald-200 bg-emerald-50/25", pill: "bg-emerald-100 text-emerald-800", label: "✓ En ritmo", bar: "bg-emerald-500" },
+          warn: { border: "border-amber-200 bg-amber-50/25", pill: "bg-amber-100 text-amber-800", label: "⚠️ Ritmo bajo", bar: "bg-amber-500" },
+          bad: { border: "border-rose-300 bg-rose-50/40", pill: "bg-rose-100 text-rose-800", label: "🚨 Bajo meta", bar: "bg-rose-500" }
+        }[evalRes.status];
+
+        const todaySleep = Number(logs.sleep?.[today]) || 0;
+        const weekStripHtml = weekDays.map((wd) => {
+          const dayDone = h.type === "sleep"
+            ? (Number(logs.sleep?.[wd.iso]) || 0) >= g.sleepHours
+            : (logs[h.key] || []).includes(wd.iso);
+          const isToday = wd.iso === today;
+          const clickAttr = h.type === "sleep"
+            ? `onclick="setSleepToday(${g.sleepHours})"`
+            : `onclick="toggleHabitDay('${h.key}', '${wd.iso}')"`;
+          return `
+            <button type="button" ${isToday || h.type !== "sleep" ? clickAttr : ""} class="w-7 h-7 rounded-lg text-[10px] font-extrabold flex items-center justify-center transition-all ${
+              dayDone ? "bg-emerald-500 text-white" : isToday ? "bg-white border-2 border-slate-400 text-slate-800" : "bg-slate-100 text-slate-400"
+            }">${wd.label}</button>
+          `;
+        }).join("");
+
+        const sleepAdjustHtml = h.type === "sleep"
+          ? `<div class="flex items-center gap-1">
+              <button type="button" onclick="adjustSleepToday(-0.5)" class="w-6 h-6 rounded-lg bg-slate-100 text-xs font-extrabold">-</button>
+              <span class="text-[11px] font-extrabold text-indigo-800 px-1">${todaySleep}h</span>
+              <button type="button" onclick="adjustSleepToday(0.5)" class="w-6 h-6 rounded-lg bg-slate-100 text-xs font-extrabold">+</button>
+            </div>`
+          : "";
+
+        const card = document.createElement("div");
+        card.className = `p-3.5 rounded-2xl border space-y-2.5 ${stMap.border}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center shrink-0">${h.svg(evalRes.status)}</div>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slate-900 truncate">${h.title}</p>
+                <p class="text-[10px] text-slate-500">Meta: ${h.subtitle} • Llevas ${evalRes.completedCount}/${evalRes.weeklyTarget}</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${stMap.pill}">${stMap.label}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full rounded-full ${stMap.bar} transition-all duration-500" style="width:${Math.round(evalRes.ratio * 100)}%"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div class="flex items-center gap-1">${weekStripHtml}</div>
+            ${sleepAdjustHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      // 2. KPIs Financieros y Hábitos
+      const f = appState.finances;
+      const { fixedPaidTotal } = computeFinanceMetrics();
       const totalIncome = (Number(f.sueldoBase) || 0) + (Number(f.extrasBalance) || 0);
       const totalSpent = fixedPaidTotal + Math.max(0, Number(f.varSpent) || 0);
       const savingsRate = totalIncome > 0 ? Math.round((f.monthlySavingsContribution / totalIncome) * 100) : 0;
 
-      // Salud promedio de hábitos
-      const habitKeys = ["knowledge", "gym", "sleep", "nutrition"];
-      const avgHabitRatio = habitKeys.reduce((sum, k) => sum + evaluateHabitHealth(k).ratio, 0) / habitKeys.length;
-      const habitHealthPct = Math.round(avgHabitRatio * 100);
-
-      document.getElementById("kpi-ingresos").textContent = formatBs(totalIncome);
-      document.getElementById("kpi-gastos").textContent = formatBs(totalSpent);
+      const avgHabitRatio = defs.reduce((s, d) => s + evaluateHabitHealth(d.key).ratio, 0) / defs.length;
+      document.getElementById("kpi-ingresos").textContent = formatMoney(totalIncome);
+      document.getElementById("kpi-gastos").textContent = formatMoney(totalSpent);
       document.getElementById("kpi-ahorro-pct").textContent = `${savingsRate}%`;
-      document.getElementById("kpi-habitos-pct").textContent = `${habitHealthPct}%`;
+      document.getElementById("kpi-habitos-pct").textContent = `${Math.round(avgHabitRatio * 100)}%`;
 
-      // Donut Chart SVG: Pasajes, Fijos, Aseo, Gustitos, Extras
+      // 3. Donut SVG
       const buckets = {
         Pasajes: { val: 0, color: "#0D9488" },
         Fijos: { val: 0, color: "#10B981" },
@@ -2388,7 +2742,7 @@ Responde SOLO un JSON válido:
       });
 
       const donutTotal = Object.values(buckets).reduce((s, b) => s + b.val, 0);
-      document.getElementById("donut-center-total").textContent = formatBs(donutTotal);
+      document.getElementById("donut-center-total").textContent = formatMoney(donutTotal);
 
       const svg = document.getElementById("donut-svg");
       const legend = document.getElementById("donut-legend");
@@ -2399,7 +2753,7 @@ Responde SOLO un JSON válido:
 
       let offsetAccum = 0;
       Object.entries(buckets).forEach(([label, data]) => {
-        const pct = donutTotal > 0 ? (data.val / donutTotal) : 0;
+        const pct = donutTotal > 0 ? data.val / donutTotal : 0;
         const dash = pct * circ;
         if (dash > 0) {
           circlesHtml += `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${data.color}" stroke-width="16" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offsetAccum}" />`;
@@ -2411,36 +2765,30 @@ Responde SOLO un JSON válido:
               <span class="w-2.5 h-2.5 rounded-full" style="background:${data.color}"></span>
               <span class="font-semibold text-slate-700">${label}</span>
             </div>
-            <span class="font-extrabold text-slate-900">${formatBs(data.val)} <span class="text-slate-400 font-medium">(${Math.round(pct * 100)}%)</span></span>
+            <span class="font-extrabold text-slate-900">${formatMoney(data.val)} <span class="text-slate-400 font-medium">(${Math.round(pct * 100)}%)</span></span>
           </div>
         `;
       });
       svg.innerHTML = circlesHtml;
 
-      // Presupuesto vs Realidad
+      // 4. Presupuesto vs Realidad por Categoría Fija
       const barsContainer = document.getElementById("budget-vs-actual-bars");
-      const comparisons = [
-        { label: "Gastos Fijos", used: fixedPaidTotal, total: fixedBudgetTotal, color: "bg-emerald-500" },
-        { label: "Variables / Libre", used: Math.max(0, f.varSpent), total: varBudgetTotal, color: "bg-amber-500" },
-        { label: "Meta de Ahorro", used: f.savingsCurrent, total: f.savingsGoal, color: "bg-indigo-500" }
-      ];
-      barsContainer.innerHTML = "";
-      comparisons.forEach((c) => {
-        const pct = c.total > 0 ? Math.min(100, Math.round((c.used / c.total) * 100)) : 0;
-        barsContainer.innerHTML += `
+      barsContainer.innerHTML = f.fixedItems.map((item) => {
+        const pct = item.monthlyBudget > 0 ? Math.min(100, Math.round((item.paidThisMonth / item.monthlyBudget) * 100)) : 0;
+        return `
           <div>
             <div class="flex justify-between text-xs font-bold mb-1">
-              <span class="text-slate-700">${c.label}</span>
-              <span class="text-slate-900">${formatBs(c.used)} / ${formatBs(c.total)} (${pct}%)</span>
+              <span class="text-slate-700">${item.icon || "📌"} ${item.name}</span>
+              <span class="text-slate-900">${formatMoney(item.paidThisMonth)} / ${formatMoney(item.monthlyBudget)} (${pct}%)</span>
             </div>
-            <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full rounded-full ${c.color} transition-all duration-700" style="width:${pct}%"></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full ${pct >= 100 ? "bg-amber-500" : "bg-emerald-500"} transition-all duration-700" style="width:${pct}%"></div>
             </div>
           </div>
         `;
-      });
+      }).join("");
 
-      // Últimos 7 Días (Barras verticales)
+      // 5. Gastos Últimos 7 Días
       const chart7 = document.getElementById("chart-7days");
       const daysArr = [];
       let sum7 = 0;
@@ -2452,7 +2800,7 @@ Responde SOLO un JSON válido:
         sum7 += daySpent;
         daysArr.push({ label: iso.slice(8, 10) + "/" + iso.slice(5, 7), val: daySpent });
       }
-      document.getElementById("lbl-7d-total").textContent = `Total: ${formatBs(sum7)}`;
+      document.getElementById("lbl-7d-total").textContent = `Total: ${formatMoney(sum7)}`;
       const maxDay = Math.max(10, ...daysArr.map((d) => d.val));
 
       chart7.innerHTML = daysArr.map((d) => {
@@ -2470,16 +2818,17 @@ Responde SOLO un JSON válido:
     }
 
     function renderAll() {
+      document.getElementById("currency-select").value = appState.currency || "Bs";
       document.getElementById("icon-eye-open").classList.toggle("hidden", appState.privacy);
       document.getElementById("icon-eye-closed").classList.toggle("hidden", !appState.privacy);
 
-      renderFinances();
-      renderHabits();
+      renderHoy();
+      renderDinero();
       renderAgenda();
-      if (activeTab === "informes") renderReports();
+      if (activeTab === "graficos") renderGraficos();
     }
 
-    // -------------------- INICIO --------------------
+    // -------------------- INICIALIZACIÓN --------------------
     window.addEventListener("load", () => {
       document.getElementById("header-date").textContent = new Date().toLocaleDateString("es-ES", {
         weekday: "long",
